@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retail dashboard: recorded demo</title>
+<title>Retail dashboard</title>
 <style>
 /* Layout: report and workspace on the left, assistant on the right. Dense, calm, numbers first. */
 :root {
@@ -38,7 +38,7 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--f-ui); }
+body { display: flex; flex-direction: column; margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--f-ui); }
 button, select, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -60,7 +60,7 @@ header.top { display: flex; align-items: center; gap: 16px; padding: 10px 18px; 
 .usage.warn .bar > span { background: var(--neg); }
 .usage.warn b.today { color: var(--neg); }
 
-.app { display: grid; grid-template-columns: minmax(0, 1fr) 420px; height: calc(100% - 53px); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 420px; flex: 1 1 auto; min-height: 0; }
 main.workspace { overflow: auto; padding: 16px 18px 40px; display: grid; gap: 14px; align-content: start; min-width: 0; }
 
 .report-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
@@ -147,7 +147,7 @@ form.ask button:disabled { opacity: .5; cursor: default; }
 .intro strong { color: var(--ink); }
 
 @media (max-width: 1100px) {
-  .app { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .app { grid-template-columns: minmax(0, 1fr); flex: none; }
   aside.chat { border-left: 0; border-top: 1px solid var(--line); min-height: 70vh; }
   .canvas { grid-template-columns: minmax(0, 1fr); }
 }
@@ -160,7 +160,7 @@ form.ask button:disabled { opacity: .5; cursor: default; }
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<div class="demo-banner" role="note">Recorded demo: the real dashboard page, answering from a recording of the demo server. Answers by the offline scripted model. <a href="../">Back to the overview</a></div>
+<div class="demo-banner" role="note">Recorded demo on generated data. Simple built-in answers, not AI. <a href="../">Back to the overview</a></div>
 <header class="top">
   <div class="brand"><span class="mark" aria-hidden="true"></span><span id="brand-title">Dashboard</span> <small id="brand-tagline"></small></div>
   <div class="who">
@@ -216,7 +216,7 @@ form.ask button:disabled { opacity: .5; cursor: default; }
   </aside>
 </div>
 
-<script>window.DASHBOARD = {"title":"Retail dashboard: recorded demo","tagline":"Xians Copilot Framework · dashboard + chat","intro":"This is the real dashboard page, answering from a **recording** of the demo server, so it runs without a server. Ask one of the suggested questions, click a bar or a row to drill down, or switch the user at the top right to see access rules at work.","defaultUser":"u_maya","users":[{"id":"u_ava","label":"Ava Brooks (store manager, Alder Outdoor)"},{"id":"u_leo","label":"Leo Grant (regional manager, Alder Outdoor)"},{"id":"u_maya","label":"Maya Patel (ceo, Alder Outdoor)"},{"id":"u_noah","label":"Noah Kim (ceo, Birch Home)"}],"samples":[{"text":"Why is revenue lower than last year?"},{"text":"Why is gross profit below budget?"},{"text":"Show revenue by month against last year and budget"},{"text":"Which regions explain the change in revenue?"},{"user":"u_ava","text":"Why is gross profit below budget?"}],"years":[2025,2026],"dataThrough":{"year":2026,"month":10},"filter":{"key":"region","label":"Region","route":"/regions","listKey":"regions","allLabel":"All regions"},"reportTitle":"Sales by category"};</script>
+<script>window.DASHBOARD = {"title":"Retail dashboard","tagline":"Sample data","intro":"Pick a question below, or click a bar or a row to dig deeper. Then change the person at the top right and ask again: each person gets only what they may see.","defaultUser":"u_maya","users":[{"id":"u_ava","label":"Ava Brooks (store manager, Alder Outdoor)"},{"id":"u_leo","label":"Leo Grant (regional manager, Alder Outdoor)"},{"id":"u_maya","label":"Maya Patel (ceo, Alder Outdoor)"},{"id":"u_noah","label":"Noah Kim (ceo, Birch Home)"}],"samples":[{"text":"Why is revenue lower than last year?"},{"text":"Why is gross profit below budget?"},{"text":"Show revenue by month against last year and budget"},{"text":"Which regions explain the change in revenue?"},{"user":"u_ava","text":"Why is gross profit below budget?"}],"years":[2025,2026],"dataThrough":{"year":2026,"month":10},"filter":{"key":"region","label":"Region","route":"/regions","listKey":"regions","allLabel":"All regions"},"reportTitle":"Sales by category"};</script>
 <script>
 /*MD:START*/
 // A small markdown reader for the model's answers: paragraphs, lists, headings, tables, **bold**, *italic* and `code`.
@@ -768,6 +768,7 @@ function tableToArtifact(t, i) {
   $('year').addEventListener('change', (e) => setContext({ year: Number(e.target.value) }));
   $('month').addEventListener('change', (e) => setContext({ month: Number(e.target.value) }));
   $('cmp-py').addEventListener('click', () => setContext({ comparison: 'prior_year' }));
+  if (CFG.budget === false) $('cmp-b').hidden = true;
   $('cmp-b').addEventListener('click', () => setContext({ comparison: 'budget' }));
   $('toggle-report').addEventListener('click', (e) => {
     const collapsed = $('report').classList.toggle('collapsed');

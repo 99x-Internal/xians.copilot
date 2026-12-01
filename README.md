@@ -1,43 +1,29 @@
 # Xians Copilot: website
 
-The public pitch site for Xians Copilot Framework, published with GitHub Pages from `public/`.
+Published with GitHub Pages from `public/`, on every push to `main`. No build step.
 
-| Path | What it is |
-|---|---|
-| `public/index.html` | The overview, for executives. No build step |
-| `public/technical.html` | How it works, for technical teams |
-| `public/site.css` | Styles for both |
-| `public/demo/` | The real dashboard page, answering from a recording, so it runs without a server |
-| `public/demo/replay.js` | Answers the page's requests from `recording.json` |
-| `scripts/check-clean.mjs` | Fails if anything private is about to be published. Runs before every deploy |
-
-## Preview locally
-
-Any static file server works, for example:
+| Page | For | Limit |
+|---|---|---|
+| `index.html` | Business leaders. One action: book a demo | 550 words |
+| `compare.html` | Choosing between options | 600 |
+| `trust.html` | Leadership, security, IT | 600 |
+| `technical.html` | IT and developers | 700 |
+| `demo/` | The product, answering from a recording | |
 
 ```bash
-python3 -m http.server -d public 8000     # http://localhost:8000
+python3 -m http.server -d public 8000     # look at it: http://localhost:8000
+node scripts/check-site.mjs               # length, links, images, weight
+node scripts/check-clean.mjs              # nothing private
+node scripts/shots.mjs                    # retake the pictures from the demo (needs Chrome)
 ```
 
-## Publish
+## Record the demo again
 
-Push to `main`. The workflow in `.github/workflows/pages.yml` checks the files and publishes `public/`.
-Once, in the repository settings: **Pages → Build and deployment → Source: GitHub Actions**.
-
-## Update the demo recording
-
-The recording comes from the framework repository's dashboard demo:
+In the framework repository. `--live` uses Claude and costs money, up to the ceiling; answers that fail the checks are left out.
 
 ```bash
-# in the framework repository
-node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --theme theme.css --back ../          # scripted answers, no cost
-node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --theme theme.css --back ../ --live   # Claude answers (key needed)
+node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --theme theme.css --back ../
+node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --theme theme.css --back ../ --live --max-cost 2
 ```
 
-The demo data is generated. No real company's data belongs on this site.
-
-## Before sharing
-
-- Confirm the contact address in `public/index.html` (search for `CONTACT:`); it uses the one on xians.ai.
-- The framework link points to the private repository `99x-Internal/xians-copilot-framework`; visitors without access see "page not found", which the page explains.
-- Check names, claims and branding with whoever approves the release.
+Then retake the pictures. The contact address is in each page's "Book a demo" link.

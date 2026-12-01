@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and trust: Xians Copilot</title>
+<meta name="description" content="Where your data goes, who can see what, how accuracy is checked, and what is not proven yet.">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Security and trust: Xians Copilot">
+<meta property="og:description" content="Where your data goes, who can see what, how accuracy is checked, and what is not proven yet.">
+<meta property="og:url" content="https://99x-internal.github.io/xians.copilot/trust.html">
+<meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23F6F3EC'/><rect x='8' y='8' width='48' height='48' rx='8' fill='none' stroke='%231B1C18' stroke-width='3'/><path d='M20 22 L30 32 L20 42 M44 22 L34 32 L44 42' fill='none' stroke='%234A6A10' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-container">
+      <a class="brand" href="./" aria-label="Xians Copilot home"><img class="brand-logo" src="img/xians-logo-white.png" alt="Xians" width="80" height="28"><span class="brand-product">Copilot</span></a>
+      <a class="brand-by" href="https://99x.io" aria-label="by 99x"><span>by</span><img src="img/99xlogo.svg" alt="99x" width="32" height="16"></a>
+    </div>
+    <nav aria-label="Primary"><ul class="nav-list"><li class="hide-sm"><a href="compare.html">Compare</a></li><li class="hide-sm"><a href="trust.html" aria-current=page>Security and trust</a></li><li class="hide-sm"><a href="technical.html">For IT</a></li><li class="hide-sm"><a href="demo/">Try it</a></li><li><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-top"><div class="container"><h1>Security and trust</h1><p class="lede">What leadership, IT and security usually ask, answered plainly.</p></div></section>
+<section class="tight"><div class="container faq">
+<div><h2>Where does our data go?</h2><p>The rows needed for an answer go to the AI provider, currently Anthropic, under terms you agree with them. Nothing is sent until a person allows it. The rest stays in your environment.</p></div>
+<div><h2>What does the setup agent see?</h2><p>Names of tables and columns, counts, date ranges, and documents you give it. It is told not to read records or the login. Its provider receives what it sees.</p></div>
+<div><h2>Can someone see what they should not?</h2><p>Your own access rules are applied by software before anything reaches the AI. If access cannot be confirmed, nothing is shown. A check compares what real people can see with your own records.</p></div>
+<div><h2>Can it change our data?</h2><p>It is built to read. On SQL Server, setup refuses a login that can change data.</p></div>
+<div><h2>How do we know a figure is right?</h2><p>Your expert compares totals with reports you trust. Each figure can be opened to see how it was found. In our sample, a separate program recalculated 32,092 figures with no differences, and caught all 30 errors we planted.</p></div>
+<div><h2>Can the AI still be wrong?</h2><p>Yes. It can misunderstand a question or word something badly. Showing the source of every figure makes that visible, and each wrong answer becomes a test.</p></div>
+<div><h2>What did you learn before building this?</h2><p>In an earlier project, one function per question was safe but could only answer what someone had foreseen. In separate research on 22 questions, a smaller model given only a database’s structure got 9 right. Told what the data means, it got 20 or 22, depending on the design. That used an earlier system, with small samples.</p></div>
+<div><h2>What is not proven?</h2><p>No customer runs it in production. The full onboarding has not been completed with a customer. It has not been tested against other vendors’ products.</p></div>
+<div><h2>Do we depend on you?</h2><p>The software is under the MIT licence and runs in your environment. You keep the code, the definitions and the tests. Access is by request until its public release.</p></div>
+<div><h2>Before going live</h2><p>Your own sign-in, a secure place for keys, monitoring, data retention and the AI provider’s terms need to be in place. A checklist comes with it.</p></div>
+</div></section>
+<section class="alt"><div class="container"><div class="closing"><div><h2>Bring your security owner</h2><p>We go through this with them, on your own setup.</p></div><div class="actions"><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo on your data</a></div></div></div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Xians Copilot · MIT licence</span>
+    <nav aria-label="Footer"><a href="compare.html">Compare</a><a href="trust.html">Security and trust</a><a href="technical.html">For IT</a><a href="demo/">Try it</a><a href="https://xians.ai">Xians ACP</a><a href="https://99x.io">99x</a></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -27,6 +27,7 @@ jobs:
           node-version: 24
       # Nothing private may be published: secrets, internal links, names of private projects.
       - run: node scripts/check-clean.mjs
+      - run: node scripts/check-site.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

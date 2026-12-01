@@ -3,9 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xians Copilot: answers from your own data that you can act on</title>
-<meta name="description" content="Let leaders ask the business a question and get an answer in minutes, limited to what they may see and traceable to the source.">
+<title>Xians Copilot: ask your business a question, get a checked answer</title>
+<meta name="description" content="For companies whose managers wait for analysts. Ask in plain words and get an answer from your own data, limited to what each person may see.">
 <meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Xians Copilot: ask your business a question, get a checked answer">
+<meta property="og:description" content="For companies whose managers wait for analysts. Ask in plain words and get an answer from your own data, limited to what each person may see.">
+<meta property="og:url" content="https://99x-internal.github.io/xians.copilot/">
+<meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23F6F3EC'/><rect x='8' y='8' width='48' height='48' rx='8' fill='none' stroke='%231B1C18' stroke-width='3'/><path d='M20 22 L30 32 L20 42 M44 22 L34 32 L44 42' fill='none' stroke='%234A6A10' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,133 +20,102 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-
 <header class="site-header">
   <div class="container header-inner">
     <div class="brand-container">
-      <a class="brand" href="./" aria-label="Xians Copilot home">
-        <img class="brand-logo" src="img/xians-logo-white.png" alt="Xians" width="80" height="28">
-        <span class="brand-product">Copilot</span>
-      </a>
-      <a class="brand-by" href="https://99x.io" target="_blank" rel="noopener" aria-label="by 99x"><span>by</span><img src="img/99xlogo.svg" alt="99x" width="32" height="16"></a>
+      <a class="brand" href="./" aria-label="Xians Copilot home"><img class="brand-logo" src="img/xians-logo-white.png" alt="Xians" width="80" height="28"><span class="brand-product">Copilot</span></a>
+      <a class="brand-by" href="https://99x.io" aria-label="by 99x"><span>by</span><img src="img/99xlogo.svg" alt="99x" width="32" height="16"></a>
     </div>
-    <nav aria-label="Primary">
-      <ul class="nav-list">
-        <li class="hide-sm"><a href="#why">Why</a></li>
-        <li class="hide-sm"><a href="#compare">Compare</a></li>
-        <li class="hide-sm"><a href="#start">Getting started</a></li>
-        <li class="hide-sm"><a href="technical.html">For technical teams</a></li>
-        <li><a class="btn btn-primary" href="demo/">See the demo</a></li>
-      </ul>
-    </nav>
+    <nav aria-label="Primary"><ul class="nav-list"><li class="hide-sm"><a href="compare.html">Compare</a></li><li class="hide-sm"><a href="trust.html">Security and trust</a></li><li class="hide-sm"><a href="technical.html">For IT</a></li><li class="hide-sm"><a href="demo/">Try it</a></li><li><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo</a></li></ul></nav>
   </div>
 </header>
-
 <main id="main">
-<section class="hero-biz" id="top">
-  <div class="container">
-    <h1>Ask your business a question. Get an answer you can act on.</h1>
-    <p class="lede">Xians Copilot lets your people ask questions of your own company data in plain language. Each person sees only what they are allowed to see, and every figure can be traced to its source.</p>
-    <div class="hero-ctas"><a class="btn btn-primary" href="demo/">See the demo</a><a class="btn btn-secondary" href="#compare">Compare the alternatives</a></div>
-    <div class="threeup">
-      <div><b>Flexible</b><span>Answers the question you have today, not only the ones planned last year.</span></div>
-      <div><b>Accurate</b><span>Figures are calculated by software from your database. The AI explains them.</span></div>
-      <div><b>Quick to start</b><span>An agent does the setup. Your people guide it and approve.</span></div>
+
+<section class="top">
+  <div class="container top-grid">
+    <div>
+      <p class="for">For companies whose managers wait for answers</p>
+      <h1>Why did revenue fall? Ask, and see the answer.</h1>
+      <p class="lede">Xians Copilot answers your managers’ questions from your own business data, in plain words. Each person sees only what they are allowed to see.</p>
+      <div class="hero-ctas"><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo on your data</a><a class="btn btn-secondary" href="demo/">Try it yourself</a></div>
     </div>
+    <a class="shot" href="demo/"><img src="img/hero.webp" width="960" height="615" alt="A sales dashboard. Beside it, someone asks why revenue is lower than last year, and gets the figures and a chart of what changed." fetchpriority="high"><span class="cap">The product, on sample data</span></a>
   </div>
 </section>
 
-<section class="alt" id="problem">
-  <div class="container split">
-    <div>
-      <h2>You have the data. Getting an answer from it is the hard part.</h2>
-      <p class="lede">Companies have invested for years in systems that record everything. Yet a simple follow-up question in a leadership meeting still ends with “we will get back to you”.</p>
-    </div>
-    <div>
-      <div class="pain"><q>Why did margin fall in the North?</q><p>The dashboard shows that it fell. Finding out why means a request to an analyst, and the decision waits for it.</p></div>
-      <div class="pain"><q>Whose number is right?</q><p>Two reports define revenue differently, so the meeting is spent on the figure instead of the decision.</p></div>
-      <div class="pain"><q>Can we just put AI on it?</q><p>People already paste company data into chat tools. Nobody can say who saw what, or whether the answer was right.</p></div>
-    </div>
+<section class="alt" id="story">
+  <div class="container">
+    <div class="head-left"><h2>Monday’s meeting, without “we will get back to you”</h2></div>
+    <ol class="story">
+      <li><div class="pic"><img loading="lazy" src="img/answer.webp" width="420" height="300" alt="The question, and an answer: revenue was $4.54M, $77k below last year. Bikes fell by $258k."></div><h3>Someone asks</h3><p>The dashboard shows that revenue fell. Now anyone can ask why, in their own words.</p></li>
+      <li><div class="pic"><img loading="lazy" src="img/chart.webp" width="420" height="300" alt="A chart from last year’s revenue to this year’s, with the change from each product category."></div><h3>It shows what changed</h3><p>Every part adds up to the total, or the chart is not shown. Click one to go deeper.</p></li>
+      <li><div class="pic"><img loading="lazy" src="img/refused.webp" width="420" height="300" alt="A store manager asks about gross profit and is told they do not have access to that figure."></div><h3>It keeps to the rules</h3><p>A store manager asks about profit and is refused. Your own access rules decide, not the AI.</p></li>
+    </ol>
   </div>
 </section>
 
 <section id="why">
   <div class="container">
-    <div class="head-left"><h2>AI can already talk about your data. Trusting it is what is missing.</h2>
-      <p>An impressive pilot is easy. It stalls when someone asks three questions: is the number right, who can see it, and what happens when we ask something new? We built two generations of an AI assistant for a real business. In separate research, we measured four ways of giving AI access to data. This is what we learned, and what we built because of it.</p></div>
-    <div class="why"><h3>Flexible</h3><p>You describe your business once, in your own words: what a sale is, what margin means. People can then combine those in ways nobody planned for. A new question usually needs no new development.</p>
-      <div class="learned"><b>What we learned</b>Our first assistant had one function for each question. It was safe, but it could only answer what someone had foreseen. The simpler rebuild answered more questions, and a correction reached users within the hour.</div></div>
-    <div class="why"><h3>Accurate</h3><p>The AI works out what you are asking. Software then does the calculation. If a name is unclear, it asks you. If the parts of an explanation do not add up, the chart is not shown.</p>
-      <div class="learned"><b>What we measured</b>We asked the same 22 questions four ways. A smaller AI model given only the database’s structure got 9 right, and many wrong answers sounded confident. Told what the data means in business terms, it got 20 or 22, depending on the design.</div></div>
-    <div class="why" style="border-bottom:1px solid var(--line-strong)"><h3>Controlled</h3><p>Who may see what is taken from your own systems and applied by software to every question. The AI is never asked to keep a secret, because it never receives what the person may not see.</p>
-      <div class="learned"><b>What we learned</b>When we tested our own safeguards by breaking them on purpose, four that looked correct turned out to do nothing. So the checks that come with Xians Copilot are themselves tested by causing leaks and wrong figures on purpose.</div></div>
-    <p class="note">The 22-question research used an earlier system built on the same idea, not this product, with small samples. Pre-written functions also scored 22 of 22, at about a third of the AI usage, on questions they had been written for. The comparison of our two assistants is experience from one project, not a controlled test.</p>
+    <div class="head-left"><h2>Why this, and not another AI chat</h2></div>
+    <div class="three">
+      <div><h3>The AI does not do the sums</h3><p>It works out what is being asked. Software calculates from your database, and you can open the source of any figure.</p></div>
+      <div><h3>It cannot show what it never receives</h3><p>Each question is limited to that person’s data before the AI sees anything.</p></div>
+      <div><h3>It answers what nobody planned</h3><p>You describe your business once. People combine it in new ways, without waiting for a new report.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="alt" id="compare">
+<section class="alt" id="alternatives">
   <div class="container">
-    <div class="head-left"><h2>Where it stands against the alternatives</h2><p>Every option here is right for someone. The last row says when.</p></div>
-    <div class="cmp-wrap"><table class="cmp"><caption class="sr">Xians Copilot compared with four alternatives</caption><thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Analysts and reports</th><th scope="col">AI chat on exported files</th><th scope="col">Your data platform’s AI</th><th scope="col">A bot built question by question</th><th scope="col" class=us>Xians Copilot</th></tr></thead><tbody><tr><th scope="row">Can answer a question nobody planned</th><td>Yes, when someone has time</td><td>Yes, about the files it was given</td><td>Yes, within the data prepared for it</td><td>No. Each new question is development work</td><td class=us>Yes, within the data described to it</td></tr><tr><th scope="row">Keeps people to what they may see</th><td>Yes, through your existing controls</td><td>Depends on who shares which file</td><td>Yes, through the platform’s access rules</td><td>If built into every function</td><td class=us>Yes. Your rules, applied by code to every question</td></tr><tr><th scope="row">Shows where a number came from</th><td>Ask the analyst</td><td>Often hard to check</td><td>Usually, the query can be inspected</td><td>If built</td><td class=us>Always: the question as understood, the access applied and the query</td></tr><tr><th scope="row">Explains why a number changed</th><td>Yes, by hand</td><td>Can try, without a guarantee that the parts add up</td><td>Varies by product</td><td>If built</td><td class=us>Yes, and the parts must add up or the chart is not shown</td></tr><tr><th scope="row">Works on the data where it is</th><td>Yes</td><td>No, data is exported first</td><td>Data modelled in, or connected to, that platform</td><td>Yes</td><td class=us>Yes, directly on SQL Server today</td></tr><tr><th scope="row">Can live inside your own product</th><td>Reports can</td><td>No</td><td>Embedding options vary</td><td>Yes</td><td class=us>Yes. You own the screens and the code</td></tr><tr><th scope="row">What it takes to start</th><td>Nothing new</td><td>Minutes</td><td>A prepared data model and the right licences</td><td>A project for each set of questions</td><td class=us>A conversation with a setup agent, then your approvals</td></tr><tr class=best><th scope="row">Best when</th><td>The question is rare or needs judgement</td><td>The data is not sensitive and the stakes are low</td><td>Your data and people already live there</td><td>There are few, fixed, repeated questions</td><td class=us>People ask new questions of sensitive operational data, or you want this in your product</td></tr></tbody></table><div class="cmp-cards"><details class=us open><summary>Xians Copilot</summary><dl><dt>Can answer a question nobody planned</dt><dd>Yes, within the data described to it</dd><dt>Keeps people to what they may see</dt><dd>Yes. Your rules, applied by code to every question</dd><dt>Shows where a number came from</dt><dd>Always: the question as understood, the access applied and the query</dd><dt>Explains why a number changed</dt><dd>Yes, and the parts must add up or the chart is not shown</dd><dt>Works on the data where it is</dt><dd>Yes, directly on SQL Server today</dd><dt>Can live inside your own product</dt><dd>Yes. You own the screens and the code</dd><dt>What it takes to start</dt><dd>A conversation with a setup agent, then your approvals</dd><dt>Best when</dt><dd>People ask new questions of sensitive operational data, or you want this in your product</dd></dl></details><details><summary>Analysts and reports</summary><dl><dt>Can answer a question nobody planned</dt><dd>Yes, when someone has time</dd><dt>Keeps people to what they may see</dt><dd>Yes, through your existing controls</dd><dt>Shows where a number came from</dt><dd>Ask the analyst</dd><dt>Explains why a number changed</dt><dd>Yes, by hand</dd><dt>Works on the data where it is</dt><dd>Yes</dd><dt>Can live inside your own product</dt><dd>Reports can</dd><dt>What it takes to start</dt><dd>Nothing new</dd><dt>Best when</dt><dd>The question is rare or needs judgement</dd></dl></details><details><summary>AI chat on exported files</summary><dl><dt>Can answer a question nobody planned</dt><dd>Yes, about the files it was given</dd><dt>Keeps people to what they may see</dt><dd>Depends on who shares which file</dd><dt>Shows where a number came from</dt><dd>Often hard to check</dd><dt>Explains why a number changed</dt><dd>Can try, without a guarantee that the parts add up</dd><dt>Works on the data where it is</dt><dd>No, data is exported first</dd><dt>Can live inside your own product</dt><dd>No</dd><dt>What it takes to start</dt><dd>Minutes</dd><dt>Best when</dt><dd>The data is not sensitive and the stakes are low</dd></dl></details><details><summary>Your data platform’s AI</summary><dl><dt>Can answer a question nobody planned</dt><dd>Yes, within the data prepared for it</dd><dt>Keeps people to what they may see</dt><dd>Yes, through the platform’s access rules</dd><dt>Shows where a number came from</dt><dd>Usually, the query can be inspected</dd><dt>Explains why a number changed</dt><dd>Varies by product</dd><dt>Works on the data where it is</dt><dd>Data modelled in, or connected to, that platform</dd><dt>Can live inside your own product</dt><dd>Embedding options vary</dd><dt>What it takes to start</dt><dd>A prepared data model and the right licences</dd><dt>Best when</dt><dd>Your data and people already live there</dd></dl></details><details><summary>A bot built question by question</summary><dl><dt>Can answer a question nobody planned</dt><dd>No. Each new question is development work</dd><dt>Keeps people to what they may see</dt><dd>If built into every function</dd><dt>Shows where a number came from</dt><dd>If built</dd><dt>Explains why a number changed</dt><dd>If built</dd><dt>Works on the data where it is</dt><dd>Yes</dd><dt>Can live inside your own product</dt><dd>Yes</dd><dt>What it takes to start</dt><dd>A project for each set of questions</dd><dt>Best when</dt><dd>There are few, fixed, repeated questions</dd></dl></details></div></div>
-    <p class="note">“Your data platform’s AI” means products such as <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction">Copilot in Power BI</a>, <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst">Snowflake Cortex Analyst</a> and <a href="https://docs.databricks.com/aws/en/genie-agents/concepts">Databricks Genie</a>. They differ from each other and change quickly, so check the details with the vendor. This is our own reading of public documentation from December 2026. We have not tested these products against Xians Copilot.</p>
-    <div class="two" style="margin-top:36px">
-      <div class="card green"><h3>Choose Xians Copilot when</h3><ul><li>Decisions wait on questions your reports did not foresee</li><li>The data is sensitive and people may see different parts of it</li><li>You want this inside your own product or portal</li><li>You want to own the solution rather than rent a feature</li></ul></div>
-      <div class="card"><h3>Choose something else when</h3><ul><li>Your data already sits in a platform whose AI meets your needs</li><li>The same few questions repeat: a report is cheaper</li><li>Nobody can say what the right answer would be</li><li>You need a mature vendor product with a track record today</li></ul></div>
-    </div>
+    <div class="head-left"><h2>How it compares</h2></div>
+    <dl class="alts">
+      <div><dt>Asking an analyst</dt><dd>Best for judgement. Slow for the everyday “why?”.</dd></div>
+      <div><dt>Pasting data into an AI chat</dt><dd>Quick. Hard to check, and the data leaves your control.</dd></div>
+      <div><dt>Your BI tool’s AI</dt><dd>Strong if your data and people already live there.</dd></div>
+      <div><dt>A bot built for set questions</dt><dd>Reliable. Each new question is a project.</dd></div>
+      <div class="us"><dt>Xians Copilot</dt><dd>New questions, on the data where it is, in your own product, and yours to keep.</dd></div>
+    </dl>
+    <p><a href="compare.html">Compare in detail, and when to choose something else</a></p>
   </div>
 </section>
 
 <section id="start">
+  <div class="container">
+    <div class="head-left"><h2>An agent sets it up. You make the decisions.</h2></div>
+    <ol class="three nums">
+      <li><h3>Connect</h3><p>Your IT types in a read-only login. An AI agent does the rest of the setup.</p></li>
+      <li><h3>Explain</h3><p>The agent asks what your figures mean, in business words. Your people answer.</p></li>
+      <li><h3>Check</h3><p>Compare its totals with a report you trust. Then decide who starts using it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt" id="cost">
   <div class="container split">
+    <div><h2>What it costs</h2></div>
     <div>
-      <h2>An agent sets it up. Your people stay in charge.</h2>
-      <p class="lede">Setup is usually where good ideas go to wait. Here, an AI agent does the installing, connecting, describing and testing. It stops for a person wherever judgement is needed.</p>
-      <p class="say"><small>All you say to start</small>“Set up a quick demo for Acme: sales by region.”</p>
-      <p class="note">In our test, the agent went from a ready connection to a finished, checked demo in 85 seconds, and its totals matched figures we had calculated separately. That was one run on a small test database of five tables, with the business questions already answered. A real database takes longer.</p>
-    </div>
-    <div class="steps" role="group" aria-label="What the agent does and what you do">
-      <div class="h">The agent</div><div class="h you">You</div><div class="ag">Creates and installs everything</div><div class="you"></div><div class="ag">Waits</div><div class="you">Type a read-only login. The agent does not ask for it</div><div class="ag">Learns the structure of your data: names and counts, not records</div><div class="you"></div><div class="ag">Proposes what to show, in plain words</div><div class="you">Confirm what the figures mean</div><div class="ag">Builds it and tests fields, access and totals</div><div class="you"></div><div class="ag">Starts it, and lists every assumption it made</div><div class="you">Compare one total with a report you trust</div><div class="ag"></div><div class="you">Decide whether any records may go to the AI provider</div>
-    </div>
-  </div>
-  <div class="container" style="margin-top:56px">
-    <div class="two">
-      <div class="card tan"><h3>First, a demo on your data</h3><p>Shows your leaders what is possible. Nothing is signed off, the figures are marked as unverified, and it runs on one computer.</p></div>
-      <div class="card mint"><h3>Then, a real release</h3><p>Your expert confirms the definitions, your security owner confirms who sees what, and one group starts using it. The agent does the work between those decisions.</p></div>
+      <p class="big">No licence fee. You pay for AI use, hosting and your people’s time.</p>
+      <p>An answer cost $0.007 to $0.05 in earlier test runs. <b>For example,</b> 40 people asking five questions each working day is about 4,200 answers a month: roughly <b>$30 to $210</b> in AI use. Each person’s daily spending can be capped.</p>
     </div>
   </div>
 </section>
 
-<section class="alt" id="questions">
-  <div class="container">
-    <div class="head-left"><h2>What your leadership team will ask</h2></div>
-    <div class="faq">
-      <div><h3>CEO: What do we get from it?</h3><p>Shorter time from question to decision. Agree on a handful of questions that matter before starting, and measure how long each takes today.</p></div>
-      <div><h3>CFO: What does it cost?</h3><p>There is no licence fee: the software is under the MIT licence, and access is by request until its public release. You pay for AI use, hosting and your people’s time. In recorded test runs an answer cost between $0.007 and $0.05. Each answer shows its cost, and daily spending per user can be capped.</p></div>
-      <div><h3>CIO: What do we have to change?</h3><p>It reads your existing SQL Server database through a read-only login, so nothing has to move. Other databases need a connector first. It runs in your own environment.</p></div>
-      <div><h3>CISO: Where does our data go?</h3><p>The records needed to answer a question are sent to the AI provider, currently Anthropic. You agree those terms directly with them. In a demo, none are sent until a person switches it on. The setup agent’s provider sees table and column names.</p></div>
-      <div><h3>COO: How do we know it is right?</h3><p>Your own expert checks answers against the system you already trust. In our sample, a separate program recalculated 32,092 figures with no differences, and caught all 30 errors we planted.</p></div>
-      <div><h3>Board: How proven is it?</h3><p>It is new. The evidence so far is from generated data and earlier systems, and no client runs it in production yet. A small, measured first release is the right way to start.</p></div>
-    </div>
+<section id="straight">
+  <div class="container split">
+    <div><h2>Before you ask</h2></div>
+    <ul class="plain">
+      <li><b>It is new.</b> Tested on generated data, with no customer in production yet.</li>
+      <li><b>It reads SQL Server today.</b> Other databases need a connector.</li>
+      <li><b>The rows behind an answer go to an AI provider,</b> currently Anthropic, once you allow it. <a href="trust.html">What goes where</a></li>
+    </ul>
   </div>
 </section>
-
-<section>
-  <div class="container">
-    <div class="closing">
-      <div><h2>Bring the question you cannot get answered</h2><p>We will show it on your data, with your expert in the room, and tell you plainly if another option suits you better.</p></div>
-      <div class="actions"><a class="btn btn-primary" href="mailto:hello@99x.io?subject=Xians%20Copilot">Talk to us</a><a class="btn btn-ghost" href="technical.html">For technical teams</a></div>
-    </div>
-  </div>
-</section>
+<section class="alt"><div class="container"><div class="closing"><div><h2>Bring one question you cannot get answered</h2><p>We show the answer on your own data, with your expert in the room, and say so if another option suits you better.</p></div><div class="actions"><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo on your data</a></div></div></div></section>
 </main>
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span>Xians Copilot Framework · MIT licensed · The demo uses generated data and recorded answers</span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/99x-Internal/xians-copilot-framework" target="_blank" rel="noopener">GitHub (access required)</a>
-      <a href="https://xians.ai" target="_blank" rel="noopener">Xians ACP</a>
-      <a href="https://99x.io" target="_blank" rel="noopener">99x</a>
-    </nav>
+    <span>Xians Copilot · MIT licence</span>
+    <nav aria-label="Footer"><a href="compare.html">Compare</a><a href="trust.html">Security and trust</a><a href="technical.html">For IT</a><a href="demo/">Try it</a><a href="https://xians.ai">Xians ACP</a><a href="https://99x.io">99x</a></nav>
   </div>
 </footer>
 </body>

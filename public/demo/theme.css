@@ -36,5 +36,5 @@ form.ask button:hover { background: #8EC22A; }
 .chip:hover { border-color: #4A6A10; color: #4A6A10; }
 .demo-banner { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 7px 16px; background: #F5FAE6; border-bottom: 1px solid rgba(164, 214, 60, 0.4); color: #4A6A10; font: 500 13px/1.4 'Inter', system-ui, sans-serif; }
 .demo-banner a { color: #1B1C18; font-weight: 600; }
-/* The banner adds a line above the header; keep the app inside the window on wide screens. */
-@media (min-width: 1101px) { .app { height: calc(100% - 84px); } }
+header.top .me { display: none; }
+.hint { color: #54564E; }
