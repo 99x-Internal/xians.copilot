@@ -239,14 +239,19 @@ table.cmp { border-collapse: collapse; width: 100%; min-width: 980px; font-size:
 .page-top { padding: 56px 0 36px; } .page-top .lede { margin: 0; } .page-top h1 { margin-bottom: 10px; font-size: clamp(2rem, 4vw, 3rem); }
 .tight { padding: 8px 0 80px; } .faq h2 { font-size: 1.25rem; margin: 0 0 6px; } .two { margin-top: 36px; }
 .nav-list a[aria-current] { color: #fff; }
-#story, #why, #alternatives, #start, #cost, #straight { padding: 68px 0; }
+#story, #why, #ask, #alternatives, #start, #cost { padding: 68px 0; }
 .head-left { margin-bottom: 32px; } .head-left h2 { margin: 0; }
 @media (max-width: 860px) {
   .top { padding: 36px 0 44px; } .top-grid, .story, .three { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .story .pic { height: 240px; } .alts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px; }
-  #story, #why, #alternatives, #start, #cost, #straight { padding: 48px 0; }
+  #story, #why, #ask, #alternatives, #start, #cost { padding: 48px 0; }
 }
 @media (max-width: 520px) { .top .btn { width: 100%; } }
 .fine, .flow .who { color: var(--ink-muted); }
 .shot { text-decoration: none; } .shot .cap { display: block; padding: 7px 12px; font-size: .82rem; color: var(--ink-muted); background: var(--surface); border-top: 1px solid var(--line); }
 .story .pic { grid-template-rows: minmax(0, 1fr); overflow: hidden; } .story .pic img { max-height: 100%; min-height: 0; }
+.asks { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.asks > div { border-top: 1px solid var(--line-strong); padding: 18px 0 20px; }
+.asks dt { color: var(--brand-deep); font-weight: 600; font-size: .92rem; } .asks dd { margin: 4px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.3; }
+#start h2, #cost h2 { margin: 0; } #start .big { margin: 0; }
+@media (max-width: 860px) { .asks { grid-template-columns: minmax(0, 1fr); } }
