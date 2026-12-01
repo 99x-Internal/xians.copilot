@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xians Copilot Framework</title>
+<meta name="description" content="Assistants that answer questions from your business data, with access enforced in code and every number traceable to its source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #eef1f5; --ink: #111a24; --muted: #4f5d6c; --faint: #7d8a98;
+  --line: #dde3ea; --accent: #0f5e9c; --accent-ink: #ffffff; --accent-soft: #e3eef8; --good: #1d7a4d; --bad: #b4372f;
+  --radius: 12px; --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 8px 24px rgba(16, 24, 40, .06);
+  --f: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1117; --surface: #131b24; --surface-2: #19232e; --ink: #e8edf2; --muted: #a3b0be; --faint: #6f7d8b;
+    --line: #26323f; --accent: #63a9e6; --accent-ink: #08131d; --accent-soft: #15283a; --good: #4cc08a; --bad: #ef7a70;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25); color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+code, pre { font-family: var(--mono); font-size: .88em; }
+
+nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+.logo svg { width: 26px; height: 26px; }
+nav .links { margin-left: auto; display: flex; gap: 22px; align-items: center; font-size: 14px; }
+nav .links a { color: var(--muted); text-decoration: none; }
+nav .links a:hover { color: var(--ink); }
+@media (max-width: 760px) { nav .links a:not(.btn) { display: none; } }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.btn.ghost:hover { border-color: var(--accent); }
+nav .btn { padding: 7px 14px; font-size: 14px; }
+
+header.hero { padding: 88px 0 64px; }
+.eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+h1 { font-size: clamp(38px, 5.6vw, 64px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 22px; max-width: 14ch; }
+.lead { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 60ch; margin: 0 0 32px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+@media (max-width: 920px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } header.hero { padding-top: 56px; } }
+
+.mock { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.mock .bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.mock .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.mock .body { padding: 18px; display: grid; gap: 14px; }
+.bubble { border-radius: 12px; padding: 10px 14px; font-size: 14px; max-width: 92%; }
+.bubble.q { justify-self: end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 3px; }
+.bubble.a { background: var(--surface-2); border-bottom-left-radius: 3px; }
+.mock svg.wf { width: 100%; height: auto; display: block; }
+.trace { font: 12px/1.5 var(--mono); color: var(--muted); background: var(--surface-2); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
+
+section { padding: 72px 0; }
+section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 14px; max-width: 24ch; }
+.sub { color: var(--muted); font-size: 18px; max-width: 64ch; margin: 0 0 40px; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .grid3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+section.alt .card { background: var(--bg); }
+.card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -.01em; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.icon { width: 36px; height: 36px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
+.icon svg { width: 20px; height: 20px; }
+
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; align-items: stretch; margin: 8px 0 28px; }
+.flow .step { position: relative; padding: 18px 16px; background: var(--surface); border: 1px solid var(--line); border-right: 0; }
+.flow .step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.flow .step:last-child { border-right: 1px solid var(--line); border-radius: 0 var(--radius) var(--radius) 0; }
+.flow .step b { display: block; font-size: 15px; margin-bottom: 4px; }
+.flow .step span { font-size: 13px; color: var(--muted); }
+.flow .who { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.flow .who.model { color: var(--faint); } .flow .who.server { color: var(--accent); }
+@media (max-width: 900px) { .flow { grid-template-columns: minmax(0, 1fr); } .flow .step, .flow .step:first-child, .flow .step:last-child { border: 1px solid var(--line); border-bottom: 0; border-radius: 0; } .flow .step:first-child { border-radius: var(--radius) var(--radius) 0 0; } .flow .step:last-child { border-bottom: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); } }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.stat .n { font-size: 34px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat .l { color: var(--muted); font-size: 14px; }
+.fine { color: var(--faint); font-size: 13px; margin-top: 16px; max-width: 80ch; }
+
+.phases { counter-reset: p; display: grid; gap: 12px; }
+.phase { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+section.alt .phase { background: var(--bg); }
+.phase .num { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
+.phase b { display: block; margin-bottom: 2px; }
+.phase .do, .phase .gate { font-size: 15px; color: var(--muted); }
+.phase .gate::before { content: "Gate: "; font-weight: 600; color: var(--ink); }
+@media (max-width: 760px) { .phase { grid-template-columns: 40px minmax(0, 1fr); } .phase .gate { grid-column: 2; } }
+
+pre.term { background: #0f1720; color: #dbe6f0; border-radius: var(--radius); padding: 20px 22px; overflow-x: auto; margin: 0; line-height: 1.7; }
+pre.term .c { color: #7b8ea3; } pre.term .ok { color: #6fd3a0; }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; color: var(--muted); background: var(--surface); }
+
+footer { padding: 40px 0 56px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
+.contact { background: var(--accent); color: var(--accent-ink); border-radius: 20px; padding: 44px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.contact h2 { color: inherit; margin: 0 0 8px; }
+.contact p { margin: 0; opacity: .9; max-width: 56ch; }
+.contact .btn { background: var(--accent-ink); color: var(--accent); }
+@media (max-width: 760px) { .contact { grid-template-columns: minmax(0, 1fr); padding: 28px; } }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Xians Copilot Framework, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M9 21l5-5-5-5M17 22h7" stroke="var(--accent-ink)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Xians Copilot
+    </a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#proof">Proof</a>
+      <a href="#adopt">Adoption</a>
+      <a href="#build">For developers</a>
+      <a class="btn primary" href="demo/">Try the demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Conversational analytics, done safely</span>
+      <h1>Ask your data. Trust the answer.</h1>
+      <p class="lead">Xians Copilot Framework builds assistants that answer questions from your business data, in your words, beside the dashboards your people already use. Access is enforced in code, every number traces back to its source, and accuracy is measured, not assumed.</p>
+      <div class="cta">
+        <a class="btn primary" href="demo/">Try the live demo →</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <div class="mock" role="img" aria-label="Example: a manager asks why revenue is lower than last year and gets a waterfall chart that reconciles from last year's total to this year's.">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="body">
+        <div class="bubble q">Why is revenue lower than last year?</div>
+        <div class="bubble a"><b>$4.54M</b> in Jan–Oct, $77k (1.7%) below last year. Bikes fell $258k; camping and clothing grew.</div>
+        <svg class="wf" viewBox="0 0 360 150" aria-hidden="true">
+          <g font-family="Inter, sans-serif" font-size="10" fill="var(--muted)">
+            <rect x="12" y="20" width="40" height="110" rx="3" fill="var(--faint)" opacity=".55"/><text x="32" y="145" text-anchor="middle">2025</text>
+            <rect x="70" y="20" width="40" height="58" rx="3" fill="var(--bad)" opacity=".8"/><text x="90" y="145" text-anchor="middle">Bikes</text>
+            <rect x="128" y="54" width="40" height="24" rx="3" fill="var(--good)" opacity=".8"/><text x="148" y="145" text-anchor="middle">Camping</text>
+            <rect x="186" y="48" width="40" height="6" rx="2" fill="var(--good)" opacity=".8"/><text x="206" y="145" text-anchor="middle">Access.</text>
+            <rect x="244" y="42" width="40" height="6" rx="2" fill="var(--good)" opacity=".8"/><text x="264" y="145" text-anchor="middle">Footwear</text>
+            <rect x="302" y="42" width="40" height="88" rx="3" fill="var(--accent)"/><text x="322" y="145" text-anchor="middle">2026</text>
+          </g>
+        </svg>
+        <div class="trace">explain_change · revenue by category · scope: 6 stores
+reconciles: 4,618,797 − 258,131 + … = 4,541,378 ✓</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="alt" id="problem">
+  <div class="wrap">
+    <h2>Chat on data usually fails in three ways</h2>
+    <p class="sub">A model that writes SQL is a fine demo and a risky product. The failures are quiet: the answer looks right.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+        <h3>Data leaks across users</h3>
+        <p>Access rules written into a prompt can be talked around. One clever question shows a manager another company's figures.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+        <h3>Numbers that are almost right</h3>
+        <p>A wrong join, a deleted row counted, a total that does not match the report. Nobody notices until a decision is made on it.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2.5-2.5 4M12 17h.01"/></svg></div>
+        <h3>No way to prove it works</h3>
+        <p>"It looked good in the demo" is not evidence. Without a method, accuracy is a feeling, and every model update resets it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>The model asks. The server decides.</h2>
+    <p class="sub">The model never writes SQL. It fills in a small, structured question. Code checks it against a description of your data and the user's access, adds the access filter itself, and runs it read-only. A prompt cannot talk its way around rules that are not in the prompt.</p>
+    <div class="flow" role="list">
+      <div class="step" role="listitem"><div class="who model">Model</div><b>Understands the question</b><span>"Why is revenue down?" becomes revenue, by category, this year vs last.</span></div>
+      <div class="step" role="listitem"><div class="who server">Server</div><b>Checks the names</b><span>"Mountian bike" is matched to real products the user may see, or put back to them as options.</span></div>
+      <div class="step" role="listitem"><div class="who server">Server</div><b>Applies access</b><span>The user's stores, tenant and permissions are added in code, from your own access tables.</span></div>
+      <div class="step" role="listitem"><div class="who server">Server</div><b>Computes and reconciles</b><span>Parameterised, read-only SQL. A waterfall that does not add up is never shown.</span></div>
+      <div class="step" role="listitem"><div class="who model">Model</div><b>Explains the result</b><span>Facts first, interpretation marked as such. Every figure from a tool result.</span></div>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>Describe the data once</h3><p>An ontology lists your measures and dimensions in your business's words. A new question is usually a data change, not new code.</p></div>
+      <div class="card"><h3>Explainable by default</h3><p>Under every answer: the interpreted question, the user's scope and the SQL. Every request is logged with its trace, cost and outcome.</p></div>
+      <div class="card"><h3>Cost under control</h3><p>Cost per answer is visible from day one, with a daily cap per user. Prompt caching keeps the stable part cheap.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="product">
+  <div class="wrap">
+    <h2>What your users get</h2>
+    <p class="sub">Two starting points, both running on your data from the first week, plus the same tools inside the AI assistants your staff already use.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></div>
+        <h3>Dashboard + chat</h3>
+        <p>A report beside an assistant that explains it. "Why did this change?" gets a waterfall that adds up; click a bar to drill down; charts against last year and budget.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>Chat</h3>
+        <p>Questions and answers with tables, for support, finance or operations. Misspelled names are resolved against real values before anything runs.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
+        <h3>In the tools staff use</h3>
+        <p>The same governed tools over MCP, in Claude, GitHub Copilot or Cursor. Access is checked the same way, whatever the client.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <h2>Accuracy you can measure</h2>
+    <p class="sub">Two layers, two methods. Every figure is recalculated by an independent program that shares no code with the assistant. Every answer is tested against a signed-off question set, repeatedly, with confidence intervals, because model answers vary.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">32,092</div><div class="l">figures recalculated independently, 0 mismatches</div></div>
+      <div class="stat"><div class="n">30 / 30</div><div class="l">deliberately planted errors caught by the check</div></div>
+      <div class="stat"><div class="n">114</div><div class="l">access checks per demo, across every kind of user, 0 leaks</div></div>
+      <div class="stat"><div class="n">pass<sup>5</sup></div><div class="l">answers scored over 5 trials each, reported with 95% intervals</div></div>
+    </div>
+    <p class="fine">Figures from the framework's dashboard demo on generated retail data, December 2026. The same checks run in every client project (<code>xians check</code>) and in continuous integration; on a client's own data they are rerun before go-live.</p>
+  </div>
+</section>
+
+<section class="alt" id="adopt">
+  <div class="wrap">
+    <h2>Adoption, in phases with sign-offs</h2>
+    <p class="sub">A proven delivery method, not a big-bang project. Each phase ends with a check that passes and a person who signs off. A coding agent can do the reading and writing; the decisions stay with people who are accountable for them.</p>
+    <div class="phases">
+      <div class="phase"><div class="num">0</div><div><b>Real questions</b><div class="do">Twenty questions from your users, with expected answers.</div></div><div class="gate">your domain expert signs the list off.</div></div>
+      <div class="phase"><div class="num">1</div><div><b>Inventory</b><div class="do">The reports and systems that answer them today; a read-only login.</div></div><div class="gate">nothing important is missing.</div></div>
+      <div class="phase"><div class="num">2</div><div><b>Describe the data</b><div class="do">Your measures and dimensions, in your words; every field tested against the database.</div></div><div class="gate">the expert confirms each definition.</div></div>
+      <div class="phase"><div class="num">3</div><div><b>Guarantees</b><div class="do">Your access rules, read from your own systems; the isolation checks pass for every kind of user.</div></div><div class="gate">your security owner confirms who sees what.</div></div>
+      <div class="phase"><div class="num">4</div><div><b>Thin slice in production</b><div class="do">One area of data, one group of real users, real sign-in.</div></div><div class="gate">a real user gets a real answer, with its trace and cost.</div></div>
+      <div class="phase"><div class="num">5</div><div><b>Daily verification</b><div class="do">Every wrong answer becomes a test case and a definition fix.</div></div><div class="gate">mismatches fall week on week, confirmed in writing.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap grid2" style="align-items:center">
+    <div>
+      <h2>For developers: a package, not a fork</h2>
+      <p class="sub" style="margin-bottom:20px">A client project installs the framework and starts from a working starter on sample data. Fixes arrive with an update; the client's ontology, access rules and screens stay theirs.</p>
+      <p style="color:var(--muted);margin:0">Instructions for coding agents ship with every project, with the same checks for all of them:</p>
+      <div class="tools"><span class="chip">Claude Code</span><span class="chip">GitHub Copilot</span><span class="chip">Cursor</span><span class="chip">MCP</span><span class="chip">TypeScript</span><span class="chip">SQL Server</span></div>
+    </div>
+<pre class="term" aria-label="Terminal example"><span class="c"># a new client project, running on sample data</span>
+npx xians-copilot-framework init acme-assistant
+cd acme-assistant &amp;&amp; npm install
+
+<span class="c"># the checks every change must pass</span>
+npx xians check
+<span class="ok">PASS</span>  smoke      58 fields queried, 0 failed
+<span class="ok">PASS</span>  isolation  114 access checks, 0 leaks
+<span class="ok">PASS</span>  golden     5 cases match reference SQL
+
+npm run dev   <span class="c"># http://localhost:3000</span></pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>See it on your own data</h2>
+        <p>Bring twenty real questions. We will show what a first slice looks like, how its accuracy is measured, and what it costs per answer.</p>
+      </div>
+      <!-- CONTACT: replace the link below with the approved contact address before sharing this page. -->
+      <a class="btn" href="demo/">Try the demo first →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Xians Copilot Framework · open source under the Apache License 2.0</span>
+    <span>The demo uses generated data. No real company's data appears on this site.</span>
+  </div>
+</footer>
+
+</body>
+</html>
