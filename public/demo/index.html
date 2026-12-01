@@ -160,7 +160,7 @@ form.ask button:disabled { opacity: .5; cursor: default; }
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<div class="demo-banner" role="note">Recorded demo on generated data. Simple built-in answers, not AI. <a href="../">Back to the overview</a></div>
+<div class="demo-banner" role="note">Recorded demo on generated data. Answers by Claude. <a href="../">Back to the overview</a></div>
 <header class="top">
   <div class="brand"><span class="mark" aria-hidden="true"></span><span id="brand-title">Dashboard</span> <small id="brand-tagline"></small></div>
   <div class="who">
@@ -216,7 +216,7 @@ form.ask button:disabled { opacity: .5; cursor: default; }
   </aside>
 </div>
 
-<script>window.DASHBOARD = {"title":"Retail dashboard","tagline":"Sample data","intro":"Pick a question below, or click a bar or a row to dig deeper. Then change the person at the top right and ask again: each person gets only what they may see.","defaultUser":"u_maya","users":[{"id":"u_ava","label":"Ava Brooks (store manager, Alder Outdoor)"},{"id":"u_leo","label":"Leo Grant (regional manager, Alder Outdoor)"},{"id":"u_maya","label":"Maya Patel (ceo, Alder Outdoor)"},{"id":"u_noah","label":"Noah Kim (ceo, Birch Home)"}],"samples":[{"text":"Why is revenue lower than last year?"},{"text":"Why is gross profit below budget?"},{"text":"Show revenue by month against last year and budget"},{"text":"Which regions explain the change in revenue?"},{"user":"u_ava","text":"Why is gross profit below budget?"}],"years":[2025,2026],"dataThrough":{"year":2026,"month":10},"filter":{"key":"region","label":"Region","route":"/regions","listKey":"regions","allLabel":"All regions"},"reportTitle":"Sales by category"};</script>
+<script>window.DASHBOARD = {"title":"Retail dashboard","tagline":"Sample data","intro":"Pick a question below, or click a bar or a row to dig deeper. Then change the person at the top right and ask again: each person gets only what they may see.","defaultUser":"u_maya","users":[{"id":"u_ava","label":"Ava Brooks (store manager, Alder Outdoor)"},{"id":"u_leo","label":"Leo Grant (regional manager, Alder Outdoor)"},{"id":"u_maya","label":"Maya Patel (ceo, Alder Outdoor)"}],"samples":[{"text":"Why is revenue lower than last year?"},{"text":"Why is gross profit below budget?"},{"text":"Show revenue by month against last year and budget"},{"text":"Which regions explain the change in revenue?"},{"user":"u_ava","text":"Why is gross profit below budget?"}],"years":[2025,2026],"dataThrough":{"year":2026,"month":10},"filter":{"key":"region","label":"Region","route":"/regions","listKey":"regions","allLabel":"All regions"},"reportTitle":"Sales by category"};</script>
 <script>
 /*MD:START*/
 // A small markdown reader for the model's answers: paragraphs, lists, headings, tables, **bold**, *italic* and `code`.
@@ -674,7 +674,7 @@ function tableToArtifact(t, i) {
   async function ask(text, selection) {
     if (state.busy || !text.trim()) return;
     state.busy = true; $('send').disabled = true;
-    addMsg('user', text);
+    const userMsg = addMsg('user', text);
     setChips([]);
     const typing = el('div', 'typing'); typing.appendChild(el('span', 'dots', 'Working')); $('msgs').appendChild(typing);
     $('msgs').scrollTop = $('msgs').scrollHeight;
@@ -706,6 +706,8 @@ function tableToArtifact(t, i) {
       state.sessionCost += b.costUsd || 0;
       refreshUsage();
       msg.appendChild(meta);
+      // Start at the question, so a long answer is read from its conclusion and not from its end.
+      $('msgs').scrollTop = userMsg.offsetTop - $('msgs').offsetTop - 10;
       setChips(pickSuggestions(arts));
     } catch {
       typing.remove();

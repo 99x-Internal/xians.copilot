@@ -39,7 +39,7 @@ async function open(user, questions, width, height) {
   await wait(900);
 }
 async function shot(name, selector, pad = 0, format = 'webp') {
-  const b = selector === 'chat' ? await run(`(()=>{const m=[...document.querySelectorAll('.msg')],a=m[0].getBoundingClientRect(),z=m.at(-1).getBoundingClientRect(),c=document.querySelector('.msgs').getBoundingClientRect();return {x:c.x+4,y:a.y,width:c.width-8,height:z.bottom-a.y}})()`) : selector ? await run(`(()=>{const e=${selector};e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}})()`) : await run('({x:0,y:0,width:innerWidth,height:innerHeight})');
+  const b = selector === 'chat' ? await run(`(()=>{const m=[...document.querySelectorAll('.msg')],a=m[0].getBoundingClientRect(),z=m.at(-1).getBoundingClientRect(),c=document.querySelector('.msgs').getBoundingClientRect();return {x:c.x+4,y:a.y,width:c.width-8,height:Math.min(z.bottom-a.y,300)}})()`) : selector ? await run(`(()=>{const e=${selector};e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}})()`) : await run('({x:0,y:0,width:innerWidth,height:innerHeight})');
   const clip = { x: Math.max(0, b.x - pad), y: Math.max(0, b.y - pad), width: b.width + 2 * pad, height: b.height + 2 * pad, scale: format === 'png' ? 0.5 : 0.75 };
   const { data } = await cmd('Page.captureScreenshot', { format, ...(format === 'png' ? {} : { quality: 82 }), clip });
   const buf = Buffer.from(data, 'base64');

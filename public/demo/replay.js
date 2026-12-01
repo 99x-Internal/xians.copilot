@@ -7,6 +7,16 @@
   const load = () => (recording ??= realFetch('recording.json').then((r) => r.json()));
   const spent = {};
   const norm = (q) => String(q || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[?.!]+$/, '');
+  // Only questions with a recorded answer are offered, so a button never leads nowhere. The answers are unchanged.
+  const asked = {};
+  const offerable = (user, artifacts, question) => {
+    const seen = (asked[user.me.userId] ??= new Set());
+    seen.add(norm(question));
+    const own = artifacts.filter((a) => a.kind === 'suggestions').flatMap((a) => a.items);
+    const all = Object.values(user.answers).map((a) => a.question);
+    const items = [...new Set([...own, ...all])].filter((q) => user.answers[norm(q)] && !seen.has(norm(q))).slice(0, 3);
+    return [...artifacts.filter((a) => a.kind !== 'suggestions'), ...(items.length ? [{ kind: 'suggestions', id: 'suggest-recorded', items }] : [])];
+  };
   const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
   window.fetch = async (input, init = {}) => {
@@ -37,7 +47,7 @@
         return reply({ text, outcome: 'unsupported', rounds: 0, costUsd: 0, artifacts: [{ kind: 'suggestions', id: 'suggest-demo', items: offer }], tables: [], history: history.concat([{ role: 'assistant', content: text }]) });
       }
       spent[user.me.userId] = (spent[user.me.userId] || 0) + (hit.costUsd || 0);
-      return reply({ ...hit, history: history.concat([{ role: 'assistant', content: hit.text }]) });
+      return reply({ ...hit, artifacts: offerable(user, hit.artifacts, body.question), history: history.concat([{ role: 'assistant', content: hit.text }]) });
     }
     return reply({ error: 'Not part of this recording.' }, 404);
   };
