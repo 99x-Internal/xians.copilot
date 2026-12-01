@@ -4,7 +4,9 @@ The public pitch site for Xians Copilot Framework, published with GitHub Pages f
 
 | Path | What it is |
 |---|---|
-| `public/index.html` | The pitch page. One file, no build step |
+| `public/index.html` | The overview, for executives. No build step |
+| `public/technical.html` | How it works, for technical teams |
+| `public/site.css` | Styles for both |
 | `public/demo/` | The real dashboard page, answering from a recording, so it runs without a server |
 | `public/demo/replay.js` | Answers the page's requests from `recording.json` |
 | `scripts/check-clean.mjs` | Fails if anything private is about to be published. Runs before every deploy |

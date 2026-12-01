@@ -3,168 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xians Copilot: ask your data, trust the answer</title>
-<meta name="description" content="Xians Copilot Framework builds assistants that answer questions from your business data, with access enforced in code and every number traceable to its source.">
+<title>Xians Copilot: answers from your own data that you can act on</title>
+<meta name="description" content="Let leaders ask the business a question and get an answer in minutes, limited to what they may see and traceable to the source.">
 <meta name="theme-color" content="#F6F3EC">
 <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23F6F3EC'/><rect x='8' y='8' width='48' height='48' rx='8' fill='none' stroke='%231B1C18' stroke-width='3'/><path d='M20 22 L30 32 L20 42 M44 22 L34 32 L44 42' fill='none' stroke='%234A6A10' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* The Xians design language (xians.ai): warm paper, dark ink bars, lime brand, Fraunces headings. */
-:root {
-  --paper: #F6F3EC; --surface: #FFFFFF; --ink: #1B1C18; --ink-muted: #54564E; --ink-dim: #8A8C85;
-  --line: rgba(27, 28, 24, 0.1); --line-strong: rgba(27, 28, 24, 0.18);
-  --ink-bar: #1B1C18; --ink-bar-border: rgba(255, 255, 255, 0.1); --ink-bar-text: rgba(255, 255, 255, 0.9); --ink-bar-muted: rgba(255, 255, 255, 0.52);
-  --brand: #A4D63C; --brand-hover: #8EC22A; --brand-deep: #4A6A10; --brand-soft: rgba(164, 214, 60, 0.12); --brand-border: rgba(164, 214, 60, 0.4);
-  --tint-green: #F5FAE6; --tint-mint: #E8F7F0; --tint-pink: #FEF0ED; --tint-purple: #F2EDFB; --tint-orange: #FDF3E8; --tint-tan: #FBF5EE;
-  --container: 1140px; --header-h: 64px; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
-body { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.65; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .001ms !important; } }
-a { color: var(--brand-deep); }
-img { max-width: 100%; }
-h1, h2, h3, h4 { margin: 0 0 .5em; line-height: 1.15; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
-h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
-h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
-h3 { font-size: 1.1rem; }
-code { font-family: var(--font-mono); font-size: .88em; }
-.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
-@media (max-width: 600px) { .container { padding: 0 16px; } }
-.skip-link { position: absolute; left: -999px; top: 8px; background: var(--brand); color: var(--ink); padding: 8px 12px; border-radius: var(--radius-sm); z-index: 100; }
-.skip-link:focus { left: 8px; }
-:focus-visible { outline: 2px solid var(--brand-deep); outline-offset: 2px; }
-
-.site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: var(--ink-bar); }
-.header-inner { display: flex; align-items: center; gap: 20px; height: 100%; }
-.brand-container { display: flex; align-items: center; gap: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand-logo { height: 28px; width: auto; display: block; }
-.brand-product { color: var(--brand); font-weight: 600; font-size: .95rem; letter-spacing: .01em; }
-.brand-by { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-bar-muted); text-decoration: none; font-size: .8rem; }
-.brand-by img { height: 16px; width: auto; }
-.nav-list { margin: 0 0 0 auto; padding: 0; list-style: none; display: flex; align-items: center; gap: 2px; }
-.nav-list a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: .92rem; white-space: nowrap; color: var(--ink-bar-muted); border-radius: var(--radius-sm); text-decoration: none; transition: color .15s var(--ease), background .15s var(--ease); }
-.nav-list a:hover { color: var(--ink-bar-text); background: rgba(255, 255, 255, .06); }
-.nav-list .btn { margin-left: 8px; padding: 8px 14px; color: var(--ink); }
-.nav-list .btn:hover { color: var(--ink); background: var(--brand-hover); }
-@media (max-width: 900px) { .nav-list li.hide-sm { display: none; } }
-@media (max-width: 520px) { .brand-by, .brand-product { display: none; } }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; font-family: var(--font-sans); font-size: .95rem; font-weight: 600; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-decoration: none; transition: background .12s var(--ease), border-color .12s var(--ease); }
-.btn-primary { background: var(--brand); color: var(--ink); border-color: var(--brand); }
-.btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
-.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
-.btn-secondary:hover { border-color: var(--ink-dim); }
-.btn-ghost { background: transparent; color: var(--ink-bar-text); border-color: var(--ink-bar-border); }
-.btn-ghost:hover { border-color: rgba(255, 255, 255, .3); }
-.btn svg { width: 16px; height: 16px; }
-
-.hero { position: relative; overflow: hidden; padding: 80px 0 72px; border-bottom: 1px solid var(--line); background: var(--paper); }
-.hero-inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-@media (max-width: 920px) { .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 40px; } .hero { padding: 56px 0; } }
-.badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink-muted); font-size: .8rem; font-weight: 500; margin-bottom: 24px; }
-.badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
-.grad-text { color: var(--brand-deep); }
-.hero-sub { font-size: clamp(1rem, 1.4vw, 1.1rem); color: var(--ink-muted); max-width: 560px; margin: 0 0 32px; }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-.hero-tag { font-size: .85rem; color: var(--ink-dim); margin: 0; }
-
-.mock { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 1px 2px rgba(27, 28, 24, .04), 0 18px 40px rgba(27, 28, 24, .08); overflow: hidden; }
-.mock-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--ink-bar); }
-.mock-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .2); }
-.mock-bar span { margin-left: 8px; color: var(--ink-bar-muted); font-size: .78rem; }
-.mock-body { padding: 18px; display: grid; gap: 12px; background: var(--tint-tan); }
-.bubble { border-radius: 12px; padding: 10px 14px; font-size: .9rem; max-width: 92%; }
-.bubble.q { justify-self: end; background: var(--ink); color: #fff; border-bottom-right-radius: 3px; }
-.bubble.a { background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 3px; }
-.wf { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); }
-.trace { font: 12px/1.55 var(--font-mono); color: var(--ink-muted); background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); padding: 10px 12px; overflow-x: auto; white-space: pre; }
-
-section { padding: 88px 0; }
-section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-@media (max-width: 700px) { section { padding: 64px 0; } }
-.section-head { max-width: 720px; margin: 0 auto 48px; text-align: center; }
-.eyebrow { display: inline-block; font-size: .73rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-deep); margin: 0 0 12px; }
-.section-lead { color: var(--ink-muted); font-size: 1.05rem; margin: 0; }
-
-.grid { display: grid; gap: 18px; }
-.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 900px) { .grid-3 { grid-template-columns: minmax(0, 1fr); } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px 24px 24px; transition: border-color .12s var(--ease); }
-.card:hover { border-color: var(--line-strong); }
-.card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-.card p { color: var(--ink-muted); font-size: .95rem; margin: 0; }
-.card.green { background: var(--tint-green); } .card.mint { background: var(--tint-mint); } .card.pink { background: var(--tint-pink); }
-.card.purple { background: var(--tint-purple); } .card.orange { background: var(--tint-orange); } .card.tan { background: var(--tint-tan); }
-.icon { width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; margin-bottom: 18px; color: var(--ink); }
-.icon svg { width: 22px; height: 22px; }
-.tag { display: inline-flex; font-size: .72rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-deep); margin-bottom: 14px; }
-
-/* The diagram on wide screens; the same steps as cards on narrow ones. */
-.diagram { margin: 0 0 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 18px 8px; }
-.diagram svg { display: block; width: 100%; height: auto; }
-.diagram-caption { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; font-size: .85rem; color: var(--ink-muted); margin: 0 0 40px; }
-.diagram-caption span { display: inline-flex; align-items: center; gap: 8px; }
-.diagram-caption i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-.flow { display: none; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 40px; }
-@media (max-width: 820px) { .diagram, .diagram-caption { display: none; } .flow { display: grid; } }
-.flow .step { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px 18px; }
-.flow .step.server { background: var(--tint-green); border-color: var(--brand-border); }
-.flow .who { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 10px; }
-.flow .server .who { color: var(--brand-deep); }
-.flow b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; margin-bottom: 6px; }
-.flow span { font-size: .88rem; color: var(--ink-muted); }
-@media (max-width: 820px) { .flow { grid-template-columns: minmax(0, 1fr); } }
-section.alt .card:not(.green):not(.mint):not(.pink):not(.purple):not(.orange):not(.tan) { background: var(--paper); }
-
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .stats { grid-template-columns: minmax(0, 1fr); } }
-.stat { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; }
-.stat .n { font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
-.stat .l { color: var(--ink-muted); font-size: .92rem; }
-.fine { color: var(--ink-dim); font-size: .85rem; margin: 20px auto 0; max-width: 760px; text-align: center; }
-
-.phases { display: grid; gap: 12px; max-width: 920px; margin: 0 auto; }
-.phase { display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px 22px; }
-.phase .num { width: 38px; height: 38px; border-radius: 50%; background: var(--brand-soft); border: 1px solid var(--brand-border); color: var(--brand-deep); display: grid; place-items: center; font-weight: 600; font-family: var(--font-display); }
-.phase b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
-.phase .do { font-size: .93rem; color: var(--ink-muted); }
-.phase .gate { font-size: .93rem; color: var(--ink-muted); background: var(--tint-green); border-radius: var(--radius-sm); padding: 8px 12px; }
-.phase .gate strong { color: var(--brand-deep); }
-@media (max-width: 760px) { .phase { grid-template-columns: 44px minmax(0, 1fr); } .phase .gate { grid-column: 2; } }
-
-.dev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
-@media (max-width: 900px) { .dev { grid-template-columns: minmax(0, 1fr); } }
-pre.term { background: var(--ink-bar); color: #E9EBE4; border-radius: var(--radius-lg); padding: 22px 24px; overflow-x: auto; margin: 0; font: 13px/1.75 var(--font-mono); }
-pre.term .c { color: #8A8C85; } pre.term .ok { color: var(--brand); }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 24px; }
-.chip { border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; font-size: .85rem; color: var(--ink-muted); background: var(--surface); }
-.access-note { display: flex; gap: 10px; align-items: flex-start; font-size: .88rem; color: var(--ink-muted); margin: 14px 0 0; }
-.access-note svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--brand-deep); }
-
-.demo-note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
-@media (max-width: 800px) { .demo-note { grid-template-columns: minmax(0, 1fr); } }
-
-.closing { background: var(--ink-bar); color: var(--ink-bar-text); border-radius: var(--radius-lg); padding: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
-.closing h2 { color: #fff; margin-bottom: 10px; }
-.closing p { margin: 0; color: var(--ink-bar-muted); max-width: 58ch; }
-.closing .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-@media (max-width: 800px) { .closing { grid-template-columns: minmax(0, 1fr); padding: 32px 24px; } }
-
-.site-footer { border-top: 1px solid var(--ink-bar-border); padding: 32px 0; background: var(--ink-bar); color: var(--ink-bar-muted); font-size: .88rem; }
-.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-.footer-inner nav { display: flex; gap: 18px; flex-wrap: wrap; }
-.site-footer a { color: var(--ink-bar-text); text-decoration: none; }
-.site-footer a:hover { color: var(--brand); }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -172,7 +18,7 @@ pre.term .c { color: #8A8C85; } pre.term .ok { color: var(--brand); }
 <header class="site-header">
   <div class="container header-inner">
     <div class="brand-container">
-      <a class="brand" href="#top" aria-label="Xians Copilot home">
+      <a class="brand" href="./" aria-label="Xians Copilot home">
         <img class="brand-logo" src="img/xians-logo-white.png" alt="Xians" width="80" height="28">
         <span class="brand-product">Copilot</span>
       </a>
@@ -180,362 +26,116 @@ pre.term .c { color: #8A8C85; } pre.term .ok { color: var(--brand); }
     </div>
     <nav aria-label="Primary">
       <ul class="nav-list">
-        <li class="hide-sm"><a href="#how">How it works</a></li>
-        <li class="hide-sm"><a href="#proof">Proof</a></li>
-        <li class="hide-sm"><a href="#adopt">Adoption</a></li>
-        <li class="hide-sm"><a href="#build">Developers</a></li>
-        <li class="hide-sm"><a href="https://github.com/99x-Internal/xians-copilot-framework" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a class="btn btn-primary" href="demo/">Try the demo</a></li>
+        <li class="hide-sm"><a href="#why">Why</a></li>
+        <li class="hide-sm"><a href="#compare">Compare</a></li>
+        <li class="hide-sm"><a href="#start">Getting started</a></li>
+        <li class="hide-sm"><a href="technical.html">For technical teams</a></li>
+        <li><a class="btn btn-primary" href="demo/">See the demo</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="container hero-inner">
+<section class="hero-biz" id="top">
+  <div class="container">
+    <h1>Ask your business a question. Get an answer you can act on.</h1>
+    <p class="lede">Xians Copilot lets your people ask questions of your own company data in plain language. Each person sees only what they are allowed to see, and every figure can be traced to its source.</p>
+    <div class="hero-ctas"><a class="btn btn-primary" href="demo/">See the demo</a><a class="btn btn-secondary" href="#compare">Compare the alternatives</a></div>
+    <div class="threeup">
+      <div><b>Flexible</b><span>Answers the question you have today, not only the ones planned last year.</span></div>
+      <div><b>Accurate</b><span>Figures are calculated by software from your database. The AI explains them.</span></div>
+      <div><b>Quick to start</b><span>An agent does the setup. Your people guide it and approve.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="problem">
+  <div class="container split">
     <div>
-      <span class="badge"><span class="dot" aria-hidden="true"></span>Part of the Xians family · MIT licensed</span>
-      <h1>Ask your data.<br><span class="grad-text">Trust the answer.</span></h1>
-      <p class="hero-sub">Xians Copilot builds assistants that answer questions from your business data, in your words, beside the dashboards your people already use. Access is enforced in code, every number traces back to its source, and accuracy is measured, not assumed.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="demo/">Try the demo</a>
-        <a class="btn btn-secondary" href="https://github.com/99x-Internal/xians-copilot-framework" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
-          Framework on GitHub
-        </a>
-      </div>
-      <p class="hero-tag">Self-hosted. Works with SQL Server and SQLite. Ready for Claude, Copilot and Cursor.</p>
+      <h2>You have the data. Getting an answer from it is the hard part.</h2>
+      <p class="lede">Companies have invested for years in systems that record everything. Yet a simple follow-up question in a leadership meeting still ends with “we will get back to you”.</p>
     </div>
-
-    <div class="mock" role="img" aria-label="Example: a manager asks why revenue is lower than last year. The answer gives the figures and a waterfall chart that adds up from last year's total to this year's.">
-      <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>Retail dashboard · Jan–Oct 2026 vs last year</span></div>
-      <div class="mock-body">
-        <div class="bubble q">Why is revenue lower than last year?</div>
-        <div class="bubble a"><b>$4.54M</b> in Jan–Oct, $77k (1.7%) below last year. Bikes fell $258k; camping, accessories and footwear grew.</div>
-        <svg class="wf" viewBox="0 0 360 160" aria-hidden="true">
-          <g font-family="Inter, sans-serif" font-size="10" fill="#54564E">
-            <rect x="14" y="20" width="40" height="112" rx="3" fill="#8A8C85" opacity=".55"/><text x="34" y="150" text-anchor="middle">2025</text>
-            <rect x="72" y="20" width="40" height="62" rx="3" fill="#B4452F" opacity=".75"/><text x="92" y="150" text-anchor="middle">Bikes</text>
-            <rect x="130" y="56" width="40" height="26" rx="3" fill="#8EC22A"/><text x="150" y="150" text-anchor="middle">Camping</text>
-            <rect x="188" y="49" width="40" height="7" rx="2" fill="#8EC22A"/><text x="208" y="150" text-anchor="middle">Access.</text>
-            <rect x="246" y="43" width="40" height="6" rx="2" fill="#8EC22A"/><text x="266" y="150" text-anchor="middle">Footwear</text>
-            <rect x="304" y="38" width="40" height="94" rx="3" fill="#1B1C18"/><text x="324" y="150" text-anchor="middle">2026</text>
-          </g>
-        </svg>
-        <div class="trace">explain_change · revenue by category · scope: 6 stores
-reconciles: 4,618,797 − 258,131 + … = 4,541,378 ✓</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="problem">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">The problem</p>
-      <h2>Chat on data usually fails quietly</h2>
-      <p class="section-lead">A model that writes its own SQL makes a fine demo and a risky product. The failures look like correct answers.</p>
-    </header>
-    <div class="grid grid-3">
-      <div class="card pink">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
-        <h3>Data leaks across users</h3>
-        <p>Access rules written into a prompt can be talked around. One clever question shows a manager another company's figures.</p>
-      </div>
-      <div class="card orange">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
-        <h3>Numbers that are almost right</h3>
-        <p>A wrong join, a deleted row counted, a total that does not match the report. Nobody notices until a decision is made on it.</p>
-      </div>
-      <div class="card purple">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2.5-2.5 4M12 17h.01"/></svg></div>
-        <h3>No way to prove it works</h3>
-        <p>"It looked good in the demo" is not evidence. Without a method, accuracy is a feeling, and every model update resets it.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="how">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">How it works</p>
-      <h2>The model asks. The server decides.</h2>
-      <p class="section-lead">The model never writes SQL. It fills in a small, structured question. Code checks it against a description of your data and the user's access, adds the access filter itself, and runs it read-only. A prompt cannot talk its way around rules that are not in the prompt.</p>
-    </header>
-    <figure class="diagram" aria-labelledby="diagram-desc">
-      <svg viewBox="0 0 1120 560" role="img" aria-labelledby="diagram-title diagram-desc" font-family="Inter, system-ui, sans-serif">
-        <title id="diagram-title">How one question is answered</title>
-        <desc id="diagram-desc">Leo, a regional manager, asks why revenue is lower than last year. The AI model turns the question into a structured request; it never writes SQL. The server checks the names, checks his permissions, adds a filter for his two stores, runs read-only SQL and checks that the figures add up. The checked figures go back to the model, which writes the answer with a chart.</desc>
-        <defs>
-          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B1C18"/></marker>
-          <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A6A10"/></marker>
-        </defs>
-        <g font-size="11" font-weight="600" letter-spacing="1.2" fill="#8A8C85">
-          <text x="110" y="24" text-anchor="middle">YOUR USER</text>
-          <text x="350" y="24" text-anchor="middle">AI MODEL</text>
-          <text x="700" y="24" text-anchor="middle" fill="#4A6A10">YOUR SERVER · XIANS COPILOT</text>
-          <text x="1030" y="24" text-anchor="middle">YOUR DATABASE</text>
-        </g>
-
-        <!-- user: the question -->
-        <rect x="20" y="44" width="180" height="128" rx="14" fill="#fff" stroke="rgba(27,28,24,.14)"/>
-        <text x="36" y="72" font-size="15" font-weight="600" fill="#1B1C18">Leo</text>
-        <text x="36" y="90" font-size="12" fill="#54564E">Regional manager, North</text>
-        <rect x="32" y="104" width="156" height="52" rx="10" fill="#1B1C18"/>
-        <text x="44" y="125" font-size="12.5" fill="#fff">Why is revenue lower</text>
-        <text x="44" y="143" font-size="12.5" fill="#fff">than last year?</text>
-
-        <!-- model: understands -->
-        <rect x="250" y="44" width="200" height="160" rx="14" fill="#fff" stroke="rgba(27,28,24,.14)"/>
-        <text x="266" y="72" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" fill="#1B1C18">Reads the question</text>
-        <text x="266" y="94" font-size="12" fill="#54564E">Never writes SQL. It fills in</text>
-        <text x="266" y="110" font-size="12" fill="#54564E">a small, structured request:</text>
-        <rect x="262" y="122" width="176" height="68" rx="8" fill="#1B1C18"/>
-        <g font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#A4D63C">
-          <text x="274" y="143">explain_change</text>
-          <text x="274" y="160" fill="#E9EBE4">measure: revenue</text>
-          <text x="274" y="177" fill="#E9EBE4">by: store</text>
-        </g>
-
-        <!-- server -->
-        <rect x="490" y="40" width="420" height="496" rx="18" fill="#F5FAE6" stroke="rgba(164,214,60,.55)"/>
-        <g>
-          <rect x="508" y="58" width="384" height="100" rx="12" fill="#fff" stroke="rgba(27,28,24,.1)"/>
-          <circle cx="534" cy="84" r="13" fill="#A4D63C"/><text x="534" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#1B1C18">1</text>
-          <text x="558" y="89" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#1B1C18">Check the names</text>
-          <text x="558" y="109" font-size="12" fill="#54564E">Every name is matched to values Leo may see.</text>
-          <rect x="558" y="120" width="318" height="24" rx="12" fill="#FEF0ED"/>
-          <text x="572" y="136" font-size="11.5" fill="#B4452F">✕  Unknown or not his → asked back, no query runs</text>
-        </g>
-        <path d="M534 160 V170" stroke="#4A6A10" stroke-width="1.6" marker-end="url(#arg)"/>
-        <g>
-          <rect x="508" y="174" width="384" height="100" rx="12" fill="#fff" stroke="rgba(27,28,24,.1)"/>
-          <circle cx="534" cy="200" r="13" fill="#A4D63C"/><text x="534" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#1B1C18">2</text>
-          <text x="558" y="205" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#1B1C18">Check permissions</text>
-          <text x="558" y="225" font-size="12" fill="#54564E">Each measure needs the right permission.</text>
-          <rect x="558" y="236" width="270" height="24" rx="12" fill="#FEF0ED"/>
-          <text x="572" y="252" font-size="11.5" fill="#B4452F">✕  Not allowed → refused before any SQL</text>
-        </g>
-        <path d="M534 276 V286" stroke="#4A6A10" stroke-width="1.6" marker-end="url(#arg)"/>
-        <g>
-          <rect x="508" y="290" width="384" height="110" rx="12" fill="#fff" stroke="rgba(27,28,24,.1)"/>
-          <circle cx="534" cy="316" r="13" fill="#A4D63C"/><text x="534" y="321" text-anchor="middle" font-size="13" font-weight="700" fill="#1B1C18">3</text>
-          <text x="558" y="321" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#1B1C18">Add the access filter</text>
-          <text x="558" y="341" font-size="12" fill="#54564E">Written by code, from your own access tables:</text>
-          <rect x="558" y="350" width="246" height="22" rx="6" fill="#1B1C18"/>
-          <text x="568" y="365" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#A4D63C">WHERE store_id IN ('st1','st2')</text>
-          <text x="558" y="390" font-size="11.5" fill="#B4452F">✕  The model cannot remove or widen it</text>
-        </g>
-        <path d="M534 402 V412" stroke="#4A6A10" stroke-width="1.6" marker-end="url(#arg)"/>
-        <g>
-          <rect x="508" y="416" width="384" height="104" rx="12" fill="#fff" stroke="rgba(27,28,24,.1)"/>
-          <circle cx="534" cy="442" r="13" fill="#A4D63C"/><text x="534" y="447" text-anchor="middle" font-size="13" font-weight="700" fill="#1B1C18">4</text>
-          <text x="558" y="447" font-family="Fraunces, Georgia, serif" font-size="15.5" font-weight="600" fill="#1B1C18">Run read-only, then reconcile</text>
-          <text x="558" y="467" font-size="12" fill="#54564E">Parameterised SQL on a read-only login.</text>
-          <rect x="558" y="478" width="322" height="24" rx="12" fill="#E8F2D2"/>
-          <text x="572" y="494" font-size="11.5" fill="#3F7A1E">✓  Last year + each change = this year, or not shown</text>
-        </g>
-
-        <!-- what leaves the database -->
-        <g>
-          <rect x="950" y="300" width="160" height="96" rx="12" fill="#fff" stroke="rgba(27,28,24,.12)"/>
-          <path d="M972 330 h14 v-4 a7 7 0 0 0 -14 0 z M970 330 h18 v14 h-18 z" fill="none" stroke="#4A6A10" stroke-width="1.6" stroke-linejoin="round"/>
-          <text x="996" y="342" font-size="12" font-weight="600" fill="#1B1C18">Only Leo's rows</text>
-          <text x="966" y="364" font-size="11.5" fill="#54564E">ever leave it. Other</text>
-          <text x="966" y="380" font-size="11.5" fill="#54564E">stores and tenants never.</text>
-        </g>
-        <!-- database -->
-        <g>
-          <path d="M970 428 V492 A60 14 0 0 0 1090 492 V428" fill="#fff" stroke="rgba(27,28,24,.25)"/>
-          <ellipse cx="1030" cy="428" rx="60" ry="14" fill="#FBF5EE" stroke="rgba(27,28,24,.25)"/>
-          <text x="1030" y="462" text-anchor="middle" font-size="13" font-weight="600" fill="#1B1C18">Your data</text>
-          <text x="1030" y="480" text-anchor="middle" font-size="11.5" fill="#54564E">read-only login</text>
-        </g>
-        <path d="M894 446 H966" stroke="#1B1C18" stroke-width="1.6" marker-end="url(#ar)"/>
-        <text x="930" y="438" text-anchor="middle" font-size="11" fill="#54564E">SQL</text>
-        <path d="M966 492 H894" stroke="#1B1C18" stroke-width="1.6" marker-end="url(#ar)"/>
-        <text x="930" y="510" text-anchor="middle" font-size="11" fill="#54564E">rows</text>
-
-        <!-- model: explains -->
-        <rect x="250" y="380" width="200" height="150" rx="14" fill="#fff" stroke="rgba(27,28,24,.14)"/>
-        <text x="266" y="408" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" fill="#1B1C18">Explains the result</text>
-        <text x="266" y="430" font-size="12" fill="#54564E">Facts first; interpretation</text>
-        <text x="266" y="446" font-size="12" fill="#54564E">marked as such.</text>
-        <text x="266" y="470" font-size="12" fill="#54564E">Every number it states</text>
-        <text x="266" y="486" font-size="12" fill="#54564E">comes from the checked</text>
-        <text x="266" y="502" font-size="12" fill="#54564E">result, not from memory.</text>
-
-        <!-- user: the answer -->
-        <rect x="20" y="380" width="180" height="150" rx="14" fill="#fff" stroke="rgba(27,28,24,.14)"/>
-        <text x="36" y="406" font-size="15" font-weight="600" fill="#1B1C18">The answer</text>
-        <text x="36" y="426" font-size="12" fill="#54564E">$1.28M, $173k (11.9%)</text>
-        <text x="36" y="442" font-size="12" fill="#54564E">below last year: Aberdeen</text>
-        <text x="36" y="458" font-size="12" fill="#54564E">−$96k, Inverness −$77k.</text>
-        <g>
-          <rect x="36" y="472" width="18" height="44" rx="2" fill="#8A8C85" opacity=".55"/>
-          <rect x="60" y="472" width="18" height="16" rx="2" fill="#B4452F" opacity=".75"/>
-          <rect x="84" y="488" width="18" height="12" rx="2" fill="#B4452F" opacity=".75"/>
-          <rect x="108" y="500" width="18" height="16" rx="2" fill="#1B1C18"/>
-          <text x="134" y="514" font-size="10.5" fill="#3F7A1E">adds up ✓</text>
-        </g>
-
-        <!-- flow between columns -->
-        <path d="M202 130 H246" stroke="#1B1C18" stroke-width="1.6" marker-end="url(#ar)"/>
-        <text x="224" y="122" text-anchor="middle" font-size="10.5" fill="#54564E">asks</text>
-        <path d="M452 108 H504" stroke="#1B1C18" stroke-width="1.6" marker-end="url(#ar)"/>
-        <text x="478" y="100" text-anchor="middle" font-size="10.5" fill="#54564E">request</text>
-        <path d="M506 470 H454" stroke="#4A6A10" stroke-width="1.6" marker-end="url(#arg)"/>
-        <text x="472" y="462" text-anchor="middle" font-size="10.5" fill="#4A6A10">checked</text>
-        <text x="472" y="488" text-anchor="middle" font-size="10.5" fill="#4A6A10">figures</text>
-        <path d="M248 455 H204" stroke="#1B1C18" stroke-width="1.6" marker-end="url(#ar)"/>
-        <text x="226" y="447" text-anchor="middle" font-size="10.5" fill="#54564E">answer</text>
-      </svg>
-    </figure>
-    <p class="diagram-caption">
-      <span><i style="background:#F5FAE6;border:1px solid rgba(164,214,60,.55)"></i>Enforced by code on your server: a prompt cannot change it</span>
-      <span><i style="background:#FEF0ED"></i>Where a request is stopped</span>
-      <span><i style="background:#1B1C18"></i>What actually travels: a request, never raw SQL from the model</span>
-    </p>
-    <div class="flow" role="list">
-      <div class="step" role="listitem"><div class="who">Model</div><b>Understands the question</b><span>"Why is revenue down?" becomes revenue, by category, this year against last.</span></div>
-      <div class="step server" role="listitem"><div class="who">Server</div><b>Checks the names</b><span>"Mountian bike" is matched to real products the user may see, or offered back as options.</span></div>
-      <div class="step server" role="listitem"><div class="who">Server</div><b>Applies access</b><span>The user's stores, tenant and permissions are added in code, from your own access tables.</span></div>
-      <div class="step server" role="listitem"><div class="who">Server</div><b>Computes and reconciles</b><span>Parameterised, read-only SQL. A waterfall that does not add up is never shown.</span></div>
-      <div class="step" role="listitem"><div class="who">Model</div><b>Explains the result</b><span>Facts first, interpretation marked as such. Every figure comes from a tool result.</span></div>
-    </div>
-    <div class="grid grid-3">
-      <div class="card"><span class="tag">Describe once</span><h3>Your data, in your words</h3><p>An ontology lists your measures and dimensions in your business's language. A new question is usually a data change, not new code.</p></div>
-      <div class="card"><span class="tag">Explainable</span><h3>How every answer was found</h3><p>Under each answer: the interpreted question, the user's scope and the SQL. Every request is logged with its trace, cost and outcome.</p></div>
-      <div class="card"><span class="tag">Cost control</span><h3>Cost per answer, from day one</h3><p>Visible per answer, with a daily cap per user. Prompt caching keeps the stable part of each request cheap.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="product">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">What your users get</p>
-      <h2>Answers where people already work</h2>
-      <p class="section-lead">Two starting points, both running on your data from the first weeks, and the same governed tools inside the AI assistants your staff already use.</p>
-    </header>
-    <div class="grid grid-3">
-      <div class="card green">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></div>
-        <h3>Dashboard + chat</h3>
-        <p>A report beside an assistant that explains it. "Why did this change?" gets a waterfall that adds up; click a bar to drill down; charts against last year and budget.</p>
-      </div>
-      <div class="card mint">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-        <h3>Chat</h3>
-        <p>Questions and answers with tables, for support, finance or operations. Misspelled names are resolved against real values before anything runs.</p>
-      </div>
-      <div class="card tan">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
-        <h3>In the tools staff use</h3>
-        <p>The same tools over MCP, in Claude, GitHub Copilot or Cursor. Access is checked the same way, whatever the client.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="proof">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">Proof</p>
-      <h2>Accuracy you can measure</h2>
-      <p class="section-lead">Every figure is recalculated by an independent program that shares no code with the assistant. Every answer is tested against a signed-off question set, repeatedly and with confidence intervals, because model answers vary.</p>
-    </header>
-    <div class="stats">
-      <div class="stat"><div class="n">32,092</div><div class="l">figures recalculated independently, 0 mismatches</div></div>
-      <div class="stat"><div class="n">30 of 30</div><div class="l">deliberately planted errors caught by the check</div></div>
-      <div class="stat"><div class="n">0 leaks</div><div class="l">in 114 access checks across every kind of user</div></div>
-      <div class="stat"><div class="n">5×</div><div class="l">each test question asked, results reported with 95% intervals</div></div>
-    </div>
-    <p class="fine">Results from the framework's dashboard demo on generated retail data, December 2026. The same checks run in every client project (<code>xians check</code>) and in continuous integration, and are rerun on a client's own data before go-live.</p>
-  </div>
-</section>
-
-<section id="adopt">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">Adoption</p>
-      <h2>In phases, with sign-offs</h2>
-      <p class="section-lead">A delivery method, not a big-bang project. Each phase ends with a check that passes and a person who signs off. A coding agent can do the reading and writing; the decisions stay with people accountable for them.</p>
-    </header>
-    <div class="phases">
-      <div class="phase"><div class="num">0</div><div><b>Real questions</b><div class="do">Twenty questions from your users, with expected answers.</div></div><div class="gate"><strong>Gate:</strong> your domain expert signs the list off.</div></div>
-      <div class="phase"><div class="num">1</div><div><b>Inventory</b><div class="do">The reports and systems that answer them today, and a read-only login.</div></div><div class="gate"><strong>Gate:</strong> nothing important is missing.</div></div>
-      <div class="phase"><div class="num">2</div><div><b>Describe the data</b><div class="do">Your measures and dimensions, in your words; every field tested against the database.</div></div><div class="gate"><strong>Gate:</strong> the expert confirms each definition.</div></div>
-      <div class="phase"><div class="num">3</div><div><b>Guarantees</b><div class="do">Your access rules, read from your own systems; isolation checks pass for every kind of user.</div></div><div class="gate"><strong>Gate:</strong> your security owner confirms who sees what.</div></div>
-      <div class="phase"><div class="num">4</div><div><b>Thin slice in production</b><div class="do">One area of data, one group of real users, real sign-in.</div></div><div class="gate"><strong>Gate:</strong> a real user gets a real answer, with its trace and cost.</div></div>
-      <div class="phase"><div class="num">5</div><div><b>Daily verification</b><div class="do">Every wrong answer becomes a test case and a definition fix.</div></div><div class="gate"><strong>Gate:</strong> mismatches fall week on week, confirmed in writing.</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="build">
-  <div class="container dev">
     <div>
-      <p class="eyebrow">For developers</p>
-      <h2>A package, not a fork</h2>
-      <p class="section-lead">A client project installs the framework and starts from a working starter on sample data. Fixes arrive with an update; the client's ontology, access rules and screens stay theirs.</p>
-      <div class="chips"><span class="chip">TypeScript</span><span class="chip">SQL Server</span><span class="chip">SQLite</span><span class="chip">MCP</span><span class="chip">Claude Code</span><span class="chip">GitHub Copilot</span><span class="chip">Cursor</span></div>
-      <a class="btn btn-primary" href="https://github.com/99x-Internal/xians-copilot-framework" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>
-        Open the framework on GitHub
-      </a>
-      <p class="access-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span>The repository is private while the open-source release is prepared. If GitHub shows "page not found", you do not have access yet: ask your Xians contact to add you.</span></p>
+      <div class="pain"><q>Why did margin fall in the North?</q><p>The dashboard shows that it fell. Finding out why means a request to an analyst, and the decision waits for it.</p></div>
+      <div class="pain"><q>Whose number is right?</q><p>Two reports define revenue differently, so the meeting is spent on the figure instead of the decision.</p></div>
+      <div class="pain"><q>Can we just put AI on it?</q><p>People already paste company data into chat tools. Nobody can say who saw what, or whether the answer was right.</p></div>
     </div>
-<pre class="term" aria-label="Terminal example"><span class="c"># a new client project, running on sample data</span>
-npx xians-copilot-framework init acme-assistant
-cd acme-assistant &amp;&amp; npm install
-
-<span class="c"># the checks every change must pass</span>
-npx xians check
-<span class="ok">PASS</span>  smoke      58 fields queried, 0 failed
-<span class="ok">PASS</span>  isolation  114 access checks, 0 leaks
-<span class="ok">PASS</span>  golden     5 cases match reference SQL
-
-npm run dev   <span class="c"># http://localhost:3000</span></pre>
   </div>
 </section>
 
-<section id="demo">
+<section id="why">
   <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">About the demo</p>
-      <h2>What you are clicking on</h2>
-      <p class="section-lead">The demo is the real dashboard page from the framework, served as a static page with no server behind it.</p>
-    </header>
-    <div class="demo-note">
-      <div class="card green"><h3>Recorded answers</h3><p>The page's requests are answered from a recording of the demo server, made on generated retail data. Every chart, table and refusal came from the real server code: the access rules, the analysis tools and the reconciliation checks. Questions outside the recording get a polite "try a suggestion".</p></div>
-      <div class="card tan"><h3>Want it live?</h3><p>In a live deployment, each question goes to the model and the server computes the answer on the spot, in your environment, with your data and your keys. Ask us for a live session on your own questions.</p></div>
+    <div class="head-left"><h2>AI can already talk about your data. Trusting it is what is missing.</h2>
+      <p>An impressive pilot is easy. It stalls when someone asks three questions: is the number right, who can see it, and what happens when we ask something new? We built two generations of an AI assistant for a real business. In separate research, we measured four ways of giving AI access to data. This is what we learned, and what we built because of it.</p></div>
+    <div class="why"><h3>Flexible</h3><p>You describe your business once, in your own words: what a sale is, what margin means. People can then combine those in ways nobody planned for. A new question usually needs no new development.</p>
+      <div class="learned"><b>What we learned</b>Our first assistant had one function for each question. It was safe, but it could only answer what someone had foreseen. The simpler rebuild answered more questions, and a correction reached users within the hour.</div></div>
+    <div class="why"><h3>Accurate</h3><p>The AI works out what you are asking. Software then does the calculation. If a name is unclear, it asks you. If the parts of an explanation do not add up, the chart is not shown.</p>
+      <div class="learned"><b>What we measured</b>We asked the same 22 questions four ways. A smaller AI model given only the database’s structure got 9 right, and many wrong answers sounded confident. Told what the data means in business terms, it got 20 or 22, depending on the design.</div></div>
+    <div class="why" style="border-bottom:1px solid var(--line-strong)"><h3>Controlled</h3><p>Who may see what is taken from your own systems and applied by software to every question. The AI is never asked to keep a secret, because it never receives what the person may not see.</p>
+      <div class="learned"><b>What we learned</b>When we tested our own safeguards by breaking them on purpose, four that looked correct turned out to do nothing. So the checks that come with Xians Copilot are themselves tested by causing leaks and wrong figures on purpose.</div></div>
+    <p class="note">The 22-question research used an earlier system built on the same idea, not this product, with small samples. Pre-written functions also scored 22 of 22, at about a third of the AI usage, on questions they had been written for. The comparison of our two assistants is experience from one project, not a controlled test.</p>
+  </div>
+</section>
+
+<section class="alt" id="compare">
+  <div class="container">
+    <div class="head-left"><h2>Where it stands against the alternatives</h2><p>Every option here is right for someone. The last row says when.</p></div>
+    <div class="cmp-wrap"><table class="cmp"><caption class="sr">Xians Copilot compared with four alternatives</caption><thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Analysts and reports</th><th scope="col">AI chat on exported files</th><th scope="col">Your data platform’s AI</th><th scope="col">A bot built question by question</th><th scope="col" class=us>Xians Copilot</th></tr></thead><tbody><tr><th scope="row">Can answer a question nobody planned</th><td>Yes, when someone has time</td><td>Yes, about the files it was given</td><td>Yes, within the data prepared for it</td><td>No. Each new question is development work</td><td class=us>Yes, within the data described to it</td></tr><tr><th scope="row">Keeps people to what they may see</th><td>Yes, through your existing controls</td><td>Depends on who shares which file</td><td>Yes, through the platform’s access rules</td><td>If built into every function</td><td class=us>Yes. Your rules, applied by code to every question</td></tr><tr><th scope="row">Shows where a number came from</th><td>Ask the analyst</td><td>Often hard to check</td><td>Usually, the query can be inspected</td><td>If built</td><td class=us>Always: the question as understood, the access applied and the query</td></tr><tr><th scope="row">Explains why a number changed</th><td>Yes, by hand</td><td>Can try, without a guarantee that the parts add up</td><td>Varies by product</td><td>If built</td><td class=us>Yes, and the parts must add up or the chart is not shown</td></tr><tr><th scope="row">Works on the data where it is</th><td>Yes</td><td>No, data is exported first</td><td>Data modelled in, or connected to, that platform</td><td>Yes</td><td class=us>Yes, directly on SQL Server today</td></tr><tr><th scope="row">Can live inside your own product</th><td>Reports can</td><td>No</td><td>Embedding options vary</td><td>Yes</td><td class=us>Yes. You own the screens and the code</td></tr><tr><th scope="row">What it takes to start</th><td>Nothing new</td><td>Minutes</td><td>A prepared data model and the right licences</td><td>A project for each set of questions</td><td class=us>A conversation with a setup agent, then your approvals</td></tr><tr class=best><th scope="row">Best when</th><td>The question is rare or needs judgement</td><td>The data is not sensitive and the stakes are low</td><td>Your data and people already live there</td><td>There are few, fixed, repeated questions</td><td class=us>People ask new questions of sensitive operational data, or you want this in your product</td></tr></tbody></table><div class="cmp-cards"><details class=us open><summary>Xians Copilot</summary><dl><dt>Can answer a question nobody planned</dt><dd>Yes, within the data described to it</dd><dt>Keeps people to what they may see</dt><dd>Yes. Your rules, applied by code to every question</dd><dt>Shows where a number came from</dt><dd>Always: the question as understood, the access applied and the query</dd><dt>Explains why a number changed</dt><dd>Yes, and the parts must add up or the chart is not shown</dd><dt>Works on the data where it is</dt><dd>Yes, directly on SQL Server today</dd><dt>Can live inside your own product</dt><dd>Yes. You own the screens and the code</dd><dt>What it takes to start</dt><dd>A conversation with a setup agent, then your approvals</dd><dt>Best when</dt><dd>People ask new questions of sensitive operational data, or you want this in your product</dd></dl></details><details><summary>Analysts and reports</summary><dl><dt>Can answer a question nobody planned</dt><dd>Yes, when someone has time</dd><dt>Keeps people to what they may see</dt><dd>Yes, through your existing controls</dd><dt>Shows where a number came from</dt><dd>Ask the analyst</dd><dt>Explains why a number changed</dt><dd>Yes, by hand</dd><dt>Works on the data where it is</dt><dd>Yes</dd><dt>Can live inside your own product</dt><dd>Reports can</dd><dt>What it takes to start</dt><dd>Nothing new</dd><dt>Best when</dt><dd>The question is rare or needs judgement</dd></dl></details><details><summary>AI chat on exported files</summary><dl><dt>Can answer a question nobody planned</dt><dd>Yes, about the files it was given</dd><dt>Keeps people to what they may see</dt><dd>Depends on who shares which file</dd><dt>Shows where a number came from</dt><dd>Often hard to check</dd><dt>Explains why a number changed</dt><dd>Can try, without a guarantee that the parts add up</dd><dt>Works on the data where it is</dt><dd>No, data is exported first</dd><dt>Can live inside your own product</dt><dd>No</dd><dt>What it takes to start</dt><dd>Minutes</dd><dt>Best when</dt><dd>The data is not sensitive and the stakes are low</dd></dl></details><details><summary>Your data platform’s AI</summary><dl><dt>Can answer a question nobody planned</dt><dd>Yes, within the data prepared for it</dd><dt>Keeps people to what they may see</dt><dd>Yes, through the platform’s access rules</dd><dt>Shows where a number came from</dt><dd>Usually, the query can be inspected</dd><dt>Explains why a number changed</dt><dd>Varies by product</dd><dt>Works on the data where it is</dt><dd>Data modelled in, or connected to, that platform</dd><dt>Can live inside your own product</dt><dd>Embedding options vary</dd><dt>What it takes to start</dt><dd>A prepared data model and the right licences</dd><dt>Best when</dt><dd>Your data and people already live there</dd></dl></details><details><summary>A bot built question by question</summary><dl><dt>Can answer a question nobody planned</dt><dd>No. Each new question is development work</dd><dt>Keeps people to what they may see</dt><dd>If built into every function</dd><dt>Shows where a number came from</dt><dd>If built</dd><dt>Explains why a number changed</dt><dd>If built</dd><dt>Works on the data where it is</dt><dd>Yes</dd><dt>Can live inside your own product</dt><dd>Yes</dd><dt>What it takes to start</dt><dd>A project for each set of questions</dd><dt>Best when</dt><dd>There are few, fixed, repeated questions</dd></dl></details></div></div>
+    <p class="note">“Your data platform’s AI” means products such as <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction">Copilot in Power BI</a>, <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst">Snowflake Cortex Analyst</a> and <a href="https://docs.databricks.com/aws/en/genie-agents/concepts">Databricks Genie</a>. They differ from each other and change quickly, so check the details with the vendor. This is our own reading of public documentation from December 2026. We have not tested these products against Xians Copilot.</p>
+    <div class="two" style="margin-top:36px">
+      <div class="card green"><h3>Choose Xians Copilot when</h3><ul><li>Decisions wait on questions your reports did not foresee</li><li>The data is sensitive and people may see different parts of it</li><li>You want this inside your own product or portal</li><li>You want to own the solution rather than rent a feature</li></ul></div>
+      <div class="card"><h3>Choose something else when</h3><ul><li>Your data already sits in a platform whose AI meets your needs</li><li>The same few questions repeat: a report is cheaper</li><li>Nobody can say what the right answer would be</li><li>You need a mature vendor product with a track record today</li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<section id="start">
+  <div class="container split">
+    <div>
+      <h2>An agent sets it up. Your people stay in charge.</h2>
+      <p class="lede">Setup is usually where good ideas go to wait. Here, an AI agent does the installing, connecting, describing and testing. It stops for a person wherever judgement is needed.</p>
+      <p class="say"><small>All you say to start</small>“Set up a quick demo for Acme: sales by region.”</p>
+      <p class="note">In our test, the agent went from a ready connection to a finished, checked demo in 85 seconds, and its totals matched figures we had calculated separately. That was one run on a small test database of five tables, with the business questions already answered. A real database takes longer.</p>
+    </div>
+    <div class="steps" role="group" aria-label="What the agent does and what you do">
+      <div class="h">The agent</div><div class="h you">You</div><div class="ag">Creates and installs everything</div><div class="you"></div><div class="ag">Waits</div><div class="you">Type a read-only login. The agent does not ask for it</div><div class="ag">Learns the structure of your data: names and counts, not records</div><div class="you"></div><div class="ag">Proposes what to show, in plain words</div><div class="you">Confirm what the figures mean</div><div class="ag">Builds it and tests fields, access and totals</div><div class="you"></div><div class="ag">Starts it, and lists every assumption it made</div><div class="you">Compare one total with a report you trust</div><div class="ag"></div><div class="you">Decide whether any records may go to the AI provider</div>
+    </div>
+  </div>
+  <div class="container" style="margin-top:56px">
+    <div class="two">
+      <div class="card tan"><h3>First, a demo on your data</h3><p>Shows your leaders what is possible. Nothing is signed off, the figures are marked as unverified, and it runs on one computer.</p></div>
+      <div class="card mint"><h3>Then, a real release</h3><p>Your expert confirms the definitions, your security owner confirms who sees what, and one group starts using it. The agent does the work between those decisions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="questions">
+  <div class="container">
+    <div class="head-left"><h2>What your leadership team will ask</h2></div>
+    <div class="faq">
+      <div><h3>CEO: What do we get from it?</h3><p>Shorter time from question to decision. Agree on a handful of questions that matter before starting, and measure how long each takes today.</p></div>
+      <div><h3>CFO: What does it cost?</h3><p>There is no licence fee: the software is under the MIT licence, and access is by request until its public release. You pay for AI use, hosting and your people’s time. In recorded test runs an answer cost between $0.007 and $0.05. Each answer shows its cost, and daily spending per user can be capped.</p></div>
+      <div><h3>CIO: What do we have to change?</h3><p>It reads your existing SQL Server database through a read-only login, so nothing has to move. Other databases need a connector first. It runs in your own environment.</p></div>
+      <div><h3>CISO: Where does our data go?</h3><p>The records needed to answer a question are sent to the AI provider, currently Anthropic. You agree those terms directly with them. In a demo, none are sent until a person switches it on. The setup agent’s provider sees table and column names.</p></div>
+      <div><h3>COO: How do we know it is right?</h3><p>Your own expert checks answers against the system you already trust. In our sample, a separate program recalculated 32,092 figures with no differences, and caught all 30 errors we planted.</p></div>
+      <div><h3>Board: How proven is it?</h3><p>It is new. The evidence so far is from generated data and earlier systems, and no client runs it in production yet. A small, measured first release is the right way to start.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="container">
     <div class="closing">
-      <div>
-        <h2>See it on your own data</h2>
-        <p>Bring twenty real questions. We will show what a first slice looks like, how its accuracy is measured, and what it costs per answer.</p>
-      </div>
-      <div class="actions">
-        <!-- CONTACT: confirm this address before sharing the page. It is the one xians.ai uses. -->
-        <a class="btn btn-primary" href="mailto:hello@99x.io?subject=Xians%20Copilot">Talk to us</a>
-        <a class="btn btn-ghost" href="demo/">Try the demo</a>
-      </div>
+      <div><h2>Bring the question you cannot get answered</h2><p>We will show it on your data, with your expert in the room, and tell you plainly if another option suits you better.</p></div>
+      <div class="actions"><a class="btn btn-primary" href="mailto:hello@99x.io?subject=Xians%20Copilot">Talk to us</a><a class="btn btn-ghost" href="technical.html">For technical teams</a></div>
     </div>
   </div>
 </section>
 </main>
-
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span>Xians Copilot Framework · MIT licensed · The demo uses generated data</span>
+    <span>Xians Copilot Framework · MIT licensed · The demo uses generated data and recorded answers</span>
     <nav aria-label="Footer">
       <a href="https://github.com/99x-Internal/xians-copilot-framework" target="_blank" rel="noopener">GitHub (access required)</a>
       <a href="https://xians.ai" target="_blank" rel="noopener">Xians ACP</a>
