@@ -1,0 +1,40 @@
+/* The Xians look for the framework's dashboard page: warm paper, ink header, lime and deep green, Fraunces titles.
+   Only the page's colour and font tokens are overridden; its layout is unchanged. Light only, like xians.ai. */
+:root, :root:not([data-theme="light"]) {
+  --bg: #F6F3EC;
+  --surface: #FFFFFF;
+  --surface-2: #FBF8F2;
+  --ink: #1B1C18;
+  --muted: #54564E;
+  --faint: #8A8C85;
+  --line: rgba(27, 28, 24, 0.12);
+  --accent: #4A6A10;
+  --accent-soft: #F1F7E1;
+  --on-accent: #FFFFFF;
+  --pos: #3F7A1E;
+  --neg: #B4452F;
+  --level: #8A8C85;
+  --budget: #C08A2B;
+  --prior: #B9B4A6;
+  --focus: #4A6A10;
+  --f-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-num: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+header.top { background: #1B1C18; border-bottom-color: rgba(255, 255, 255, 0.1); }
+header.top .brand { color: #FFFFFF; }
+header.top .brand small, header.top .who label, header.top .me, header.top .usage { color: rgba(255, 255, 255, 0.6); }
+header.top .usage b { color: #FFFFFF; }
+header.top .usage .bar { background: rgba(255, 255, 255, 0.15); }
+header.top .usage .bar > span { background: #A4D63C; }
+header.top .brand .mark { background: #A4D63C; }
+header.top .who select { background: #26271F; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.18); }
+.panel-head h2, .chat-head h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.01em; font-size: 15px; }
+.panel { border-radius: 12px; }
+form.ask button { background: #A4D63C; color: #1B1C18; }
+form.ask button:hover { background: #8EC22A; }
+.chip:hover { border-color: #4A6A10; color: #4A6A10; }
+.demo-banner { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 7px 16px; background: #F5FAE6; border-bottom: 1px solid rgba(164, 214, 60, 0.4); color: #4A6A10; font: 500 13px/1.4 'Inter', system-ui, sans-serif; }
+.demo-banner a { color: #1B1C18; font-weight: 600; }
+/* The banner adds a line above the header; keep the app inside the window on wide screens. */
+@media (min-width: 1101px) { .app { height: calc(100% - 84px); } }

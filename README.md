@@ -28,13 +28,14 @@ The recording comes from the framework repository's dashboard demo:
 
 ```bash
 # in the framework repository
-node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo           # scripted answers, no cost
-node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --live    # Claude's answers, ANTHROPIC_API_KEY needed
+node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --theme theme.css --back ../          # scripted answers, no cost
+node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --theme theme.css --back ../ --live   # Claude answers (key needed)
 ```
 
 The demo data is generated. No real company's data belongs on this site.
 
 ## Before sharing
 
-- Replace the placeholder contact in `public/index.html` (search for `CONTACT:`) with the approved address.
+- Confirm the contact address in `public/index.html` (search for `CONTACT:`); it uses the one on xians.ai.
+- The framework link points to the private repository `99x-Internal/xians-copilot-framework`; visitors without access see "page not found", which the page explains.
 - Check names, claims and branding with whoever approves the release.
