@@ -256,3 +256,25 @@ table.cmp { border-collapse: collapse; width: 100%; min-width: 980px; font-size:
 .asks dt { color: var(--brand-deep); font-weight: 600; font-size: .92rem; } .asks dd { margin: 4px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.3; }
 #start h2, #cost h2 { margin: 0; } #start .big { margin: 0; }
 @media (max-width: 860px) { .asks { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- review changes: dark hero, offer path, roles, family footer ---- */
+.top { background: var(--ink-bar); border-bottom: 0; color: var(--ink-bar-text); }
+.top h1 { color: #fff; }
+.top .lede { color: var(--ink-bar-muted); margin-bottom: 12px; }
+.top .for { color: var(--brand); }
+.top .fast { color: #fff; font-weight: 600; margin: 0 0 28px; }
+.top .shot { border-color: var(--ink-bar-border); box-shadow: 0 18px 44px rgba(0, 0, 0, .35); }
+.pull { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; line-height: 1.25; margin: 44px 0 0; padding: 22px 26px; background: var(--tint-green); border-left: 4px solid var(--brand); border-radius: var(--radius-sm); }
+.path { list-style: none; counter-reset: p; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.path li { counter-increment: p; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 14px 14px 12px; font-size: .95rem; }
+.path li::before { content: counter(p); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand-soft); border: 1px solid var(--brand-border); color: var(--brand-deep); font-weight: 600; margin-bottom: 8px; }
+.path b { font-family: var(--font-display); font-weight: 600; }
+.path span { display: block; color: var(--ink-muted); font-size: .9rem; margin-top: 4px; }
+section.alt .path li { background: var(--paper); }
+#roles, #clients { padding: 68px 0; }
+#clients h2 { margin: 0; }
+.footer-about { display: grid; gap: 4px; max-width: 62ch; }
+.footer-about span:first-child { color: var(--ink-bar-text); font-weight: 600; }
+.footer-about .family { font-size: .82rem; }
+@media (max-width: 860px) { .path { grid-template-columns: repeat(2, minmax(0, 1fr)); } #roles, #clients { padding: 48px 0; } }
+@media (max-width: 420px) { .path { grid-template-columns: minmax(0, 1fr); } }

@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const pub = fileURLToPath(new URL('../public/', import.meta.url));
-const LIMIT = { 'index.html': 550, 'compare.html': 600, 'trust.html': 600, 'technical.html': 700 };
+const LIMIT = { 'index.html': 550, 'compare.html': 600, 'trust.html': 600, 'technical.html': 700, 'working-with-99x.html': 700 };
 const bad = [];
 for (const f of readdirSync(pub).filter((x) => x.endsWith('.html'))) {
   const s = readFileSync(join(pub, f), 'utf8');

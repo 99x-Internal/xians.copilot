@@ -8,6 +8,7 @@ Published with GitHub Pages from `public/`, on every push to `main`. No build st
 | `compare.html` | Choosing between options | 600 |
 | `trust.html` | Leadership, security, IT | 600 |
 | `technical.html` | IT and developers | 700 |
+| `working-with-99x.html` | Buyers: how 99x works with you, support, FAQ | 700 |
 | `demo/` | The product, answering from a recording | |
 | `docs/` | Developers: the framework's documentation, an MkDocs Material site. Built from the framework repository; do not edit here | |
 
@@ -38,4 +39,4 @@ node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --them
 node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --theme theme.css --back ../ --live --max-cost 2
 ```
 
-Then retake the pictures. The contact address is in each page's "Book a demo" link.
+Then retake the pictures. The contact address is in each page's "Book a session" links.
