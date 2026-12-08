@@ -46,6 +46,18 @@ async function shot(name, n) {
   writeFileSync(join(pub, 'img', name), buf);
   console.log(name, `${Math.round(clip.width)}x${Math.round(clip.height)}`, `${Math.round(buf.length / 1024)} KB`);
 }
+// The hero: the whole chat at desktop size, from the top.
+await cmd('Emulation.setDeviceMetricsOverride', { width: 900, height: 500, deviceScaleFactor: 2, mobile: false });
+await run('window.scrollTo(0, 0)');
+await wait(600);
+{
+  const { data } = await cmd('Page.captureScreenshot', { format: 'webp', quality: 82, clip: { x: 0, y: 0, width: 900, height: 500, scale: 1 } });
+  const buf = Buffer.from(data, 'base64');
+  writeFileSync(join(pub, 'img', 'hero-chat.webp'), buf);
+  console.log('hero-chat.webp 900x500', `${Math.round(buf.length / 1024)} KB`);
+}
+await cmd('Emulation.setDeviceMetricsOverride', { width: 760, height: 1100, deviceScaleFactor: 2, mobile: false });
+await wait(600);
 await shot('find.webp', 0);
 await shot('act.webp', 1);
 ws.close(); proc.kill(); process.exit(0);

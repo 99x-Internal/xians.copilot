@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xians Copilot for IT: how it works</title>
-<meta name="description" content="The model fills in a structured request. Code checks names, applies access, runs read-only SQL and reconciles the result.">
+<title>For IT: Xians Copilot, an AI copilot for your business systems</title>
+<meta name="description" content="Xians Copilot, an AI copilot for your business systems: the model fills in a structured request; code checks names, applies access, runs read-only SQL, and runs actions only after the person confirms.">
 <meta name="theme-color" content="#F6F3EC">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Xians Copilot for IT: how it works">
-<meta property="og:description" content="The model fills in a structured request. Code checks names, applies access, runs read-only SQL and reconciles the result.">
+<meta property="og:title" content="For IT: Xians Copilot, an AI copilot for your business systems">
+<meta property="og:description" content="Xians Copilot, an AI copilot for your business systems: the model fills in a structured request; code checks names, applies access, runs read-only SQL, and runs actions only after the person confirms.">
 <meta property="og:url" content="https://99x-internal.github.io/xians.copilot/technical.html">
 <meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -192,8 +192,9 @@
     <header class="section-head">
       <p class="eyebrow">Actions</p>
       <h2>It can act, and only when confirmed</h2>
-      <p class="section-lead">An action, such as sending a receipt or updating a status, is a tool built for your systems in two halves. Preparing looks the record up with the person’s own access and changes nothing; the person sees exactly what will happen. Only after Confirm does the stored draft run, through your own service. The connection answers come from stays read-only. Actions are offered only to people your access system allows, and <code>xians check actions</code> proves each one refuses a record outside the person’s access.</p>
+      <p class="section-lead">An action, such as sending a receipt or updating a status, is a tool built for your systems in two halves. Preparing looks the record up with the person’s own access and changes nothing; the person sees exactly what will happen. Only after Confirm does the stored draft run, through your own service. The connection answers come from stays read-only. Actions are offered only to people your access system allows, and <code>xians check actions</code> proves each one refuses a record outside the person’s access. The framework’s own tests show that this check fails for an action that skips its access check, that a draft runs once and only for the person who prepared it, and that each confirmation is logged with who, when and whether it worked.</p>
     </header>
+    <p class="faq-pic" style="max-width:640px;margin:0 auto"><img loading="lazy" src="img/act.webp" width="564" height="166" alt="An action waiting for the person: send the receipt for order 15 to a named customer, with Confirm and Cancel buttons."></p>
   </div>
 </section>
 <section class="alt" id="build">
@@ -236,7 +237,7 @@ claude
 </main>
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div class="footer-about"><span>Xians Copilot by 99x · MIT licence</span><span class="family">Xians Copilot is a ready-to-use assistant for business data from the Xians family by 99x. It runs on its own and doesn’t need ACP.</span></div>
+    <div class="footer-about"><span>Xians Copilot by 99x · MIT licence</span><span class="family">An AI copilot for your business systems, built on your systems with 99x, from the Xians family. It runs on its own and doesn’t need Xians ACP.</span></div>
     <nav aria-label="Footer"><a href="compare.html">Compare</a><a href="trust.html">Security and trust</a><a href="technical.html">For IT</a><a href="working-with-99x.html">Working with 99x</a><a href="demo/">Recorded demo</a><a href="docs/">Docs</a><a href="https://xians.ai">Also from 99x: Xians ACP</a><a href="https://99x.io">99x</a></nav>
   </div>
 </footer>

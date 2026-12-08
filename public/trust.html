@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security and trust: Xians Copilot</title>
-<meta name="description" content="Where your data goes, who can see what, and how accuracy is checked.">
+<title>Security and trust: Xians Copilot, an AI copilot for your business systems</title>
+<meta name="description" content="Xians Copilot, an AI copilot for your business systems: where your data goes, who can see and do what, how actions are confirmed and logged, and how accuracy is checked.">
 <meta name="theme-color" content="#F6F3EC">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Security and trust: Xians Copilot">
-<meta property="og:description" content="Where your data goes, who can see what, and how accuracy is checked.">
+<meta property="og:title" content="Security and trust: Xians Copilot, an AI copilot for your business systems">
+<meta property="og:description" content="Xians Copilot, an AI copilot for your business systems: where your data goes, who can see and do what, how actions are confirmed and logged, and how accuracy is checked.">
 <meta property="og:url" content="https://99x-internal.github.io/xians.copilot/trust.html">
 <meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -35,6 +35,10 @@
 <section class="tight"><div class="container faq">
 <div><h2>Where does our data go?</h2><p>The rows needed for an answer go to the AI provider, currently Anthropic, under terms you agree with them. Nothing is sent until a person allows it. The rest stays in your environment.</p></div>
 <div><h2>What does the setup agent see?</h2><p>Names of tables and columns, counts, date ranges, and documents you give it. It is told not to read records or the login. Its provider receives what it sees.</p></div>
+<div><h2>Can the AI start an action on its own?</h2><p>No. It only prepares a draft and shows exactly what will happen. Nothing runs until the person presses Confirm, and an unconfirmed draft expires after ten minutes.</p><p class="faq-pic"><img loading="lazy" src="img/act.webp" width="564" height="166" alt="An action waiting for the person: send the receipt for order 15 to a named customer, with Confirm and Cancel buttons."></p></div>
+<div><h2>Is every action logged?</h2><p>Yes. Each confirmation is logged with who confirmed it, when, which action and whether it worked. The request that prepared it is logged too, with what was asked for.</p></div>
+<div><h2>What if someone confirms by mistake?</h2><p>Before Confirm, Cancel stops it. After Confirm, the action is done in your system, just as if it was done there, so undoing it is your system’s own undo. We build each action to touch little, such as one order or one customer.</p></div>
+<div><h2>Can an action need a second person’s approval?</h2><p>Not today. Only the person who prepared a draft can confirm it.</p></div>
 <div><h2>Can someone see what they should not?</h2><p>Your own access rules are applied by software before anything reaches the AI. If access cannot be confirmed, nothing is shown. A check compares what real people can see with your own records.</p></div>
 <div><h2>Can it change our data?</h2><p>Only through actions built for your systems, such as sending a receipt or updating a status. The connection it answers from can only read: on SQL Server, setup refuses a login that can change data. An action is offered only to people your rules allow, checks the record is theirs, and runs only after they confirm exactly what it will do.</p></div>
 <div><h2>How do we know a figure is right?</h2><p>Your expert compares totals with reports you trust. Each figure can be opened to see how it was found. In our sample, a separate program recalculated 32,092 figures with no differences, and caught all 30 errors we planted.</p></div>
@@ -47,7 +51,7 @@
 </main>
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div class="footer-about"><span>Xians Copilot by 99x</span><span class="family">Xians Copilot is a ready-to-use assistant for business data from the Xians family by 99x. It runs on its own and doesn’t need ACP.</span></div>
+    <div class="footer-about"><span>Xians Copilot by 99x</span><span class="family">An AI copilot for your business systems, built on your systems with 99x, from the Xians family. It runs on its own and doesn’t need Xians ACP.</span></div>
     <nav aria-label="Footer"><a href="compare.html">Compare</a><a href="trust.html">Security and trust</a><a href="technical.html">For IT</a><a href="working-with-99x.html">Working with 99x</a><a href="demo/">Recorded demo</a><a href="docs/">Docs</a><a href="https://xians.ai">Also from 99x: Xians ACP</a><a href="https://99x.io">99x</a></nav>
   </div>
 </footer>

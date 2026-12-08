@@ -5,7 +5,7 @@ Published with GitHub Pages from `public/`, on every push to `main`. No build st
 | Page | For | Limit |
 |---|---|---|
 | `index.html` | Business leaders. One action: book a demo | 550 words |
-| `compare.html` | Choosing between options | 600 |
+| `compare.html` | Choosing between options | 900 |
 | `trust.html` | Leadership, security, IT | 600 |
 | `technical.html` | IT and developers | 700 |
 | `working-with-99x.html` | Buyers: how 99x works with you, support, FAQ | 700 |
