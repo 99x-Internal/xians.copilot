@@ -1970,7 +1970,7 @@
 
 
 <h1 id="the-stages">The Stages<a class="headerlink" href="#the-stages" title="Link to this section">&para;</a></h1>
-<p>An assistant on your database is <strong>one project that grows in four stages</strong>. A coding agent can do the work (<code>/onboard</code>), or
+<p>An assistant on your database is <strong>one project that grows in five stages</strong>: it answers first, then is made right, piloted, given actions and grown. A coding agent can do the work (<code>/onboard</code>), or
 you can do it by hand: the stages, files and checks are the same.</p>
 <hr />
 <h2 id="start">Start<a class="headerlink" href="#start" title="Link to this section">&para;</a></h2>
@@ -1992,9 +1992,9 @@ They unzip it, run <code>npm install</code>, fill in <code>.env</code>, open the
 <tbody>
 <tr>
 <td>1. First answers</td>
-<td>Reads the structure and <code>sources/</code>, proposes one topic (five tables or fewer), builds a draft</td>
-<td>Type a read-only login; say yes to the topic</td>
-<td>Their data in the dashboard, with pretend people and guessed definitions: a demo</td>
+<td>Reads the structure and <code>sources/</code>, proposes one topic (five tables or fewer) and the chat or chat + dashboard, builds a draft</td>
+<td>Type a read-only login; say yes to the topic and the page</td>
+<td>Their data in a chat page, or a chat beside a dashboard, with pretend people and guessed definitions: a demo</td>
 </tr>
 <tr>
 <td>2. Make it right</td>
@@ -2009,7 +2009,13 @@ They unzip it, run <code>npm install</code>, fill in <code>.env</code>, open the
 <td><code>check release</code> passes; a small group uses one topic</td>
 </tr>
 <tr>
-<td>4. Grow</td>
+<td>4. Act</td>
+<td>Builds the actions people ask for (an email, a status change) on their own services, each checked against the person's access</td>
+<td>Say which actions and who may use them; the owner of each system confirms what it does</td>
+<td><code>check actions parity</code> passes; each action tried on a test record</td>
+</tr>
+<tr>
+<td>5. Grow</td>
 <td>Turns wrong answers into tests, adds topics through stage 2</td>
 <td>Report wrong answers</td>
 <td>—</td>
@@ -2057,7 +2063,16 @@ They unzip it, run <code>npm install</code>, fill in <code>.env</code>, open the
 3. In <code>src/auth.ts</code>, replace the demo sign-in with yours and set <code>demoSignIn = false</code>.
 4. Work through the <a href="../../operations/production-readiness/">production list</a>.
 5. Ends when <code>npx xians check release</code> passes. Start with a small group and one topic.</p>
-<p><strong>4. Grow.</strong> Each wrong answer becomes a golden case, then a fixed definition. A new topic goes through stage 2 again.</p>
+<p><strong>4. Act.</strong></p>
+<ol>
+<li>In <code>src/actions.ts</code>, add one <code>defineWriteTool</code> per action, as in the example there. <code>prepare</code> looks the target up with
+   the person's own access and changes nothing; <code>execute</code> calls your own service and runs only after the person confirms.</li>
+<li>Return <code>canAct: true</code> from <code>src/access.ts</code> for the people your system allows to act, and add a <code>can_act</code> column to
+   <code>access/expected.csv</code>.</li>
+<li>In <code>golden/actions.json</code>, give each action a case that makes a draft and one that must be <code>refused</code> for a target
+   outside the person's access. Run <code>npx xians check actions parity</code>.</li>
+</ol>
+<p><strong>5. Grow.</strong> Each wrong answer becomes a golden case, then a fixed definition. A new topic goes through stage 2 again.</p>
 <p>The agent asks only what changes a figure or who sees it, and offers a guess with each question. It stops after each stage
 for a person to confirm. <strong>The stops are instructions, not locks</strong>: someone should watch that they are kept, above all in
 stages 2 and 3. What is locked is in code: <code>check release</code> fails while access is the pretend people or the sign-in is the demo one.</p>
@@ -2086,7 +2101,11 @@ stages 2 and 3. What is locked is in code: <code>check release</code> fails whil
 </tr>
 <tr>
 <td><code>parity</code></td>
-<td>Access rules that are enforced but <strong>wrong</strong>, compared with a list from the organisation</td>
+<td>Access rules that are enforced but <strong>wrong</strong>, compared with a list from the organisation, including who may act</td>
+</tr>
+<tr>
+<td><code>actions</code></td>
+<td>An action that would act on a record outside the person's access, or one offered to someone who may not act. It only prepares drafts: nothing is sent or changed</td>
 </tr>
 <tr>
 <td><code>golden</code></td>
@@ -2163,7 +2182,7 @@ have, and an answer sheet for the person playing the customer. All data is gener
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 06:01:48"><span class="timeago" datetime="2026-12-08T06:01:48+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 06:01:48">2026-12-08</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 09:45:11"><span class="timeago" datetime="2026-12-08T09:45:11+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 09:45:11">2026-12-08</span>
   </span>
 
     

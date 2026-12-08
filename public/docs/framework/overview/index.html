@@ -1950,21 +1950,25 @@
 write for it. Each page can be read on its own, so you can jump straight to the part you need.</p>
 <hr />
 <h2 id="how-the-pieces-fit-together">How the Pieces Fit Together<a class="headerlink" href="#how-the-pieces-fit-together" title="Link to this section">&para;</a></h2>
-<p>An assistant is a small project. Four files describe it, and the framework does the rest: it compiles every question
-the model asks into safe SQL, applies access, and checks the result.</p>
+<p>An assistant is a small project. A few files describe it, and the framework does the rest: it compiles every question
+the model asks into safe SQL, applies access, and checks the result. Actions are tools too: the model only prepares
+them, and they run after the person confirms.</p>
 <pre class="mermaid"><code>graph TB
     subgraph Your project
         O[ontology.json&lt;br/&gt;what the data means]
         A[app.json&lt;br/&gt;the page and its questions]
         S[src/access.ts&lt;br/&gt;who may see what]
         G[golden/&lt;br/&gt;figures that prove it]
+        T[src/actions.ts&lt;br/&gt;what it may do]
     end
     M[AI model] --&gt;|structured request| C[Compiler]
     O --&gt; C
     S --&gt; C
     C --&gt;|read-only SQL| D[(Your database)]
     G --&gt;|npx xians check| C
-    A --&gt; P[Dashboard and chat]</code></pre>
+    M --&gt;|prepare an action| T
+    T --&gt;|after the person confirms| Y[Your services]
+    A --&gt; P[Chat, with an optional dashboard]</code></pre>
 <hr />
 <h2 id="page-guide">Page Guide<a class="headerlink" href="#page-guide" title="Link to this section">&para;</a></h2>
 <h3 id="describing-your-data">Describing Your Data<a class="headerlink" href="#describing-your-data" title="Link to this section">&para;</a></h3>
@@ -1982,7 +1986,7 @@ the model asks into safe SQL, applies access, and checks the result.</p>
 </tr>
 <tr>
 <td><a href="../app-json/">App and Golden Cases</a></td>
-<td>The dashboard's settings, and the cases that compare figures with reference SQL</td>
+<td>The page's settings (the chat, or the chat beside a dashboard), and the cases that compare figures with reference SQL</td>
 </tr>
 <tr>
 <td><a href="../typed-names/">Typed Names</a></td>
@@ -2052,7 +2056,7 @@ the model asks into safe SQL, applies access, and checks the result.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 06:01:48"><span class="timeago" datetime="2026-12-08T06:01:48+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 06:01:48">2026-12-08</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 09:45:11"><span class="timeago" datetime="2026-12-08T09:45:11+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 09:45:11">2026-12-08</span>
   </span>
 
     

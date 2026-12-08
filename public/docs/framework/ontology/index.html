@@ -2098,7 +2098,7 @@
 <p>In the demo, <code>order_lines</code> carries <code>shop_id</code> and <code>tenant_id</code> itself. If it did not, you would define <code>source</code> as a join to <code>orders</code> and set <code>scopeColumn</code> to <code>o.shop_id</code>.</p>
 <hr />
 <h2 id="step-4-add-the-time-axis">Step 4. Add the Time Axis<a class="headerlink" href="#step-4-add-the-time-axis" title="Link to this section">&para;</a></h2>
-<p><code>timeColumn</code> makes the entity time-based. The model must then pass a period (to is exclusive), and the compiler bounds it to <code>maxPeriodDays</code>. The template's 400 covers a year; the dashboard compares years in separate queries, so it needs no more. Entities with no <code>timeColumn</code> ignore the period.</p>
+<p><code>timeColumn</code> makes the entity time-based. The model must then pass a period (to is exclusive), and the compiler bounds it to <code>maxPeriodDays</code>. The template's 400 covers a year; a dashboard, if you add one, compares years in separate queries, so it needs no more. Entities with no <code>timeColumn</code> ignore the period.</p>
 <p>If an entity's time lives in another table, use <code>alwaysJoins</code> so the join is always present. <code>order_lines</code> does this in the demo.</p>
 <hr />
 <h2 id="step-5-soft-deletes-and-other-always-on-rules">Step 5. Soft Deletes and Other Always-on Rules<a class="headerlink" href="#step-5-soft-deletes-and-other-always-on-rules" title="Link to this section">&para;</a></h2>
@@ -2224,7 +2224,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 06:01:48"><span class="timeago" datetime="2026-12-08T06:01:48+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 06:01:48">2026-12-08</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 07:57:57"><span class="timeago" datetime="2026-12-08T07:57:57+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 07:57:57">2026-12-08</span>
   </span>
 
     

@@ -1082,6 +1082,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#who-may-act" class="md-nav__link">
+    <span class="md-ellipsis">
+      Who May Act
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-this-does-not-cover" class="md-nav__link">
     <span class="md-ellipsis">
       What This Does Not Cover
@@ -1954,6 +1963,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#who-may-act" class="md-nav__link">
+    <span class="md-ellipsis">
+      Who May Act
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-this-does-not-cover" class="md-nav__link">
     <span class="md-ellipsis">
       What This Does Not Cover
@@ -2022,7 +2040,7 @@
 </tr>
 <tr>
 <td><code>canWrite</code></td>
-<td>Whether write tools are offered and may run</td>
+<td>Whether actions (write tools) are offered and may run</td>
 </tr>
 </tbody>
 </table>
@@ -2115,6 +2133,17 @@
 <hr />
 <h2 id="public-reference-data">Public Reference Data<a class="headerlink" href="#public-reference-data" title="Link to this section">&para;</a></h2>
 <p>An entity marked <code>"public": true</code> has no scope column: every user may read it, subject to its <code>requires</code>. Use it for shared catalogues such as products. The compiler adds no scope predicate for it, and says "shared reference data" in the interpreted query. Never mark data that belongs to one user, team or tenant as public.</p>
+<h2 id="who-may-act">Who May Act<a class="headerlink" href="#who-may-act" title="Link to this section">&para;</a></h2>
+<p>Actions (sending an email, updating a record) are offered only to people with <code>canWrite</code>. In a project built by
+<code>/onboard</code>, <code>accessResolver</code> sets it only when the project turns actions on and the person's own record says so:</p>
+<div class="language-ts highlight"><span class="filename">TypeScript</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">accessResolver</span><span class="p">(</span><span class="nx">accessSource</span><span class="p">(</span><span class="nx">db</span><span class="p">),</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">allowActions</span><span class="o">:</span><span class="w"> </span><span class="o">!</span><span class="nx">draftAccess</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="p">});</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">// in your access source:</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">tenantId</span><span class="p">,</span><span class="w"> </span><span class="nx">scopeIds</span><span class="p">,</span><span class="w"> </span><span class="nx">canAct</span><span class="o">:</span><span class="w"> </span><span class="kt">row.MayAct</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">};</span>
+</span></code></pre></div>
+<p>Without <code>allowActions</code>, nobody may act, whatever the record says, and the pretend people of the draft stage never can.
+<code>access/expected.csv</code> gets a <code>can_act</code> column, so <code>xians check parity</code> compares who may act with your organisation's own
+list. Each action must still check, while preparing, that its target is inside the person's access:
+<code>xians check actions</code> proves it (<a href="../../onboarding/stages/">the stages</a>).</p>
 <hr />
 <h2 id="what-this-does-not-cover">What This Does Not Cover<a class="headerlink" href="#what-this-does-not-cover" title="Link to this section">&para;</a></h2>
 <ul>
@@ -2150,7 +2179,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 06:01:48"><span class="timeago" datetime="2026-12-08T06:01:48+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 06:01:48">2026-12-08</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 09:45:11"><span class="timeago" datetime="2026-12-08T09:45:11+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 09:45:11">2026-12-08</span>
   </span>
 
     

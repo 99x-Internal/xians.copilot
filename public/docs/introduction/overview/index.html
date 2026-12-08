@@ -1898,9 +1898,15 @@
 
 
 <h1 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Link to this section">&para;</a></h1>
-<p>Xians Copilot is a framework for assistants that answer questions from a company's own database. A manager asks "why
-is revenue lower than last year?" and gets the figures, in plain words, with a chart whose parts add up, limited to the
-data that manager may see.</p>
+<p>Xians Copilot is a framework for copilots over a company's own database. People talk to it in a chat:</p>
+<ul>
+<li><strong>Find:</strong> "Show order 15 and its customer." It looks the record up, if that person may see it.</li>
+<li><strong>Explain:</strong> "Why is revenue lower than last year?" It gives the figures in plain words, with a chart whose parts add up.</li>
+<li><strong>Act:</strong> "Send the receipt for order 15." It prepares the email, shows exactly what will happen, and sends it only when
+  the person presses Confirm.</li>
+</ul>
+<p>What it knows comes from the <strong>ontology</strong>, a description of your data in your words. What it can do comes from <strong>tools</strong>:
+the built-in ones that query, and actions built for your systems. A dashboard can sit beside the chat.</p>
 <hr />
 <h2 id="what-problem-does-it-solve">What Problem Does It Solve?<a class="headerlink" href="#what-problem-does-it-solve" title="Link to this section">&para;</a></h2>
 <p>Most questions about a business are already answerable from its database, but the answer waits for someone who can write
@@ -1909,7 +1915,8 @@ talked into reading the wrong rows, adding the wrong column, or estimating a fig
 <p>Xians Copilot keeps the model for what it is good at, understanding the question, and moves everything that must not go
 wrong into code.</p>
 <h2 id="the-model-asks-the-server-decides">The Model Asks, the Server Decides<a class="headerlink" href="#the-model-asks-the-server-decides" title="Link to this section">&para;</a></h2>
-<p>The model never writes SQL. It fills in a small structured request: which measures, grouped by what, for which period.
+<p>The model never writes SQL, and never runs an action. It fills in a small structured request: which records or
+measures, grouped by what, for which period, or which action on which record.
 The server checks that request against a description of your data and the person's access, adds the access filter
 itself, runs read-only SQL and checks that the result adds up.</p>
 <pre class="mermaid"><code>sequenceDiagram
@@ -1949,8 +1956,16 @@ test battery proves they hold.</p>
 <td>Under every answer: the interpreted question, the person's scope and the SQL</td>
 </tr>
 <tr>
-<td><strong>A dashboard and a chat</strong></td>
-<td>Ready-made pages that show your data, with a chat beside them</td>
+<td><strong>A chat that finds and explains</strong></td>
+<td>Look up records and ask why figures changed, in plain words</td>
+</tr>
+<tr>
+<td><strong>Actions you confirm</strong></td>
+<td>Emails, status changes and the like, built on your own services. The person sees exactly what will happen and confirms; only people your rules allow are offered them</td>
+</tr>
+<tr>
+<td><strong>An optional dashboard</strong></td>
+<td>Charts by month beside the chat, which explain what changed</td>
 </tr>
 <tr>
 <td><strong>Proof of accuracy</strong></td>
@@ -1962,7 +1977,7 @@ test battery proves they hold.</p>
 </tr>
 <tr>
 <td><strong>SQL Server and SQLite</strong></td>
-<td>Read-only connections, refused if the login can change data</td>
+<td>Read-only connections for answers, refused if the login can change data. Actions use your own services</td>
 </tr>
 <tr>
 <td><strong>Coding agents</strong></td>
@@ -2023,7 +2038,7 @@ test battery proves they hold.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 06:01:48"><span class="timeago" datetime="2026-12-08T06:01:48+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 06:01:48">2026-12-08</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 8, 2026 09:45:11"><span class="timeago" datetime="2026-12-08T09:45:11+00:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 8, 2026 09:45:11">2026-12-08</span>
   </span>
 
     
