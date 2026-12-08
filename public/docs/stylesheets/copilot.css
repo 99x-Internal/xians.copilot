@@ -1,0 +1,11 @@
+/* Xians Copilot additions on top of extra.css. */
+/* The secondary button is an outline, as on the Xians.ai docs home page. */
+.md-typeset .md-button:not(.md-button--primary) {
+  background: transparent !important;
+  color: var(--xians-text-primary) !important;
+  border: 1px solid var(--xians-border-dark) !important;
+  box-shadow: none !important;
+}
+.md-typeset .md-button:not(.md-button--primary):hover { border-color: var(--xians-primary) !important; color: var(--xians-primary) !important; }
+.md-typeset .xc-hero { margin-bottom: 2rem; }
+.md-typeset .xc-hero p { color: var(--xians-text-secondary); max-width: 800px; }

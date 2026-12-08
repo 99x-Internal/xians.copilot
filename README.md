@@ -9,7 +9,7 @@ Published with GitHub Pages from `public/`, on every push to `main`. No build st
 | `trust.html` | Leadership, security, IT | 600 |
 | `technical.html` | IT and developers | 700 |
 | `demo/` | The product, answering from a recording | |
-| `docs/` | Developers: the framework's documentation. Built from the framework repository; do not edit here | |
+| `docs/` | Developers: the framework's documentation, an MkDocs Material site. Built from the framework repository; do not edit here | |
 
 ```bash
 python3 -m http.server -d public 8000     # look at it: http://localhost:8000
@@ -23,6 +23,7 @@ node scripts/shots.mjs                    # retake the pictures from the demo (n
 In the framework repository, with its changes committed (every page names the commit it shows):
 
 ```bash
+npm run docs:setup         # once: installs MkDocs Material (Python 3.9+)
 npm run docs:sync          # writes ../xians.copilot/public/docs
 ```
 
