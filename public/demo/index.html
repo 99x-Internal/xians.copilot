@@ -221,7 +221,7 @@ form.ask button:disabled { opacity: .5; cursor: default; }
   </aside>
 </div>
 
-<script>window.DASHBOARD = {"title":"Recorded demo","tagline":"Sample data, with the optional dashboard","intro":"Pick a question below, or click a bar or a row to dig deeper. Then change the person at the top right and ask again: each person gets only what they may see. Maya and Leo may also act: ask for a note to a store, and it is sent only when you press Confirm.","defaultUser":"u_maya","users":[{"id":"u_ava","label":"Ava Brooks (store manager, Alder Outdoor)"},{"id":"u_leo","label":"Leo Grant (regional manager, Alder Outdoor)"},{"id":"u_maya","label":"Maya Patel (ceo, Alder Outdoor)"}],"samples":[{"text":"Why is revenue lower than last year?"},{"text":"Why is gross profit below budget?"},{"text":"Show revenue by month against last year and budget"},{"text":"Which regions explain the change in revenue?"},{"text":"Send a note to the Aberdeen store asking them to look into the drop in revenue"},{"user":"u_ava","text":"Why is gross profit below budget?"}],"years":[2025,2026],"dataThrough":{"year":2026,"month":10},"filter":{"key":"region","label":"Region","route":"/regions","listKey":"regions","allLabel":"All regions"},"reportTitle":"Sales by category"};</script>
+<script>window.DASHBOARD = {"title":"Recorded demo","tagline":"Sample data, with the optional dashboard","intro":"Pick a question below, or click a bar or a row to dig deeper. Then change the person at the top right and ask again: each person gets only what they may see. Maya and Leo may also act: ask for a note to a store, and it is sent only when you press Confirm.","defaultUser":"u_maya","users":[{"id":"u_ava","label":"Ava Brooks (store manager, Alder Outdoor)"},{"id":"u_leo","label":"Leo Grant (regional manager, Alder Outdoor)"},{"id":"u_maya","label":"Maya Patel (ceo, Alder Outdoor)"}],"samples":[{"text":"Why is revenue lower than last year?"},{"text":"Why is gross profit below budget?"},{"text":"Show revenue by month against last year and budget"},{"text":"Which regions explain the change in revenue?"},{"text":"Send a note to the Aberdeen store asking them to look into the drop in revenue","keep":true},{"user":"u_ava","text":"Why is gross profit below budget?"}],"years":[2025,2026],"dataThrough":{"year":2026,"month":10},"filter":{"key":"region","label":"Region","route":"/regions","listKey":"regions","allLabel":"All regions"},"reportTitle":"Sales by category"};</script>
 <script>
 /*MD:START*/
 // A small markdown reader for the model's answers: paragraphs, lists, headings, tables, **bold**, *italic* and `code`.
@@ -453,7 +453,7 @@ function actionNotes(body) {
   const state = {
     user: CFG.defaultUser,
     ctx: { filter: '', year: CFG.dataThrough.year, month: CFG.dataThrough.month, comparison: 'prior_year' },
-    history: [], panels: [], artifacts: new Map(), charts: new Map(), busy: false, me: null, sessionCost: 0,
+    history: [], panels: [], artifacts: new Map(), charts: new Map(), busy: false, me: null, sessionCost: 0, asked: new Set(),
   };
 
   function palette() {
@@ -688,6 +688,7 @@ function actionNotes(body) {
     if (state.busy || !text.trim()) return;
     state.busy = true; $('send').disabled = true;
     const userMsg = addMsg('user', text);
+    state.asked.add(text.trim().toLowerCase());
     setChips([]);
     const typing = el('div', 'typing'); typing.appendChild(el('span', 'dots', 'Working')); $('msgs').appendChild(typing);
     $('msgs').scrollTop = $('msgs').scrollHeight;
@@ -732,7 +733,10 @@ function actionNotes(body) {
       }
       // Start at the question, so a long answer is read from its conclusion and not from its end.
       $('msgs').scrollTop = userMsg.offsetTop - $('msgs').offsetTop - 10;
-      setChips(pickSuggestions(arts));
+      // The answer's follow-ups, then any sample marked keep that has not been asked yet.
+      const kept = CFG.samples.filter((s) => s.keep && (!s.user || s.user === state.user) && !state.asked.has(s.text.trim().toLowerCase())).map((s) => s.text);
+      const follow = pickSuggestions(arts).filter((t) => !kept.includes(t));
+      setChips(follow.slice(0, kept.length ? 3 : follow.length).concat(kept));
     } catch {
       typing.remove();
       addMsg('bot', 'The server could not be reached.');
@@ -772,6 +776,7 @@ function actionNotes(body) {
       state.ctx.filter = '';
     }
     setContext({}, true);
+    state.asked = new Set();
     const intro = addMsg('bot', '');
     intro.classList.add('intro');
     renderMarkdown(intro, CFG.intro);
