@@ -39,4 +39,8 @@ node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --them
 node examples/dashboard-demo/record.ts --out ../xians.copilot/public/demo --theme theme.css --back ../ --live --max-cost 2
 ```
 
+To add new sample questions (for example an action) without recording everything again, add `--keep`: the answers
+already in `recording.json` stay, and only new sample questions are recorded, with what happens after Confirm. Keep the
+page's title with `--title "Recorded demo: explaining a figure and acting on it"`.
+
 Then retake the pictures. The contact address is in each page's "Book a session" links.

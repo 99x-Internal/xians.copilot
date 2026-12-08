@@ -38,7 +38,9 @@
     }
     if (path === '/chat') {
       const body = JSON.parse(init.body || '{}');
-      const hit = user.answers[norm(body.question)];
+      // Confirm on an action: what the server did with the stored draft, as recorded.
+      const confirmId = (body.confirmedActions || [])[0];
+      const hit = confirmId ? (user.confirms || {})[confirmId] : user.answers[norm(body.question)];
       const history = (body.history || []).concat([{ role: 'user', content: body.question }]);
       await new Promise((r) => setTimeout(r, 450 + Math.random() * 500)); // a moment, so the answer does not look canned
       if (!hit) {
