@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recorded demo: explaining a figure, with the optional dashboard</title>
+<title>Recorded demo: explaining a figure and acting on it</title>
 <style>
 /* Layout: report and workspace on the left, assistant on the right. Dense, calm, numbers first. */
 :root {
@@ -124,6 +124,11 @@ aside.chat { border-left: 1px solid var(--line); background: var(--surface); dis
 .msg.bot p { margin: 0 0 8px; } .msg.bot p:last-child { margin-bottom: 0; }
 .msg.bot ul, .msg.bot ol { margin: 4px 0 8px; padding-left: 20px; }
 .msg.bot h4 { margin: 6px 0 4px; font-size: 13px; }
+.confirm { margin-top: 8px; border: 1px solid var(--budget); border-radius: 8px; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.confirm span { flex: 1 1 200px; }
+.confirm button { font: inherit; padding: 4px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: inherit; cursor: pointer; }
+.confirm button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.action-done { margin-top: 6px; font-size: 12px; color: var(--pos); } .action-done.bad { color: var(--neg); }
 .msg.bot table { border-collapse: collapse; font-size: 12px; margin: 6px 0; }
 .msg.bot th, .msg.bot td { border: 1px solid var(--line); padding: 3px 6px; }
 .msg code { font: 12px var(--f-mono); background: var(--surface); padding: 0 3px; border-radius: 3px; }
@@ -216,7 +221,7 @@ form.ask button:disabled { opacity: .5; cursor: default; }
   </aside>
 </div>
 
-<script>window.DASHBOARD = {"title":"Recorded demo","tagline":"Sample data, with the optional dashboard","intro":"Pick a question below, or click a bar or a row to dig deeper. Then change the person at the top right and ask again: each person gets only what they may see.","defaultUser":"u_maya","users":[{"id":"u_ava","label":"Ava Brooks (store manager, Alder Outdoor)"},{"id":"u_leo","label":"Leo Grant (regional manager, Alder Outdoor)"},{"id":"u_maya","label":"Maya Patel (ceo, Alder Outdoor)"}],"samples":[{"text":"Why is revenue lower than last year?"},{"text":"Why is gross profit below budget?"},{"text":"Show revenue by month against last year and budget"},{"text":"Which regions explain the change in revenue?"},{"user":"u_ava","text":"Why is gross profit below budget?"}],"years":[2025,2026],"dataThrough":{"year":2026,"month":10},"filter":{"key":"region","label":"Region","route":"/regions","listKey":"regions","allLabel":"All regions"},"reportTitle":"Sales by category"};</script>
+<script>window.DASHBOARD = {"title":"Recorded demo","tagline":"Sample data, with the optional dashboard","intro":"Pick a question below, or click a bar or a row to dig deeper. Then change the person at the top right and ask again: each person gets only what they may see. Maya and Leo may also act: ask for a note to a store, and it is sent only when you press Confirm.","defaultUser":"u_maya","users":[{"id":"u_ava","label":"Ava Brooks (store manager, Alder Outdoor)"},{"id":"u_leo","label":"Leo Grant (regional manager, Alder Outdoor)"},{"id":"u_maya","label":"Maya Patel (ceo, Alder Outdoor)"}],"samples":[{"text":"Why is revenue lower than last year?"},{"text":"Why is gross profit below budget?"},{"text":"Show revenue by month against last year and budget"},{"text":"Which regions explain the change in revenue?"},{"text":"Send a note to the Aberdeen store asking them to look into the drop in revenue"},{"user":"u_ava","text":"Why is gross profit below budget?"}],"years":[2025,2026],"dataThrough":{"year":2026,"month":10},"filter":{"key":"region","label":"Region","route":"/regions","listKey":"regions","allLabel":"All regions"},"reportTitle":"Sales by category"};</script>
 <script>
 /*MD:START*/
 // A small markdown reader for the model's answers: paragraphs, lists, headings, tables, **bold**, *italic* and `code`.
@@ -427,6 +432,14 @@ function tableToArtifact(t, i) {
   });
   const id = 'q-' + Date.now().toString(36) + '-' + i;
   return { kind: 'table', id, title: t.interpreted ? t.interpreted.split(';')[0] : 'Query result', subtitle: (t.rows || []).length + ' rows' + (t.truncated ? ' (more exist)' : ''), columns: cols, rows: t.rows || [], source: { interpreted: [t.interpreted || ''], sql: [t.sql || ''] } };
+}
+/** What an answer says about actions: those just done (or not), and drafts waiting for the person to confirm. */
+function actionNotes(body) {
+  const b = body || {};
+  return {
+    done: (Array.isArray(b.confirmed) ? b.confirmed : []).map((c) => ({ ok: c.ok === true, text: (c.ok === true ? 'Done: ' : 'Not done: ') + String(c.message || '') })),
+    pending: (Array.isArray(b.pendingActions) ? b.pendingActions : []).filter((p) => p && typeof p.id === 'string').map((p) => ({ id: p.id, summary: String(p.summary || '') })),
+  };
 }
 /*LOGIC:END*/
 
@@ -671,7 +684,7 @@ function tableToArtifact(t, i) {
     }
   }
 
-  async function ask(text, selection) {
+  async function ask(text, selection, confirmed) {
     if (state.busy || !text.trim()) return;
     state.busy = true; $('send').disabled = true;
     const userMsg = addMsg('user', text);
@@ -680,7 +693,7 @@ function tableToArtifact(t, i) {
     $('msgs').scrollTop = $('msgs').scrollHeight;
     const context = Object.assign(contextForServer(), { panels: state.panels.map((p) => p.id) }, selection ? { selection } : {});
     try {
-      const res = await api('/chat', { method: 'POST', body: JSON.stringify({ question: text, history: state.history, context }) });
+      const res = await api('/chat', { method: 'POST', body: JSON.stringify({ question: text, history: state.history, context, confirmedActions: confirmed || [] }) });
       typing.remove();
       const b = res.body || {};
       if (!b.text) { addMsg('bot', b.error || 'Something went wrong. Please try again.'); return; }
@@ -706,6 +719,17 @@ function tableToArtifact(t, i) {
       state.sessionCost += b.costUsd || 0;
       refreshUsage();
       msg.appendChild(meta);
+      // Actions: what was just done, and drafts that run only when the person presses Confirm.
+      const notes = actionNotes(b);
+      for (const d of notes.done) msg.appendChild(el('div', 'action-done' + (d.ok ? '' : ' bad'), d.text));
+      for (const p of notes.pending) {
+        const box = el('div', 'confirm'); box.appendChild(el('span', null, p.summary));
+        const yes = el('button', 'primary', 'Confirm'); const no = el('button', null, 'Cancel');
+        yes.type = no.type = 'button';
+        yes.addEventListener('click', () => { box.remove(); ask('I confirm the action.', undefined, [p.id]); });
+        no.addEventListener('click', () => { box.remove(); });
+        box.append(yes, no); msg.appendChild(box);
+      }
       // Start at the question, so a long answer is read from its conclusion and not from its end.
       $('msgs').scrollTop = userMsg.offsetTop - $('msgs').offsetTop - 10;
       setChips(pickSuggestions(arts));
@@ -751,7 +775,9 @@ function tableToArtifact(t, i) {
     const intro = addMsg('bot', '');
     intro.classList.add('intro');
     renderMarkdown(intro, CFG.intro);
-    setChips(CFG.samples.filter((s) => !s.user || s.user === id).slice(0, 4), true);
+    // This person's own samples first; the same question only once.
+    const mine = CFG.samples.filter((s) => s.user === id).concat(CFG.samples.filter((s) => !s.user));
+    setChips(mine.filter((s, i) => mine.findIndex((o) => o.text === s.text) === i).slice(0, 5), true);
   }
 
   // ---------- wiring ----------
