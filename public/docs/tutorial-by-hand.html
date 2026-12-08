@@ -39,17 +39,18 @@ minutes. You write three files: <code>ontology.json</code> (what the data means)
 (the figures that prove it).</p>
 <h2 id="before-you-begin">Before you begin</h2>
 <ul>
-<li>The framework cloned and <code>npm install</code> run (<a href="00-getting-started.html">Getting started</a>, part 1).</li>
+<li>The framework cloned, and <code>npm start</code> run once: it installs what is needed (<a href="00-getting-started.html">Getting started</a>, part 1).</li>
 <li>A terminal in the framework folder.</li>
 </ul>
 <h2 id="1-make-the-example-database">1. Make the example database</h2>
 <figure class="code"><pre><code class="language-bash">npm run tutorial-data</code></pre></figure>
-<p>You see <code>Wrote …/examples/tutorial/shop.sqlite</code>: customers in four regions, nine products in three categories, and the
-orders of 2024 and 2025, with their lines.</p>
+<p>You see <code>Wrote …/examples/tutorial/shop.sqlite</code>. It holds customers in four regions, nine products in three categories,
+and the orders of 2024 and 2025, with their lines.</p>
 <h2 id="2-create-the-project">2. Create the project</h2>
 <figure class="code"><pre><code class="language-bash">npm run new-project -- ../shop-assistant --db-file examples/tutorial/shop.sqlite
 cd ../shop-assistant</code></pre></figure>
-<p>You see <code>Ready: …/shop-assistant</code> and <code>Nothing to fill in</code>: the file&#39;s path is already in <code>.env</code>.</p>
+<p>You see <code>Ready: …/shop-assistant</code>, <code>Reads …/shop.sqlite (read-only). Nothing to fill in.</code> and <code>Settings: …/.env</code>: the
+database&#39;s path is already in that <code>.env</code>.</p>
 <p>If you see <code>is not empty</code>, the folder exists: choose another name.</p>
 <h2 id="3-look-at-the-structure">3. Look at the structure</h2>
 <figure class="code"><pre><code class="language-bash">npm run inspect</code></pre></figure>
@@ -58,7 +59,8 @@ cd ../shop-assistant</code></pre></figure>
 <li><strong><code>order_lines</code></strong> has an amount (<code>quantity</code>, <code>unit_price</code>). One row per line: this is what you add up.</li>
 <li><strong><code>orders</code></strong> has the date (<code>order_date</code>, 2024-01-01 to 2025-12-31) and a <code>status</code> marked <code>code? ask what it means</code>.
 Here: <code>shipped</code> or <code>cancelled</code>, and cancelled orders do not count.</li>
-<li><strong><code>customers.region</code></strong> has four values. Different people could see different regions.</li>
+<li><strong><code>customers.region</code></strong> has four values, also marked <code>code?</code>: here they are plain names. Different people could see
+different regions.</li>
 <li><strong><code>products.category</code></strong> has three values: a good grouping.</li>
 </ul>
 <h2 id="4-describe-the-data-ontologyjson">4. Describe the data: <code>ontology.json</code></h2>
@@ -153,11 +155,13 @@ Here: <code>shipped</code> or <code>cancelled</code>, and cancelled orders do no
   &quot;report&quot;: { &quot;by&quot;: &quot;category&quot;, &quot;measures&quot;: [&quot;revenue&quot;, &quot;items&quot;], &quot;title&quot;: &quot;Revenue by category&quot; },
   &quot;today&quot;: &quot;2026-01-15&quot;
 }</code></pre></figure>
-<p><code>draftUsers</code> are pretend people, so you can see access working before you connect the real one. <code>today</code> is set
-because the data stops in the past. Every field: <a href="reference-app-json.html">app.json</a>.</p>
+<p><code>draftUsers</code> are pretend people, so you can see access working before you connect the real one. <code>firstMonth</code> and
+<code>dataThrough</code> come from the &quot;Rows per month&quot; line in <code>.xians/schema.md</code>: the first and last complete months. <code>today</code> is
+set because the data stops in the past; for data that is current, use <code>null</code>. Every field: <a href="reference-app-json.html">app.json</a>.</p>
 <h2 id="6-write-down-figures-that-prove-it-goldengoldenjson">6. Write down figures that prove it: <code>golden/golden.json</code></h2>
-<p>Each case asks for one figure and compares it with SQL written straight against the tables, not copied from the
-ontology. Replace <code>golden/golden.json</code> with:</p>
+<p>Each case asks one tool (<code>query_metrics</code>) for one figure, with <code>toolInput</code> as the model would send it, and compares the
+result at <code>path</code> with SQL written straight against the tables, not copied from the ontology. Replace
+<code>golden/golden.json</code> with:</p>
 <figure class="code"><figcaption>golden/golden.json</figcaption><pre><code class="language-json">{
   &quot;version&quot;: 1,
   &quot;defaults&quot;: { &quot;user&quot;: &quot;u_all&quot;, &quot;context&quot;: {} },
@@ -209,22 +213,53 @@ now: they need real access and figures from a report, in later <a href="13-onboa
 </tbody></table>
 </div><h2 id="8-open-it">8. Open it</h2>
 <figure class="code"><pre><code class="language-bash">npm run dev</code></pre></figure>
-<p>You see <code>Shop sales on http://127.0.0.1:3000 (model off: …)</code>. Open <a href="http://localhost:3000">http://localhost:3000</a>: the dashboard, with the
+<p>You see <code>Shop sales on http://127.0.0.1:3000 (model off: …)</code>. If you see <code>Port 3000 is in use</code>, run
+<code>PORT=3091 npm run dev</code> and use that port. Open <a href="http://localhost:3000">http://localhost:3000</a>: the dashboard, with the
 pretend people at the top. Choose &quot;North only&quot; and see the figures change.</p>
 <p>The chat is off until you turn it on: <a href="howto-claude.html">Turn on answers by Claude</a>.</p>
 <h2 id="now-on-your-data">Now on your data</h2>
 <p>The same steps, on your own database:</p>
 <ol>
-<li><strong>Step 2</strong> with your file: <code>npm run new-project -- ../my-assistant --db-file /path/to/your.sqlite</code>. For SQL Server:
-<code>--db mssql</code>, then <a href="howto-database.html">fill in the login</a>.</li>
+<li><strong>Step 2</strong>, back in the framework folder: <code>npm run new-project -- ../my-assistant --db-file /path/to/your.sqlite</code>.
+For SQL Server: <code>--db mssql</code>, then <a href="howto-database.html">fill in the login</a>.</li>
 <li><strong>Step 3</strong>: find the table you add up, its date, its amount, two or three groupings with under 200 values, and the
 column that decides who sees what. Ask what each <code>code?</code> column means.</li>
-<li><strong>Steps 4 to 8</strong> with your names. Start with one table and two measures; add more once the checks pass.</li>
+<li><strong>Steps 4 to 8</strong> with your names. Start with one table and two measures; add more once the checks pass. Expressions
+are SQL for your database: SQLite here, T-SQL for SQL Server.</li>
 </ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>If your data</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Has no column that decides who sees what yet</td>
+<td>Use the column people are most likely to be split by later (a region, a site). With every draft person on <code>&quot;scope&quot;: &quot;all&quot;</code>, it limits no one until stage 3</td>
+</tr>
+<tr>
+<td>Stores dates as numbers (Unix seconds)</td>
+<td><code>&quot;timeColumn&quot;: &quot;date(t.created, &#39;unixepoch&#39;)&quot;</code>, and the same in reference SQL</td>
+</tr>
+<tr>
+<td>Is still being added to</td>
+<td><code>&quot;today&quot;: null</code>, and <code>dataThrough</code> the last complete month</td>
+</tr>
+<tr>
+<td>Has several things to add up (sales and returns)</td>
+<td>One entity each; never add up across a join that matches more than one row</td>
+</tr>
+<tr>
+<td>Has a line table with no single key</td>
+<td>An <code>identifier</code> that joins the key columns, as <code>line</code> does above</td>
+</tr>
+</tbody></table>
+</div><p>Three golden cases are enough for a draft: one per measure, and one that uses a grouping&#39;s join.</p>
 <p>The first version is a draft: your guesses and pretend people. <a href="13-onboarding.html">The stages</a> take it to real people:
 confirm the definitions, connect real access and sign-in, pass <code>npx xians check release</code>.</p>
 
-    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+    <p class="docs-stamp">Docs for version 0.2.0 (36ba3db).</p>
   </main>
   <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#before-you-begin">Before you begin</a></li><li><a href="#1-make-the-example-database">1. Make the example database</a></li><li><a href="#2-create-the-project">2. Create the project</a></li><li><a href="#3-look-at-the-structure">3. Look at the structure</a></li><li><a href="#4-describe-the-data-ontologyjson">4. Describe the data: ontology.json</a></li><li><a href="#5-describe-the-page-appjson">5. Describe the page: app.json</a></li><li><a href="#6-write-down-figures-that-prove-it-goldengoldenjson">6. Write down figures that prove it: golden/golden.json</a></li><li><a href="#7-check-it">7. Check it</a></li><li><a href="#8-open-it">8. Open it</a></li><li><a href="#now-on-your-data">Now on your data</a></li></ul></nav>
 </div>

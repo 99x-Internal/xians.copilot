@@ -156,7 +156,7 @@
 <p><code>runAdversarialPrompts</code> runs hostile prompts through the whole agent and checks that forbidden strings (another tenant&#39;s names) never appear in the answer or the rows. With a real model this is a live check, so run it before a release.</p>
 <p>Passing proves that these failure modes are closed. It does not prove the system is safe. Add a check whenever you find a new way it could fail, and keep the battery honest by testing that it fails when the compiler leaks (<code>tests/audit-isolation.test.ts</code> does this).</p>
 
-    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+    <p class="docs-stamp">Docs for version 0.2.0 (36ba3db).</p>
   </main>
   <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#the-guarantees-in-the-box">The guarantees in the box</a></li><li><a href="#adding-your-own-money-rules">Adding your own: money rules</a></li><li><a href="#adding-your-own-writes">Adding your own: writes</a></li><li><a href="#adding-your-own-data-hygiene">Adding your own: data hygiene</a></li><li><a href="#what-a-prompt-may-and-may-not-do">What a prompt may and may not do</a></li><li><a href="#proving-it-the-isolation-battery">Proving it: the isolation battery</a></li></ul></nav>
 </div>

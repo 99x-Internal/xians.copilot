@@ -56,15 +56,18 @@ password: never paste it into a chat, a commit or a ticket.</p>
 </tr>
 <tr>
 <td>Your project (<code>npm run dev</code>)</td>
-<td><code>.env</code> in your project folder. Setup prints its full path</td>
+<td><code>.env</code> in your project folder, already made. Setup prints its path (<code>Settings: …</code>), and so does <code>npm run dev</code> while the chat is off</td>
 <td>Fill in <code>ANTHROPIC_API_KEY=sk-ant-...</code>, and change <code>ALLOW_MODEL_DATA=false</code> to <code>true</code></td>
 </tr>
 </tbody></table>
 </div><p>For the sample, in the framework folder:</p>
 <figure class="code"><pre><code class="language-bash">cp .env.example .env
 open -t .env          # macOS; or open it in your editor</code></pre></figure>
-<p>Coding agents are not allowed to open <code>.env</code>, on purpose: do this step yourself. Or set the key in your shell for this
-terminal only: <code>export ANTHROPIC_API_KEY=sk-ant-...</code>.</p>
+<p>For your project, in the project folder (the file is already there):</p>
+<figure class="code"><pre><code class="language-bash">open -t .env          # macOS; or open it in your editor</code></pre></figure>
+<p>A coding agent will not open <code>.env</code>, on purpose: do this step yourself. A value set in your shell wins over the file, so
+an old <code>export ANTHROPIC_API_KEY=…</code> in your terminal is used instead of the key in <code>.env</code>. If a new key is refused, run
+<code>unset ANTHROPIC_API_KEY</code> and start again.</p>
 <p><code>ALLOW_MODEL_DATA=true</code> is only for your project: it allows the figures behind an answer to be sent to Anthropic. Agree
 that with whoever owns the data first. The sample&#39;s data is generated, so it does not need it.</p>
 <h2 id="3-restart-and-check">3. Restart, and check</h2>
@@ -126,7 +129,7 @@ that with whoever owns the data first. The sample&#39;s data is generated, so it
 </tbody></table>
 </div><p>All settings: <a href="reference-settings.html">Settings</a>.</p>
 
-    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+    <p class="docs-stamp">Docs for version 0.2.0 (36ba3db).</p>
   </main>
   <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#1-get-a-key">1. Get a key</a></li><li><a href="#2-put-it-in-the-right-env">2. Put it in the right .env</a></li><li><a href="#3-restart-and-check">3. Restart, and check</a></li><li><a href="#if-it-does-not-work">If it does not work</a></li></ul></nav>
 </div>

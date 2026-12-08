@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fix a problem · Xians Copilot docs</title>
-<meta name="description" content="npx xians inspect tests the connection and says what to change. DBTRUSTCERT=true is for local and test servers only.">
+<meta name="description" content="npx xians inspect tests the connection and says what to change. DB_TRUST_CERT=true is for local and test servers only.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Fix a problem">
-<meta property="og:description" content="npx xians inspect tests the connection and says what to change. DBTRUSTCERT=true is for local and test servers only.">
+<meta property="og:description" content="npx xians inspect tests the connection and says what to change. DB_TRUST_CERT=true is for local and test servers only.">
 <meta property="og:url" content="https://99x-internal.github.io/xians.copilot/docs/howto-troubleshoot.html">
 <meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -139,8 +139,8 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>The port is in use</td>
-<td>Add <code>PORT=3001</code> to <code>.env</code></td>
+<td><code>Port 3000 is in use by another program</code></td>
+<td>Start on another port: <code>PORT=3091 npm run dev</code>, or add <code>PORT=3091</code> to <code>.env</code></td>
 </tr>
 <tr>
 <td><code>--live needs your Anthropic API key</code></td>
@@ -156,7 +156,7 @@
 </tr>
 </tbody></table>
 </div>
-    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+    <p class="docs-stamp">Docs for version 0.2.0 (36ba3db).</p>
   </main>
   <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#starting">Starting</a></li><li><a href="#the-agent">The agent</a></li><li><a href="#the-database">The database</a></li><li><a href="#running">Running</a></li></ul></nav>
 </div>

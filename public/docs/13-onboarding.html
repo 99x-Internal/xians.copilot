@@ -77,7 +77,7 @@ They unzip it, run <code>npm install</code>, fill in <code>.env</code>, open the
 </tr>
 </tbody></table>
 </div><h2 id="by-hand">By hand</h2>
-<p>Every stage ends with <code>npx xians check</code> passing in the project folder.</p>
+<p>Every stage ends with the checks passing in the project folder: <code>npm run check</code> runs them all, and <code>npx xians check &lt;names&gt;</code> runs some.</p>
 <p><strong>1. First answers.</strong> Follow <a href="tutorial-by-hand.html">Set up by hand</a>: <code>ontology.json</code>, <code>app.json</code> and three cases in
 <code>golden/golden.json</code>.</p>
 <p><strong>2. Make it right.</strong></p>
@@ -95,20 +95,37 @@ to match, and remove what is confirmed from <code>assumptions</code> in <code>ap
 </li>
 <li><p>Ask that person for a few totals from a report they trust, <strong>before</strong> they see yours, and put them in
 <code>golden/trusted.json</code>:</p>
-<figure class="code"><pre><code class="language-json">[{ &quot;id&quot;: &quot;T1&quot;, &quot;label&quot;: &quot;Revenue 2025&quot;, &quot;user&quot;: &quot;u_all&quot;, &quot;query&quot;: { &quot;entity&quot;: &quot;sales&quot;, &quot;measures&quot;: [&quot;revenue&quot;], &quot;period&quot;: { &quot;from&quot;: &quot;2025-01-01&quot;, &quot;to&quot;: &quot;2026-01-01&quot; } }, &quot;value&quot;: 1505665, &quot;report&quot;: &quot;Monthly sales report&quot;, &quot;enteredBy&quot;: &quot;the finance lead&quot; }]</code></pre></figure>
+<figure class="code"><pre><code class="language-json">[{ &quot;id&quot;: &quot;T1&quot;, &quot;label&quot;: &quot;Revenue 2025 (the tutorial database)&quot;, &quot;user&quot;: &quot;u_all&quot;, &quot;query&quot;: { &quot;entity&quot;: &quot;sales&quot;, &quot;measures&quot;: [&quot;revenue&quot;], &quot;period&quot;: { &quot;from&quot;: &quot;2025-01-01&quot;, &quot;to&quot;: &quot;2026-01-01&quot; } }, &quot;value&quot;: 1505665, &quot;report&quot;: &quot;Monthly sales report&quot;, &quot;enteredBy&quot;: &quot;the finance lead&quot; }]</code></pre></figure>
 <p>Ends when <code>npx xians check</code> shows <code>PASS trusted</code>. When a total differs, find why (tax, cancelled rows, a date, a doubled
 join) before changing anything.</p>
 </li>
 </ol>
 <p><strong>3. Pilot.</strong></p>
 <ol>
-<li>In <code>src/access.ts</code>, write <code>lookup</code> to read who may see what from your own system (the comments there show a version
-for tables), and set <code>draftAccess = false</code> in the same change.</li>
-<li>Ask whoever looks after access for <code>access/expected.csv</code> (format in <code>access/README.md</code>), then run
-<code>npx xians check isolation parity</code>.</li>
-<li>In <code>src/auth.ts</code>, replace the demo sign-in with yours and set <code>demoSignIn = false</code>.</li>
-<li>Work through the <a href="production-readiness.html">production list</a>.</li>
-<li>Ends when <code>npx xians check release</code> passes. Start with a small group and one topic.</li>
+<li><p>In <code>src/access.ts</code>, write <code>lookup</code> to read who may see what from your own system, and set <code>draftAccess = false</code> in
+the same change. For access kept in tables:</p>
+<figure class="code"><pre><code class="language-ts">export const draftAccess = false;
+export function accessSource(db: Connection): AccessSource {
+  return {
+    async lookup(userId) {
+      const [u] = await db.rows('SELECT name, company_id, is_admin FROM app_user WHERE login = ? AND active = 1', [userId]);
+      if (!u) return null; // unknown or disabled: no access
+      const ids = await db.rows('SELECT region FROM user_region WHERE login = ?', [userId]);
+      return { name: String(u.name), tenantId: String(u.company_id), tenantWide: u.is_admin === 1, scopeIds: ids.map((r) =&gt; String(r.region)) };
+    },
+  };
+}</code></pre></figure>
+<p><code>tenantWide</code> people see everything in their company; the others see only their <code>scopeIds</code>. Any error means no access.</p>
+</li>
+<li><p>Ask whoever looks after access for <code>access/expected.csv</code> (format in <code>access/README.md</code>), then run
+<code>npx xians check isolation parity</code>.</p>
+</li>
+<li><p>In <code>src/auth.ts</code>, replace the demo sign-in with yours and set <code>demoSignIn = false</code>.</p>
+</li>
+<li><p>Work through the <a href="production-readiness.html">production list</a>.</p>
+</li>
+<li><p>Ends when <code>npx xians check release</code> passes. Start with a small group and one topic.</p>
+</li>
 </ol>
 <p><strong>4. Grow.</strong> Each wrong answer becomes a golden case, then a fixed definition. A new topic goes through stage 2 again.</p>
 <p>The agent asks only what changes a figure or who sees it, and offers a guess with each question. It stops after each stage
@@ -182,7 +199,7 @@ proposing descriptions and example queries for a person to accept (<a href="http
 <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>.</li>
 </ul>
 
-    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+    <p class="docs-stamp">Docs for version 0.2.0 (36ba3db).</p>
   </main>
   <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#start">Start</a></li><li><a href="#the-stages">The stages</a></li><li><a href="#by-hand">By hand</a></li><li><a href="#checks-it-runs-on-its-own-work">Checks it runs on its own work</a></li><li><a href="#limits">Limits</a></li><li><a href="#practise-first">Practise first</a></li><li><a href="#why-it-works-this-way">Why it works this way</a></li></ul></nav>
 </div>

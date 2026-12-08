@@ -83,7 +83,7 @@ User:   Yes.</code></pre></figure>
 <p>The loader checks that the entity and dimension exist. The catalogue shown to the model marks these dimensions <code>[checked]</code>.</p>
 <h2 id="public-reference-data">Public reference data</h2>
 <p>Some data is shared by everyone, such as a product list. Mark the entity <code>&quot;public&quot;: true</code> instead of giving it a <code>scopeColumn</code>. It then has no row scoping, but <code>requires</code> (capabilities) still applies. The loader insists on one or the other, so an entity cannot lose its scope by accident. The isolation battery skips the scope checks for public entities and still runs the others.</p>
-<h2 id="the-findvalues-tool">The find_values tool</h2>
+<h2 id="the-find_values-tool">The find_values tool</h2>
 <p><code>find_values</code> lets the model check a name before using it, or search for options when the user is vague. It returns <code>exact</code>, <code>close</code> or <code>none</code> with the matching values and the next step to take. It reads the same scoped lists. Register it with the other built-in tools (<code>describe_scope</code>, <code>query_metrics</code>).</p>
 <h2 id="what-it-does-not-do">What it does not do</h2>
 <ul>
@@ -99,9 +99,9 @@ User:   Yes.</code></pre></figure>
 <h2 id="outcome-labels">Outcome labels</h2>
 <p>An <code>unclear_value</code> result is logged as <code>clarification</code>. An <code>unknown_value</code> result is logged as <code>no_match</code>, so it appears in the weekly gap review: it often means a product or customer is missing from the catalogue, or a user is looking for something they cannot see. This holds whether the result came from a refused query or from <code>find_values</code>, which does not fail but carries the same code. Clarifications are not on the gap list, because asking the user is the system working as designed.</p>
 
-    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+    <p class="docs-stamp">Docs for version 0.2.0 (36ba3db).</p>
   </main>
-  <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#what-happens">What happens</a></li><li><a href="#privacy-suggestions-come-from-the-users-own-scope">Privacy: suggestions come from the user's own scope</a></li><li><a href="#configuring-it">Configuring it</a></li><li><a href="#public-reference-data">Public reference data</a></li><li><a href="#the-findvalues-tool">The findvalues tool</a></li><li><a href="#what-it-does-not-do">What it does not do</a></li><li><a href="#tuning">Tuning</a></li><li><a href="#outcome-labels">Outcome labels</a></li></ul></nav>
+  <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#what-happens">What happens</a></li><li><a href="#privacy-suggestions-come-from-the-users-own-scope">Privacy: suggestions come from the user's own scope</a></li><li><a href="#configuring-it">Configuring it</a></li><li><a href="#public-reference-data">Public reference data</a></li><li><a href="#the-find_values-tool">The find_values tool</a></li><li><a href="#what-it-does-not-do">What it does not do</a></li><li><a href="#tuning">Tuning</a></li><li><a href="#outcome-labels">Outcome labels</a></li></ul></nav>
 </div>
 <footer class="site-footer">
   <div class="container footer-inner">
