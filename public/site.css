@@ -278,3 +278,6 @@ section.alt .path li { background: var(--paper); }
 .footer-about .family { font-size: .82rem; }
 @media (max-width: 860px) { .path { grid-template-columns: repeat(2, minmax(0, 1fr)); } #roles, #clients { padding: 48px 0; } }
 @media (max-width: 420px) { .path { grid-template-columns: minmax(0, 1fr); } }
+.story.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
+.story.four .pic { height: 240px; }
+@media (max-width: 860px) { .story.four { grid-template-columns: minmax(0, 1fr); } .story.four .pic { height: 200px; } }
