@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decisions · Xians Copilot docs</title>
+<meta name="description" content="Why the framework is built the way it is, one decision per page. A new one starts from the template.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Decisions">
+<meta property="og:description" content="Why the framework is built the way it is, one decision per page. A new one starts from the template.">
+<meta property="og:url" content="https://99x-internal.github.io/xians.copilot/docs/decisions/index.html">
+<meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-container">
+      <a class="brand" href="../../" aria-label="Xians Copilot home"><img class="brand-logo" src="../../img/xians-logo-white.png" alt="Xians" width="80" height="28"><span class="brand-product">Copilot</span></a>
+      <a class="brand-by" href="https://99x.io" aria-label="by 99x"><span>by</span><img src="../../img/99xlogo.svg" alt="99x" width="32" height="16"></a>
+    </div>
+    <nav aria-label="Primary"><ul class="nav-list"><li class="hide-sm"><a href="../../compare.html">Compare</a></li><li class="hide-sm"><a href="../../trust.html">Security and trust</a></li><li class="hide-sm"><a href="../../technical.html">For IT</a></li><li class="hide-sm"><a href="../../demo/">Try it</a></li><li class="hide-sm"><a href="../../docs/" aria-current="page">Docs</a></li><li><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo</a></li></ul></nav>
+  </div>
+</header>
+<div class="docs">
+  <details class="docs-nav" open><summary>Documentation</summary>
+    <form class="docs-search" role="search" onsubmit="return false"><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" data-index="../search.json" data-root="../"><ul id="results" hidden></ul></form>
+    <nav aria-label="Documentation"><p class="docs-nav-title">Learn</p><ul><li><a href="../00-getting-started.html">Getting started</a></li><li><a href="../tutorial-by-hand.html">Set up by hand</a></li></ul><p class="docs-nav-title">Do a task</p><ul><li><a href="../howto-claude.html">Turn on answers by Claude</a></li><li><a href="../howto-database.html">Connect a database</a></li><li><a href="../13-onboarding.html">The stages</a></li><li><a href="../howto-troubleshoot.html">Fix a problem</a></li><li><a href="../howto-by-hand.html">Other commands</a></li><li><a href="../03-ontology-guide.html">Ontology guide</a></li><li><a href="../04-access-and-scope.html">Access and scope</a></li><li><a href="../11-proving-accuracy.html">Proving accuracy</a></li><li><a href="../09-mcp-surface.html">MCP</a></li><li><a href="../07-evaluate-and-operate.html">Evaluate and operate</a></li><li><a href="../08-fit-check.html">Fit check</a></li><li><a href="../06-adoption-playbook.html">Playbook</a></li><li><a href="../production-readiness.html">Production list</a></li></ul><p class="docs-nav-title">Look something up</p><ul><li><a href="../reference-settings.html">Settings</a></li><li><a href="../reference-commands.html">Commands</a></li><li><a href="../reference-app-json.html">app.json and golden cases</a></li><li><a href="../reference.html">What the package contains</a></li><li><a href="../changelog.html">Changes</a></li></ul><p class="docs-nav-title">Understand it</p><ul><li><a href="../01-principles.html">Principles</a></li><li><a href="../02-architecture.html">Architecture</a></li><li><a href="../05-guarantees.html">Guarantees</a></li><li><a href="../10-validating-what-users-type.html">How typed names are checked</a></li><li><a href="index.html" aria-current="page">Decisions</a></li><li><a href="../governance.html">Governance</a></li></ul></nav>
+  </details>
+  <main id="main" class="docs-main">
+<h1 id="decisions">Decisions</h1>
+<p>Why the framework is built the way it is, one decision per page. A new one starts from the <a href="0000-template.html">template</a>.</p>
+<ul>
+<li><a href="0001-own-loop-over-platform.html">0001. Own the agent loop in one application, not an agent platform</a></li>
+<li><a href="0002-sql-server-driver.html">0002. Support SQL Server through <code>mssql</code>, as an optional peer dependency</a></li>
+<li><a href="0003-structured-artifacts.html">0003. Return charts, tables and UI changes as validated artifacts</a></li>
+</ul>
+
+    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+  </main>
+  
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Xians Copilot · MIT licence</span>
+    <nav aria-label="Footer"><a href="../../compare.html">Compare</a><a href="../../trust.html">Security and trust</a><a href="../../technical.html">For IT</a><a href="../../demo/">Try it</a><a href="../../docs/">Docs</a><a href="https://xians.ai">Xians ACP</a><a href="https://99x.io">99x</a></nav>
+  </div>
+</footer>
+<script src="../docs.js" defer></script>
+</body>
+</html>

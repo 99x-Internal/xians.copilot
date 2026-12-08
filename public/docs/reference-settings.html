@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Xians Copilot docs</title>
+<meta name="description" content="Every setting is a NAME=value line in a file called .env, or a variable set in your shell. A value set in the shell wins over the file. .env is never committed.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Settings">
+<meta property="og:description" content="Every setting is a NAME=value line in a file called .env, or a variable set in your shell. A value set in the shell wins over the file. .env is never committed.">
+<meta property="og:url" content="https://99x-internal.github.io/xians.copilot/docs/reference-settings.html">
+<meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-container">
+      <a class="brand" href="../" aria-label="Xians Copilot home"><img class="brand-logo" src="../img/xians-logo-white.png" alt="Xians" width="80" height="28"><span class="brand-product">Copilot</span></a>
+      <a class="brand-by" href="https://99x.io" aria-label="by 99x"><span>by</span><img src="../img/99xlogo.svg" alt="99x" width="32" height="16"></a>
+    </div>
+    <nav aria-label="Primary"><ul class="nav-list"><li class="hide-sm"><a href="../compare.html">Compare</a></li><li class="hide-sm"><a href="../trust.html">Security and trust</a></li><li class="hide-sm"><a href="../technical.html">For IT</a></li><li class="hide-sm"><a href="../demo/">Try it</a></li><li class="hide-sm"><a href="../docs/" aria-current="page">Docs</a></li><li><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo</a></li></ul></nav>
+  </div>
+</header>
+<div class="docs">
+  <details class="docs-nav" open><summary>Documentation</summary>
+    <form class="docs-search" role="search" onsubmit="return false"><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" data-index="search.json" data-root=""><ul id="results" hidden></ul></form>
+    <nav aria-label="Documentation"><p class="docs-nav-title">Learn</p><ul><li><a href="00-getting-started.html">Getting started</a></li><li><a href="tutorial-by-hand.html">Set up by hand</a></li></ul><p class="docs-nav-title">Do a task</p><ul><li><a href="howto-claude.html">Turn on answers by Claude</a></li><li><a href="howto-database.html">Connect a database</a></li><li><a href="13-onboarding.html">The stages</a></li><li><a href="howto-troubleshoot.html">Fix a problem</a></li><li><a href="howto-by-hand.html">Other commands</a></li><li><a href="03-ontology-guide.html">Ontology guide</a></li><li><a href="04-access-and-scope.html">Access and scope</a></li><li><a href="11-proving-accuracy.html">Proving accuracy</a></li><li><a href="09-mcp-surface.html">MCP</a></li><li><a href="07-evaluate-and-operate.html">Evaluate and operate</a></li><li><a href="08-fit-check.html">Fit check</a></li><li><a href="06-adoption-playbook.html">Playbook</a></li><li><a href="production-readiness.html">Production list</a></li></ul><p class="docs-nav-title">Look something up</p><ul><li><a href="reference-settings.html" aria-current="page">Settings</a></li><li><a href="reference-commands.html">Commands</a></li><li><a href="reference-app-json.html">app.json and golden cases</a></li><li><a href="reference.html">What the package contains</a></li><li><a href="changelog.html">Changes</a></li></ul><p class="docs-nav-title">Understand it</p><ul><li><a href="01-principles.html">Principles</a></li><li><a href="02-architecture.html">Architecture</a></li><li><a href="05-guarantees.html">Guarantees</a></li><li><a href="10-validating-what-users-type.html">How typed names are checked</a></li><li><a href="decisions/index.html">Decisions</a></li><li><a href="governance.html">Governance</a></li></ul></nav>
+  </details>
+  <main id="main" class="docs-main">
+<h1 id="settings">Settings</h1>
+<p>Every setting is a <code>NAME=value</code> line in a file called <code>.env</code>, or a variable set in your shell. A value set in the shell
+wins over the file. <code>.env</code> is never committed.</p>
+<p>There are two <code>.env</code> files, and each is read only by commands run in its own folder:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Read by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.env</code> in the <strong>framework folder</strong> (next to its <code>package.json</code>)</td>
+<td><code>npm start</code></td>
+</tr>
+<tr>
+<td><code>.env</code> in <strong>your project folder</strong> (its path is printed when the project is made)</td>
+<td><code>npm run dev</code>, <code>npm run inspect</code>, <code>npm run check</code>, <code>npm run eval</code>, <code>npm run mcp</code></td>
+</tr>
+</tbody></table>
+</div><p>A <code>.env</code> anywhere else, for example one folder up, is not read.</p>
+<p>On/off settings take <code>true</code> or <code>false</code> (<code>yes</code>/<code>no</code> and <code>1</code>/<code>0</code> work too). Any other value stops the program with a
+message naming the setting.</p>
+<h2 id="the-model">The model</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Where</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td>both</td>
+<td>none</td>
+<td>Your key from <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a>, <code>sk-ant-…</code>. Without it the sample answers only its suggested questions and your project&#39;s chat is off</td>
+</tr>
+<tr>
+<td><code>ALLOW_MODEL_DATA</code></td>
+<td>project</td>
+<td><code>false</code></td>
+<td><code>true</code> allows the figures behind an answer to be sent to Anthropic. Set by a person who may decide that. Without it the chat is off</td>
+</tr>
+<tr>
+<td><code>MODEL</code></td>
+<td>both</td>
+<td><code>claude-sonnet-5-5</code></td>
+<td>Another Claude model</td>
+</tr>
+<tr>
+<td><code>DAILY_CAP_USD</code></td>
+<td>project</td>
+<td><code>2</code></td>
+<td>The most one person can spend in a day, in US dollars</td>
+</tr>
+</tbody></table>
+</div><h2 id="the-database-project">The database (project)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DB_FILE</code></td>
+<td>none</td>
+<td>Full path of a SQLite file. Filled in for you when the project is made on a SQLite file. Opened read-only</td>
+</tr>
+<tr>
+<td><code>DB_HOST</code></td>
+<td>none</td>
+<td>SQL Server name or address</td>
+</tr>
+<tr>
+<td><code>DB_PORT</code></td>
+<td><code>1433</code></td>
+<td>SQL Server port</td>
+</tr>
+<tr>
+<td><code>DB_NAME</code></td>
+<td>none</td>
+<td>Database name</td>
+</tr>
+<tr>
+<td><code>DB_USER</code>, <code>DB_PASSWORD</code></td>
+<td>none</td>
+<td>A login that can only read. A login that can change data is refused</td>
+</tr>
+<tr>
+<td><code>DB_TRUST_CERT</code></td>
+<td><code>false</code></td>
+<td><code>true</code> accepts the server&#39;s own certificate. Only for a local or test server</td>
+</tr>
+</tbody></table>
+</div><p>Use <code>DB_FILE</code> or the <code>DB_HOST</code> group, not both.</p>
+<h2 id="the-server">The server</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Where</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PORT</code></td>
+<td>both</td>
+<td><code>3002</code> sample, <code>3000</code> project</td>
+<td>The port. The sample moves to the next free one by itself</td>
+</tr>
+<tr>
+<td><code>HOST</code></td>
+<td>project</td>
+<td><code>127.0.0.1</code></td>
+<td><code>0.0.0.0</code> opens it to your network. Only with a real sign-in. The sample always stays on this machine</td>
+</tr>
+<tr>
+<td><code>AGENT_USER_ID</code></td>
+<td>project</td>
+<td>none</td>
+<td>The person <code>npm run mcp</code> acts as, for coding agents (<a href="09-mcp-surface.html">MCP</a>)</td>
+</tr>
+</tbody></table>
+</div>
+    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+  </main>
+  <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#the-model">The model</a></li><li><a href="#the-database-project">The database (project)</a></li><li><a href="#the-server">The server</a></li></ul></nav>
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Xians Copilot · MIT licence</span>
+    <nav aria-label="Footer"><a href="../compare.html">Compare</a><a href="../trust.html">Security and trust</a><a href="../technical.html">For IT</a><a href="../demo/">Try it</a><a href="../docs/">Docs</a><a href="https://xians.ai">Xians ACP</a><a href="https://99x.io">99x</a></nav>
+  </div>
+</footer>
+<script src="docs.js" defer></script>
+</body>
+</html>

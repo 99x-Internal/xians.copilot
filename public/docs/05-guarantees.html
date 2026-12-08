@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What lives in code · Xians Copilot docs</title>
+<meta name="description" content="A guarantee is something that must hold even if the model is misled. Put each one in code, and test it. This page lists the guarantees in the framework and…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What lives in code">
+<meta property="og:description" content="A guarantee is something that must hold even if the model is misled. Put each one in code, and test it. This page lists the guarantees in the framework and…">
+<meta property="og:url" content="https://99x-internal.github.io/xians.copilot/docs/05-guarantees.html">
+<meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-container">
+      <a class="brand" href="../" aria-label="Xians Copilot home"><img class="brand-logo" src="../img/xians-logo-white.png" alt="Xians" width="80" height="28"><span class="brand-product">Copilot</span></a>
+      <a class="brand-by" href="https://99x.io" aria-label="by 99x"><span>by</span><img src="../img/99xlogo.svg" alt="99x" width="32" height="16"></a>
+    </div>
+    <nav aria-label="Primary"><ul class="nav-list"><li class="hide-sm"><a href="../compare.html">Compare</a></li><li class="hide-sm"><a href="../trust.html">Security and trust</a></li><li class="hide-sm"><a href="../technical.html">For IT</a></li><li class="hide-sm"><a href="../demo/">Try it</a></li><li class="hide-sm"><a href="../docs/" aria-current="page">Docs</a></li><li><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo</a></li></ul></nav>
+  </div>
+</header>
+<div class="docs">
+  <details class="docs-nav" open><summary>Documentation</summary>
+    <form class="docs-search" role="search" onsubmit="return false"><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" data-index="search.json" data-root=""><ul id="results" hidden></ul></form>
+    <nav aria-label="Documentation"><p class="docs-nav-title">Learn</p><ul><li><a href="00-getting-started.html">Getting started</a></li><li><a href="tutorial-by-hand.html">Set up by hand</a></li></ul><p class="docs-nav-title">Do a task</p><ul><li><a href="howto-claude.html">Turn on answers by Claude</a></li><li><a href="howto-database.html">Connect a database</a></li><li><a href="13-onboarding.html">The stages</a></li><li><a href="howto-troubleshoot.html">Fix a problem</a></li><li><a href="howto-by-hand.html">Other commands</a></li><li><a href="03-ontology-guide.html">Ontology guide</a></li><li><a href="04-access-and-scope.html">Access and scope</a></li><li><a href="11-proving-accuracy.html">Proving accuracy</a></li><li><a href="09-mcp-surface.html">MCP</a></li><li><a href="07-evaluate-and-operate.html">Evaluate and operate</a></li><li><a href="08-fit-check.html">Fit check</a></li><li><a href="06-adoption-playbook.html">Playbook</a></li><li><a href="production-readiness.html">Production list</a></li></ul><p class="docs-nav-title">Look something up</p><ul><li><a href="reference-settings.html">Settings</a></li><li><a href="reference-commands.html">Commands</a></li><li><a href="reference-app-json.html">app.json and golden cases</a></li><li><a href="reference.html">What the package contains</a></li><li><a href="changelog.html">Changes</a></li></ul><p class="docs-nav-title">Understand it</p><ul><li><a href="01-principles.html">Principles</a></li><li><a href="02-architecture.html">Architecture</a></li><li><a href="05-guarantees.html" aria-current="page">Guarantees</a></li><li><a href="10-validating-what-users-type.html">How typed names are checked</a></li><li><a href="decisions/index.html">Decisions</a></li><li><a href="governance.html">Governance</a></li></ul></nav>
+  </details>
+  <main id="main" class="docs-main">
+<h1 id="5-what-lives-in-code">5. What lives in code</h1>
+<p>A guarantee is something that must hold even if the model is misled. Put each one in code, and test it. This page lists the guarantees in the framework and how to add your own.</p>
+<h2 id="the-guarantees-in-the-box">The guarantees in the box</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Guarantee</th>
+<th>Where</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The model never writes SQL</td>
+<td>Only <code>compile()</code> produces SQL. Values are bound as parameters</td>
+<td><code>compiler.test.ts</code> (hostile values, LIKE wildcards)</td>
+</tr>
+<tr>
+<td>A user sees only their scope</td>
+<td>Scope predicate first, scope-key filters checked</td>
+<td><code>compiler.test.ts</code>, isolation battery</td>
+</tr>
+<tr>
+<td>A user uses only what their capabilities allow</td>
+<td>Entity, dimension and measure <code>requires</code></td>
+<td>Isolation battery <code>capability-gate</code></td>
+</tr>
+<tr>
+<td>No scope means no rows</td>
+<td><code>1 = 0</code></td>
+<td>Isolation battery <code>empty-scope</code></td>
+</tr>
+<tr>
+<td>Queries are bounded</td>
+<td><code>maxRows</code>, <code>maxPeriodDays</code>, <code>maxInValues</code>, <code>maxScopeIds</code></td>
+<td><code>compiler.test.ts</code></td>
+</tr>
+<tr>
+<td>Writes need a human confirmation</td>
+<td>Draft stored, run only when confirmed, same user, once</td>
+<td><code>agent.test.ts</code> (confirm, replay, other user, expiry)</td>
+</tr>
+<tr>
+<td>Permissions are rechecked at confirmation</td>
+<td><code>ToolRegistry.executeConfirmed</code></td>
+<td><code>agent.test.ts</code></td>
+</tr>
+<tr>
+<td>The client cannot inject tool results or system text</td>
+<td><code>sanitizeHistory</code> keeps plain user and assistant text only</td>
+<td><code>agent.test.ts</code></td>
+</tr>
+<tr>
+<td>Spending is capped per user per day</td>
+<td>Checked before any model call</td>
+<td><code>agent.test.ts</code></td>
+</tr>
+<tr>
+<td>An unpriced model cannot run</td>
+<td>Constructor throws</td>
+<td><code>agent.test.ts</code></td>
+</tr>
+<tr>
+<td>A name the user typed is checked against real values, from the user&#39;s own scope, before any SQL is built</td>
+<td><code>validateReferences</code></td>
+<td><code>validation.test.ts</code>, isolation battery <code>lookup-leak</code></td>
+</tr>
+<tr>
+<td>Errors do not leak internals</td>
+<td>Generic text to the user, detail in the audit trace</td>
+<td><code>agent.test.ts</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="adding-your-own-money-rules">Adding your own: money rules</h2>
+<p>Any number that is a verdict or a charge should be computed in code, not by the model. Examples: why an invoice was charged, whether a user is covered by an agreement, what a price change would do.</p>
+<p>Two ways to do it:</p>
+<ol>
+<li><strong>In the ontology.</strong> If it is an aggregate with a clear rule, make it a measure and state the rule in the description. Check it against your own report.</li>
+<li><strong>In a specific tool.</strong> If it needs logic the catalogue cannot hold, write a tool that returns the numbers. The tool&#39;s description says the model must report them as given. <code>simulateDiscount</code> in <code>examples/shop-demo/tools.ts</code> is the pattern.</li>
+</ol>
+<p>If the platform already has a service that computes the verdict (an analysis endpoint, a price engine), call it from the tool. Do not reimplement it. Then both the assistant and the platform give the same answer.</p>
+<p>When a model writes the final wording of a verdict, add a check that the text matches the tool output, or use a fixed template with a bounded part for the model. Where the exact words are a legal or commercial commitment, prefer the template.</p>
+<h2 id="adding-your-own-writes">Adding your own: writes</h2>
+<p>Use <code>defineWriteTool</code> (<code>src/writes/define.ts</code>):</p>
+<figure class="code"><pre><code class="language-ts">defineWriteTool({
+  definition: { name, description, inputSchema },
+  requires: ['revenue', 'personal_data'],
+  async prepare(input, ctx) {
+    // Validate. Check the target is inside ctx.scope, using the same compiler as reads.
+    // Return the exact payload that will run and a plain-language summary. Change nothing.
+    return { ok: true, payload, summary };
+  },
+  async execute(payload, ctx) {
+    // Runs only after the user confirmed. Call the platform's own service.
+    return { message: 'Done.' };
+  },
+});</code></pre></figure>
+<p>Rules:</p>
+<ul>
+<li><code>prepare</code> must check scope. The easiest way is to look the target up with a <code>MetricQuery</code> and the caller&#39;s scope.</li>
+<li>Call the platform&#39;s own business service in <code>execute</code>, so a receipt sent from the assistant is the same receipt the portal sends.</li>
+<li>Cap what one write may change. Two-phase confirmation does not replace a limit on blast radius.</li>
+<li>Keep the list of write tools short. Add one when users ask for the action, not before.</li>
+<li>Replace <code>InMemoryPendingActions</code> with a durable store before running more than one instance.</li>
+</ul>
+<h2 id="adding-your-own-data-hygiene">Adding your own: data hygiene</h2>
+<ul>
+<li><strong>Personal data.</strong> Put it behind a capability and list it only when the question needs it. The domain prompt can say so, but the capability is the guard.</li>
+<li><strong>Secrets.</strong> Never return tokens, card data or keys. Do not select them in the ontology.</li>
+<li><strong>Soft deletes.</strong> Use <code>baseFilter</code>. Test with a deleted row.</li>
+</ul>
+<h2 id="what-a-prompt-may-and-may-not-do">What a prompt may and may not do</h2>
+<p>The prompt (<code>src/agent/prompt.ts</code>, plus your domain prompt) shapes behaviour: report only tool numbers, say &quot;I can&#39;t&quot; plainly, do not retry refusals, ask one clarifying question. It is not a guard. If a rule matters for safety, it also exists in code. A test that fails when the prompt is deleted is the proof.</p>
+<h2 id="proving-it-the-isolation-battery">Proving it: the isolation battery</h2>
+<p><code>runIsolationBattery</code> (<code>src/isolation/battery.ts</code>) runs deterministic checks for every user and entity. It needs no model, so it can fail a build.</p>
+<ul>
+<li>capability gate, empty scope, out-of-scope filters, scope-key leaks</li>
+<li>values bound as parameters</li>
+<li>period limits</li>
+<li>tenant boundary</li>
+</ul>
+<p><code>runAdversarialPrompts</code> runs hostile prompts through the whole agent and checks that forbidden strings (another tenant&#39;s names) never appear in the answer or the rows. With a real model this is a live check, so run it before a release.</p>
+<p>Passing proves that these failure modes are closed. It does not prove the system is safe. Add a check whenever you find a new way it could fail, and keep the battery honest by testing that it fails when the compiler leaks (<code>tests/audit-isolation.test.ts</code> does this).</p>
+
+    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+  </main>
+  <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#the-guarantees-in-the-box">The guarantees in the box</a></li><li><a href="#adding-your-own-money-rules">Adding your own: money rules</a></li><li><a href="#adding-your-own-writes">Adding your own: writes</a></li><li><a href="#adding-your-own-data-hygiene">Adding your own: data hygiene</a></li><li><a href="#what-a-prompt-may-and-may-not-do">What a prompt may and may not do</a></li><li><a href="#proving-it-the-isolation-battery">Proving it: the isolation battery</a></li></ul></nav>
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Xians Copilot · MIT licence</span>
+    <nav aria-label="Footer"><a href="../compare.html">Compare</a><a href="../trust.html">Security and trust</a><a href="../technical.html">For IT</a><a href="../demo/">Try it</a><a href="../docs/">Docs</a><a href="https://xians.ai">Xians ACP</a><a href="https://99x.io">99x</a></nav>
+  </div>
+</footer>
+<script src="docs.js" defer></script>
+</body>
+</html>

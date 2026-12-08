@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up the ontology · Xians Copilot docs</title>
+<meta name="description" content="The ontology is a JSON file that describes your data in the words your domain uses. It is the whole surface the model can reach. Start from the template: in…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Setting up the ontology">
+<meta property="og:description" content="The ontology is a JSON file that describes your data in the words your domain uses. It is the whole surface the model can reach. Start from the template: in…">
+<meta property="og:url" content="https://99x-internal.github.io/xians.copilot/docs/03-ontology-guide.html">
+<meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-container">
+      <a class="brand" href="../" aria-label="Xians Copilot home"><img class="brand-logo" src="../img/xians-logo-white.png" alt="Xians" width="80" height="28"><span class="brand-product">Copilot</span></a>
+      <a class="brand-by" href="https://99x.io" aria-label="by 99x"><span>by</span><img src="../img/99xlogo.svg" alt="99x" width="32" height="16"></a>
+    </div>
+    <nav aria-label="Primary"><ul class="nav-list"><li class="hide-sm"><a href="../compare.html">Compare</a></li><li class="hide-sm"><a href="../trust.html">Security and trust</a></li><li class="hide-sm"><a href="../technical.html">For IT</a></li><li class="hide-sm"><a href="../demo/">Try it</a></li><li class="hide-sm"><a href="../docs/" aria-current="page">Docs</a></li><li><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo</a></li></ul></nav>
+  </div>
+</header>
+<div class="docs">
+  <details class="docs-nav" open><summary>Documentation</summary>
+    <form class="docs-search" role="search" onsubmit="return false"><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" data-index="search.json" data-root=""><ul id="results" hidden></ul></form>
+    <nav aria-label="Documentation"><p class="docs-nav-title">Learn</p><ul><li><a href="00-getting-started.html">Getting started</a></li><li><a href="tutorial-by-hand.html">Set up by hand</a></li></ul><p class="docs-nav-title">Do a task</p><ul><li><a href="howto-claude.html">Turn on answers by Claude</a></li><li><a href="howto-database.html">Connect a database</a></li><li><a href="13-onboarding.html">The stages</a></li><li><a href="howto-troubleshoot.html">Fix a problem</a></li><li><a href="howto-by-hand.html">Other commands</a></li><li><a href="03-ontology-guide.html" aria-current="page">Ontology guide</a></li><li><a href="04-access-and-scope.html">Access and scope</a></li><li><a href="11-proving-accuracy.html">Proving accuracy</a></li><li><a href="09-mcp-surface.html">MCP</a></li><li><a href="07-evaluate-and-operate.html">Evaluate and operate</a></li><li><a href="08-fit-check.html">Fit check</a></li><li><a href="06-adoption-playbook.html">Playbook</a></li><li><a href="production-readiness.html">Production list</a></li></ul><p class="docs-nav-title">Look something up</p><ul><li><a href="reference-settings.html">Settings</a></li><li><a href="reference-commands.html">Commands</a></li><li><a href="reference-app-json.html">app.json and golden cases</a></li><li><a href="reference.html">What the package contains</a></li><li><a href="changelog.html">Changes</a></li></ul><p class="docs-nav-title">Understand it</p><ul><li><a href="01-principles.html">Principles</a></li><li><a href="02-architecture.html">Architecture</a></li><li><a href="05-guarantees.html">Guarantees</a></li><li><a href="10-validating-what-users-type.html">How typed names are checked</a></li><li><a href="decisions/index.html">Decisions</a></li><li><a href="governance.html">Governance</a></li></ul></nav>
+  </details>
+  <main id="main" class="docs-main">
+<h1 id="3-setting-up-the-ontology">3. Setting up the ontology</h1>
+<p>The ontology is a JSON file that describes your data in the words your domain uses. It is the whole surface the model can reach. Start from the template: in a project, copy <code>node_modules/xians-copilot-framework/templates/ontology.template.json</code> to <code>ontology.json</code> and change its <code>$schema</code> to <code>./node_modules/xians-copilot-framework/schema/ontology.schema.json</code>, so your editor checks it. Worked examples, in the framework repository: <code>examples/shop-demo/ontology.json</code> and, on a real public data set, <code>examples/adventureworks-demo/ontology.json</code>.</p>
+<h2 id="step-1-start-from-the-questions-not-the-tables">Step 1. Start from the questions, not the tables</h2>
+<p>Open your twenty real questions (<code>templates/questions.template.md</code>). For each, write which numbers it needs, over which things, grouped how. Entities come from that list. Do not model every table.</p>
+<h2 id="step-2-choose-the-entities">Step 2. Choose the entities</h2>
+<p>An entity is one kind of row the user can ask about: orders, sessions, invoices, cameras. For each, write one sentence in the words your domain uses that says what a row is, and what to use it for. That sentence is printed into the prompt, so it is the model&#39;s only description.</p>
+<p>Rules of thumb:</p>
+<ul>
+<li>One entity per fact table or per thing people list. Join dimension tables in through <code>joins</code>, not as separate entities.</li>
+<li>Aim for under fifteen entities at first. The demo has four.</li>
+<li>Leave out anything your organisation does not want asked.</li>
+</ul>
+<h2 id="step-3-give-every-entity-a-scope-column">Step 3. Give every entity a scope column</h2>
+<p><code>scopeColumn</code> is the column the user&#39;s scope ids are matched against, for example the shop or site id. <strong>Every entity needs one.</strong> If a table has no such column, add it to a view, or join through the parent table in <code>source</code> and reference the parent&#39;s column.</p>
+<p><code>tenantColumn</code> is the tenant id. It is needed for users who are unrestricted inside their tenant. Without it the compiler refuses their queries rather than guess.</p>
+<p>In the demo, <code>order_lines</code> carries <code>shop_id</code> and <code>tenant_id</code> itself. If it did not, you would define <code>source</code> as a join to <code>orders</code> and set <code>scopeColumn</code> to <code>o.shop_id</code>.</p>
+<h2 id="step-4-add-the-time-axis">Step 4. Add the time axis</h2>
+<p><code>timeColumn</code> makes the entity time-based. The model must then pass a period (to is exclusive), and the compiler bounds it to <code>maxPeriodDays</code>. The template&#39;s 400 covers a year; the dashboard compares years in separate queries, so it needs no more. Entities with no <code>timeColumn</code> ignore the period.</p>
+<p>If an entity&#39;s time lives in another table, use <code>alwaysJoins</code> so the join is always present. <code>order_lines</code> does this in the demo.</p>
+<h2 id="step-5-soft-deletes-and-other-always-on-rules">Step 5. Soft deletes and other always-on rules</h2>
+<p><code>baseFilter</code> is a condition added to every query on the entity, for example <code>t.deleted = 0</code>. Write it once here, not in every measure. If history must survive a deletion (a past visit that a deleted permit explains), join the parent without the filter instead and say why in a note.</p>
+<h2 id="step-6-dimensions">Step 6. Dimensions</h2>
+<p>A dimension is something to group or filter by. Each has an <code>expr</code> (SQL), a <code>description</code> and optionally:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td><code>string</code>, <code>number</code>, <code>date</code> or <code>boolean</code>. Helps the model and the isolation battery.</td>
+</tr>
+<tr>
+<td><code>scopeKey</code></td>
+<td>Marks the dimension that is the scope column. Filters on it are checked against the user&#39;s scope. Set it on exactly the dimension whose <code>expr</code> equals <code>scopeColumn</code>.</td>
+</tr>
+<tr>
+<td><code>identifier</code></td>
+<td>Filtering on it with <code>eq</code> or <code>in</code> picks specific rows, so the period becomes optional (for example an order number).</td>
+</tr>
+<tr>
+<td><code>join</code></td>
+<td>Name of a join in <code>joins</code>. The join is added only when the dimension is used.</td>
+</tr>
+<tr>
+<td><code>requires</code></td>
+<td>Capabilities needed for this dimension, for example plates or personal data.</td>
+</tr>
+</tbody></table>
+</div><p>Do not expose raw columns that nobody asks about. Every dimension is a column the model might show.</p>
+<h2 id="step-7-measures">Step 7. Measures</h2>
+<p>A measure is an aggregate. The <code>expr</code> holds the definition, and the <code>description</code> must state the rule in words a finance person would accept. This is where most accuracy work happens.</p>
+<p>Good:</p>
+<figure class="code"><pre><code class="language-json">&quot;net_revenue&quot;: {
+  &quot;expr&quot;: &quot;SUM(CASE WHEN t.status = 'paid' THEN t.total_cents ELSE 0 END) / 100.0&quot;,
+  &quot;unit&quot;: &quot;currency&quot;,
+  &quot;description&quot;: &quot;Sum of paid orders only. This is the revenue figure the finance team uses.&quot;
+}</code></pre></figure>
+<p>Offer a gross and a net measure when your users use both, and say which one &quot;revenue&quot; means in the domain prompt. Ask the domain expert to read every description.</p>
+<h2 id="step-8-capabilities">Step 8. Capabilities</h2>
+<p><code>requires</code> on an entity, dimension or measure lists capabilities the user must hold. Capabilities are plain strings you invent for your domain, such as <code>revenue</code>, <code>transactions</code>, <code>personal_data</code>. The <code>ScopeResolver</code> decides who has which (see <code>docs/04-access-and-scope.md</code>).</p>
+<p>Use few capabilities and name them after what your organisation calls the permission.</p>
+<h2 id="step-9-joins">Step 9. Joins</h2>
+<p><code>joins</code> is a named set of SQL join fragments. A join is added only when a dimension or measure that names it is used, so heavy joins cost nothing when they are not needed. Add joins in the order they must appear.</p>
+<p>A field that needs a join which itself depends on another join must name both, in a list: <code>&quot;join&quot;: [&quot;product&quot;, &quot;category&quot;]</code>. The loader checks every name exists. It cannot check that the SQL is right, which is what the smoke test in step 11 is for.</p>
+<p>Joins that fan out rows (one order to many lines) will inflate sums. Put such measures on the many-side entity, as the demo does with <code>order_lines</code>.</p>
+<h2 id="step-10-check-names-users-type">Step 10. Check names users type</h2>
+<p>Users misspell names. Add <code>lookup</code> to every dimension whose values a user types as text (product, customer, region, status), so the server can check them before building the query. See <code>docs/10-validating-what-users-type.md</code>.</p>
+<figure class="code"><pre><code class="language-json">&quot;product_name&quot;: { &quot;expr&quot;: &quot;p.Name&quot;, &quot;description&quot;: &quot;...&quot;, &quot;lookup&quot;: { &quot;entity&quot;: &quot;products&quot;, &quot;dimension&quot;: &quot;product_name&quot; } }</code></pre></figure>
+<p>The lookup entity needs no time axis. For shared reference data that every user may read (a product list), set <code>&quot;public&quot;: true</code> on the entity instead of <code>scopeColumn</code>.</p>
+<h2 id="step-11-validate-and-test">Step 11. Validate and test</h2>
+<p>In your project:</p>
+<figure class="code"><pre><code class="language-bash">npm run check     # loads the ontology, checks the rules, and runs every field against the database (smoke)</code></pre></figure>
+<p>The loader (<code>src/ontology/load.ts</code>) checks the shape against the schema, rejects unknown properties (so a typo cannot silently disable a rule), and checks that every <code>join</code> exists, that no name is both a dimension and a measure, and that <code>period</code> is not used as a name.</p>
+<p>In the framework repository, <code>npm test</code> does the same for the demos. The smoke test runs every dimension and every measure of every entity against the real database and reports the ones that fail, which is how a missing join, a misspelled column or a wrongly ordered join shows up before a user finds it:</p>
+<figure class="code"><pre><code class="language-ts">import { smokeTestOntology } from '../src/ontology/smoke.ts';
+const { failures } = await smokeTestOntology({ ontology, executor });</code></pre></figure>
+<p><code>tests/adventureworks.test.ts</code> and <code>tests/validation.test.ts</code> run it on both demos, and one test shows it catches a deliberately broken join. Run it against a copy of your data whenever the ontology changes.</p>
+<p>Then, for each of the twenty questions:</p>
+<ol>
+<li>Write the <code>MetricQuery</code> an ideal model would write.</li>
+<li>Run it through <code>compile</code> for each type of user.</li>
+<li>Compare the numbers with the system you trust.</li>
+</ol>
+<p><code>examples/shop-demo/questions.json</code> shows the format, including questions that must be refused. <code>tests/audit-isolation.test.ts</code> runs them.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>A measure without a stated rule.</strong> The model will explain it in its own words, and they may be wrong.</li>
+<li><strong>No scope column on a joined table.</strong> The compiler cannot scope what it cannot name.</li>
+<li><strong>A join that depends on another join.</strong> A category name that is reached through the product table needs both joins listed on the field, or the SQL fails at run time. The smoke test finds this.</li>
+<li><strong>A fan-out join under a sum.</strong> Totals double. Check against a raw query. In the AdventureWorks demo, an address shared by two customers appears twice, so that entity counts with <code>COUNT(DISTINCT ...)</code> and says so in its description.</li>
+<li><strong>Two figures that should agree and do not.</strong> The AdventureWorks sample has order totals that differ from the sum of their lines. Say which to use for what in the descriptions, and tell the model never to compare them.</li>
+<li><strong>A free-text dimension with no lookup.</strong> A misspelled name returns nothing and the assistant reports &quot;no data&quot;. Add a <code>lookup</code>.</li>
+<li><strong>Everything exposed.</strong> Start with what the questions need. Add more when the weekly gap review asks for it.</li>
+<li><strong>Dimension names that clash.</strong> <code>period</code> is reserved for the time bucket column.</li>
+</ul>
+<h2 id="when-the-catalogue-cannot-express-something">When the catalogue cannot express something</h2>
+<p>If a capability needs logic the catalogue cannot hold (a price simulation, a dispute verdict, a forecast), write a specific tool. The tool computes the numbers in code, and the model explains them. See <code>simulateDiscount</code> in <code>examples/shop-demo/tools.ts</code>. Add a tool for a capability, not for a single question.</p>
+
+    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+  </main>
+  <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#step-1-start-from-the-questions-not-the-tables">Step 1. Start from the questions, not the tables</a></li><li><a href="#step-2-choose-the-entities">Step 2. Choose the entities</a></li><li><a href="#step-3-give-every-entity-a-scope-column">Step 3. Give every entity a scope column</a></li><li><a href="#step-4-add-the-time-axis">Step 4. Add the time axis</a></li><li><a href="#step-5-soft-deletes-and-other-always-on-rules">Step 5. Soft deletes and other always-on rules</a></li><li><a href="#step-6-dimensions">Step 6. Dimensions</a></li><li><a href="#step-7-measures">Step 7. Measures</a></li><li><a href="#step-8-capabilities">Step 8. Capabilities</a></li><li><a href="#step-9-joins">Step 9. Joins</a></li><li><a href="#step-10-check-names-users-type">Step 10. Check names users type</a></li><li><a href="#step-11-validate-and-test">Step 11. Validate and test</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#when-the-catalogue-cannot-express-something">When the catalogue cannot express something</a></li></ul></nav>
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Xians Copilot · MIT licence</span>
+    <nav aria-label="Footer"><a href="../compare.html">Compare</a><a href="../trust.html">Security and trust</a><a href="../technical.html">For IT</a><a href="../demo/">Try it</a><a href="../docs/">Docs</a><a href="https://xians.ai">Xians ACP</a><a href="https://99x.io">99x</a></nav>
+  </div>
+</footer>
+<script src="docs.js" defer></script>
+</body>
+</html>

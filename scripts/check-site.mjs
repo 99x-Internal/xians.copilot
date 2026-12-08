@@ -1,6 +1,6 @@
 // Keeps the site short, linked and light: node scripts/check-site.mjs
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const pub = fileURLToPath(new URL('../public/', import.meta.url));
 const LIMIT = { 'index.html': 550, 'compare.html': 600, 'trust.html': 600, 'technical.html': 700 };
@@ -26,5 +26,28 @@ for (const f of readdirSync(pub).filter((x) => x.endsWith('.html'))) {
   const kb = [...new Set([...s.matchAll(/src="(img\/[^"]+)"/g)].map((m) => m[1]).concat([f, 'site.css']))].reduce((n, x) => n + statSync(join(pub, x)).size, 0) / 1024;
   if (kb > 600) bad.push(`${f}: ${Math.round(kb)} KB, limit 600`);
 }
+// The documentation, built in the framework repository (npm run docs:sync): every link and heading it points to exists,
+// one h1 and the meta tags on every page. Its length is the framework's business.
+const docs = join(pub, 'docs');
+const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : n.endsWith('.html') ? [join(d, n)] : []));
+if (existsSync(docs)) {
+  const pages = walk(docs);
+  const idsOf = new Map(pages.map((f) => [f, new Set([...readFileSync(f, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
+  for (const f of pages) {
+    const s = readFileSync(f, 'utf8');
+    const name = f.slice(pub.length);
+    for (const m of s.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (/^(https?:|mailto:|data:)/.test(m[1])) continue;
+      const [p, h] = m[1].split('#');
+      const target = p ? join(dirname(f), p) : f;
+      const file = existsSync(target) && statSync(target).isDirectory() ? join(target, 'index.html') : target;
+      if (!existsSync(file)) bad.push(`${name}: ${m[1]} does not exist`);
+      else if (h && file.endsWith('.html') && !(idsOf.get(file) ?? new Set([...readFileSync(file, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]))).has(h)) bad.push(`${name}: no #${h} in ${m[1]}`);
+    }
+    if ([...s.matchAll(/<h1/g)].length !== 1) bad.push(`${name}: needs exactly one h1`);
+    for (const t of ['og:title', 'og:image', 'name="description"']) if (!s.includes(t)) bad.push(`${name}: no ${t}`);
+  }
+  console.log(`docs: ${pages.length} pages`);
+}
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
-console.log('Site checked: length, links, images, weight.');
+console.log('Site checked: length, links, images, weight, and the docs.');

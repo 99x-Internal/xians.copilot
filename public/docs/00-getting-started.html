@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Xians Copilot docs</title>
+<meta name="description" content="In this tutorial you run the sample, turn on answers by Claude, and then put your own data in the same dashboard.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Getting started">
+<meta property="og:description" content="In this tutorial you run the sample, turn on answers by Claude, and then put your own data in the same dashboard.">
+<meta property="og:url" content="https://99x-internal.github.io/xians.copilot/docs/00-getting-started.html">
+<meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-container">
+      <a class="brand" href="../" aria-label="Xians Copilot home"><img class="brand-logo" src="../img/xians-logo-white.png" alt="Xians" width="80" height="28"><span class="brand-product">Copilot</span></a>
+      <a class="brand-by" href="https://99x.io" aria-label="by 99x"><span>by</span><img src="../img/99xlogo.svg" alt="99x" width="32" height="16"></a>
+    </div>
+    <nav aria-label="Primary"><ul class="nav-list"><li class="hide-sm"><a href="../compare.html">Compare</a></li><li class="hide-sm"><a href="../trust.html">Security and trust</a></li><li class="hide-sm"><a href="../technical.html">For IT</a></li><li class="hide-sm"><a href="../demo/">Try it</a></li><li class="hide-sm"><a href="../docs/" aria-current="page">Docs</a></li><li><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo</a></li></ul></nav>
+  </div>
+</header>
+<div class="docs">
+  <details class="docs-nav" open><summary>Documentation</summary>
+    <form class="docs-search" role="search" onsubmit="return false"><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" data-index="search.json" data-root=""><ul id="results" hidden></ul></form>
+    <nav aria-label="Documentation"><p class="docs-nav-title">Learn</p><ul><li><a href="00-getting-started.html" aria-current="page">Getting started</a></li><li><a href="tutorial-by-hand.html">Set up by hand</a></li></ul><p class="docs-nav-title">Do a task</p><ul><li><a href="howto-claude.html">Turn on answers by Claude</a></li><li><a href="howto-database.html">Connect a database</a></li><li><a href="13-onboarding.html">The stages</a></li><li><a href="howto-troubleshoot.html">Fix a problem</a></li><li><a href="howto-by-hand.html">Other commands</a></li><li><a href="03-ontology-guide.html">Ontology guide</a></li><li><a href="04-access-and-scope.html">Access and scope</a></li><li><a href="11-proving-accuracy.html">Proving accuracy</a></li><li><a href="09-mcp-surface.html">MCP</a></li><li><a href="07-evaluate-and-operate.html">Evaluate and operate</a></li><li><a href="08-fit-check.html">Fit check</a></li><li><a href="06-adoption-playbook.html">Playbook</a></li><li><a href="production-readiness.html">Production list</a></li></ul><p class="docs-nav-title">Look something up</p><ul><li><a href="reference-settings.html">Settings</a></li><li><a href="reference-commands.html">Commands</a></li><li><a href="reference-app-json.html">app.json and golden cases</a></li><li><a href="reference.html">What the package contains</a></li><li><a href="changelog.html">Changes</a></li></ul><p class="docs-nav-title">Understand it</p><ul><li><a href="01-principles.html">Principles</a></li><li><a href="02-architecture.html">Architecture</a></li><li><a href="05-guarantees.html">Guarantees</a></li><li><a href="10-validating-what-users-type.html">How typed names are checked</a></li><li><a href="decisions/index.html">Decisions</a></li><li><a href="governance.html">Governance</a></li></ul></nav>
+  </details>
+  <main id="main" class="docs-main">
+<h1 id="getting-started">Getting started</h1>
+<p>In this tutorial you run the sample, turn on answers by Claude, and then put your own data in the same dashboard.</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<ul>
+<li><a href="https://nodejs.org">Node</a> 22.18 or newer (<code>node -v</code>), and git.</li>
+<li>Access to the repository. It is private for now: ask <a href="mailto:hello@99x.io">hello@99x.io</a>.</li>
+<li>For part 2: Claude Code, Cursor or GitHub Copilot (or none: <a href="tutorial-by-hand.html">set up by hand</a>), and your data, either a <strong>SQLite file</strong> or a <strong>SQL Server</strong> database
+with a login that can only read.</li>
+<li>To get answers by Claude: an Anthropic API key from <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a>.
+Part 1 works without one.</li>
+</ul>
+<h2 id="part-1-the-sample">Part 1: the sample</h2>
+<ol>
+<li><p>In a terminal, get the framework and start it:</p>
+<figure class="code"><pre><code class="language-bash">git clone https://github.com/99x-Internal/xians-copilot-framework.git
+cd xians-copilot-framework
+npm start</code></pre></figure>
+<p>You see <code>Running: http://localhost:3002 (sample data, no key needed)</code>, and your browser opens a sales dashboard
+(<code>npm start -- --no-open</code> does not open it). The first run installs what it needs.
+If you see <code>This needs Node 22.18 or newer</code>, install Node 24 and run <code>npm start</code> again.</p>
+</li>
+<li><p>In the chat, click <strong>Why is revenue lower than last year?</strong> You get the answer, and a chart whose parts add up.</p>
+</li>
+<li><p>At the top right, change the person to <strong>Ava</strong> and ask <strong>Why is gross profit below budget?</strong> She is refused: access is
+applied by code, not by the model.</p>
+</li>
+<li><p>To let Claude answer any question, stop the sample with Ctrl+C. In the same <code>xians-copilot-framework</code> folder, make your
+settings file and open it:</p>
+<figure class="code"><pre><code class="language-bash">cp .env.example .env
+open -t .env</code></pre></figure>
+<p>On Windows or Linux, open <code>.env</code> in your editor. After <code>ANTHROPIC_API_KEY=</code>, paste your key, and save.
+The file must be in this folder, next to <code>package.json</code>. A <code>.env</code> anywhere else is not read.</p>
+</li>
+<li><p>Start it with Claude:</p>
+<figure class="code"><pre><code class="language-bash">npm start -- --live</code></pre></figure>
+<p>You see <code>(answers by Claude)</code>: the key was found. Ask anything about the sample&#39;s sales; the first answer proves the
+key works. If the chat says <code>The AI provider refused the key</code>, copy the key again. If you see <code>--live needs your Anthropic API key</code>, the message names the file it read: put the key there.</p>
+</li>
+</ol>
+<h2 id="part-2-your-data">Part 2: your data</h2>
+<p>With a coding agent. Without one, follow <a href="tutorial-by-hand.html">Set up by hand</a> instead.</p>
+<ol>
+<li><p>In the <code>xians-copilot-framework</code> folder, start your coding agent (<code>claude</code> for Claude Code) and type:</p>
+<figure class="code"><pre><code class="language-text">/onboard</code></pre></figure>
+<p>In Cursor or Copilot, say &quot;onboard my data&quot;.</p>
+</li>
+<li><p>The agent asks where your data is. Answer in plain words:</p>
+<ul>
+<li><strong>A SQLite file:</strong> its path, for example <code>/Users/me/data/shop.sqlite</code>. Nothing else to fill in.</li>
+<li><strong>SQL Server:</strong> say so. The agent creates a project and names its <code>.env</code> file. Fill in <code>DB_HOST</code>, <code>DB_NAME</code>,
+<code>DB_USER</code> and <code>DB_PASSWORD</code> there, never in the chat, and say &quot;done&quot;.</li>
+</ul>
+<p>The agent says where it made your project: next to the framework folder, for example <code>../shop-assistant</code>.</p>
+</li>
+<li><p>The agent reads the structure of your data, not the rows, and proposes one topic, such as &quot;sales by month, category and
+region&quot;. Say yes, or name another.</p>
+</li>
+<li><p>You get a link, <a href="http://localhost:3000">http://localhost:3000</a>. The dashboard shows your data. It is a <strong>draft</strong>: the definitions are guesses,
+and the people in the list are pretend.</p>
+</li>
+<li><p>The chat is off until you allow it. Open <strong>your project&#39;s</strong> <code>.env</code> (the agent named it) and change two lines, so they
+read:</p>
+<figure class="code"><pre><code class="language-text">ANTHROPIC_API_KEY=sk-ant-...
+ALLOW_MODEL_DATA=true</code></pre></figure>
+<p><code>ALLOW_MODEL_DATA=true</code> sends the figures behind each answer to Anthropic: agree that with whoever owns the data. Ask the
+agent to restart the server, or press Ctrl+C where <code>npm run dev</code> runs and start it again. You see <code>model on</code>.</p>
+</li>
+</ol>
+<h2 id="what-next">What next</h2>
+<p>Type <code>/onboard</code> again to continue: your people confirm the figures, then a small group pilots it with your own access
+rules. <a href="13-onboarding.html">The stages</a> · <a href="reference-settings.html">Settings</a> · <a href="reference-commands.html">Commands</a> ·
+<a href="howto-troubleshoot.html">Fix a problem</a></p>
+
+    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+  </main>
+  <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#before-you-begin">Before you begin</a></li><li><a href="#part-1-the-sample">Part 1: the sample</a></li><li><a href="#part-2-your-data">Part 2: your data</a></li><li><a href="#what-next">What next</a></li></ul></nav>
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Xians Copilot · MIT licence</span>
+    <nav aria-label="Footer"><a href="../compare.html">Compare</a><a href="../trust.html">Security and trust</a><a href="../technical.html">For IT</a><a href="../demo/">Try it</a><a href="../docs/">Docs</a><a href="https://xians.ai">Xians ACP</a><a href="https://99x.io">99x</a></nav>
+  </div>
+</footer>
+<script src="docs.js" defer></script>
+</body>
+</html>

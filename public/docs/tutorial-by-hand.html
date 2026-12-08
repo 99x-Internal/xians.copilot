@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up on your data, by hand · Xians Copilot docs</title>
+<meta name="description" content="Without a coding agent. You build an assistant on a small example shop database, then do the same on yours. About 30 minutes. You write three files:…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Set up on your data, by hand">
+<meta property="og:description" content="Without a coding agent. You build an assistant on a small example shop database, then do the same on yours. About 30 minutes. You write three files:…">
+<meta property="og:url" content="https://99x-internal.github.io/xians.copilot/docs/tutorial-by-hand.html">
+<meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-container">
+      <a class="brand" href="../" aria-label="Xians Copilot home"><img class="brand-logo" src="../img/xians-logo-white.png" alt="Xians" width="80" height="28"><span class="brand-product">Copilot</span></a>
+      <a class="brand-by" href="https://99x.io" aria-label="by 99x"><span>by</span><img src="../img/99xlogo.svg" alt="99x" width="32" height="16"></a>
+    </div>
+    <nav aria-label="Primary"><ul class="nav-list"><li class="hide-sm"><a href="../compare.html">Compare</a></li><li class="hide-sm"><a href="../trust.html">Security and trust</a></li><li class="hide-sm"><a href="../technical.html">For IT</a></li><li class="hide-sm"><a href="../demo/">Try it</a></li><li class="hide-sm"><a href="../docs/" aria-current="page">Docs</a></li><li><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo</a></li></ul></nav>
+  </div>
+</header>
+<div class="docs">
+  <details class="docs-nav" open><summary>Documentation</summary>
+    <form class="docs-search" role="search" onsubmit="return false"><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" data-index="search.json" data-root=""><ul id="results" hidden></ul></form>
+    <nav aria-label="Documentation"><p class="docs-nav-title">Learn</p><ul><li><a href="00-getting-started.html">Getting started</a></li><li><a href="tutorial-by-hand.html" aria-current="page">Set up by hand</a></li></ul><p class="docs-nav-title">Do a task</p><ul><li><a href="howto-claude.html">Turn on answers by Claude</a></li><li><a href="howto-database.html">Connect a database</a></li><li><a href="13-onboarding.html">The stages</a></li><li><a href="howto-troubleshoot.html">Fix a problem</a></li><li><a href="howto-by-hand.html">Other commands</a></li><li><a href="03-ontology-guide.html">Ontology guide</a></li><li><a href="04-access-and-scope.html">Access and scope</a></li><li><a href="11-proving-accuracy.html">Proving accuracy</a></li><li><a href="09-mcp-surface.html">MCP</a></li><li><a href="07-evaluate-and-operate.html">Evaluate and operate</a></li><li><a href="08-fit-check.html">Fit check</a></li><li><a href="06-adoption-playbook.html">Playbook</a></li><li><a href="production-readiness.html">Production list</a></li></ul><p class="docs-nav-title">Look something up</p><ul><li><a href="reference-settings.html">Settings</a></li><li><a href="reference-commands.html">Commands</a></li><li><a href="reference-app-json.html">app.json and golden cases</a></li><li><a href="reference.html">What the package contains</a></li><li><a href="changelog.html">Changes</a></li></ul><p class="docs-nav-title">Understand it</p><ul><li><a href="01-principles.html">Principles</a></li><li><a href="02-architecture.html">Architecture</a></li><li><a href="05-guarantees.html">Guarantees</a></li><li><a href="10-validating-what-users-type.html">How typed names are checked</a></li><li><a href="decisions/index.html">Decisions</a></li><li><a href="governance.html">Governance</a></li></ul></nav>
+  </details>
+  <main id="main" class="docs-main">
+<h1 id="set-up-on-your-data-by-hand">Set up on your data, by hand</h1>
+<p>Without a coding agent. You build an assistant on a small example shop database, then do the same on yours. About 30
+minutes. You write three files: <code>ontology.json</code> (what the data means), <code>app.json</code> (the page) and <code>golden/golden.json</code>
+(the figures that prove it).</p>
+<h2 id="before-you-begin">Before you begin</h2>
+<ul>
+<li>The framework cloned and <code>npm install</code> run (<a href="00-getting-started.html">Getting started</a>, part 1).</li>
+<li>A terminal in the framework folder.</li>
+</ul>
+<h2 id="1-make-the-example-database">1. Make the example database</h2>
+<figure class="code"><pre><code class="language-bash">npm run tutorial-data</code></pre></figure>
+<p>You see <code>Wrote …/examples/tutorial/shop.sqlite</code>: customers in four regions, nine products in three categories, and the
+orders of 2024 and 2025, with their lines.</p>
+<h2 id="2-create-the-project">2. Create the project</h2>
+<figure class="code"><pre><code class="language-bash">npm run new-project -- ../shop-assistant --db-file examples/tutorial/shop.sqlite
+cd ../shop-assistant</code></pre></figure>
+<p>You see <code>Ready: …/shop-assistant</code> and <code>Nothing to fill in</code>: the file&#39;s path is already in <code>.env</code>.</p>
+<p>If you see <code>is not empty</code>, the folder exists: choose another name.</p>
+<h2 id="3-look-at-the-structure">3. Look at the structure</h2>
+<figure class="code"><pre><code class="language-bash">npm run inspect</code></pre></figure>
+<p>You see <code>Wrote .xians/schema.md</code>. Open it. It lists every table with its columns, keys and counts, never a row. Note:</p>
+<ul>
+<li><strong><code>order_lines</code></strong> has an amount (<code>quantity</code>, <code>unit_price</code>). One row per line: this is what you add up.</li>
+<li><strong><code>orders</code></strong> has the date (<code>order_date</code>, 2024-01-01 to 2025-12-31) and a <code>status</code> marked <code>code? ask what it means</code>.
+Here: <code>shipped</code> or <code>cancelled</code>, and cancelled orders do not count.</li>
+<li><strong><code>customers.region</code></strong> has four values. Different people could see different regions.</li>
+<li><strong><code>products.category</code></strong> has three values: a good grouping.</li>
+</ul>
+<h2 id="4-describe-the-data-ontologyjson">4. Describe the data: <code>ontology.json</code></h2>
+<p>Create <code>ontology.json</code> in the project folder:</p>
+<figure class="code"><figcaption>ontology.json</figcaption><pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;entities&quot;: {
+    &quot;sales&quot;: {
+      &quot;description&quot;: &quot;One row per order line. Cancelled orders do not count.&quot;,
+      &quot;source&quot;: &quot;order_lines AS l JOIN orders AS o ON o.order_id = l.order_id JOIN customers AS c ON c.customer_id = o.customer_id&quot;,
+      &quot;timeColumn&quot;: &quot;o.order_date&quot;,
+      &quot;baseFilter&quot;: &quot;o.status &lt;&gt; 'cancelled'&quot;,
+      &quot;tenantColumn&quot;: &quot;'1'&quot;,
+      &quot;scopeColumn&quot;: &quot;c.region&quot;,
+      &quot;joins&quot;: {
+        &quot;product&quot;: &quot;JOIN products AS p ON p.product_id = l.product_id&quot;
+      },
+      &quot;dimensions&quot;: {
+        &quot;line&quot;: { &quot;expr&quot;: &quot;l.order_id || '-' || l.line_no&quot;, &quot;description&quot;: &quot;Order number and line.&quot;, &quot;identifier&quot;: true },
+        &quot;region&quot;: { &quot;expr&quot;: &quot;c.region&quot;, &quot;description&quot;: &quot;The customer's region.&quot;, &quot;scopeKey&quot;: true },
+        &quot;category&quot;: { &quot;expr&quot;: &quot;p.category&quot;, &quot;description&quot;: &quot;Product category.&quot;, &quot;join&quot;: &quot;product&quot; },
+        &quot;product&quot;: { &quot;expr&quot;: &quot;p.name&quot;, &quot;description&quot;: &quot;Product name.&quot;, &quot;join&quot;: &quot;product&quot; }
+      },
+      &quot;measures&quot;: {
+        &quot;revenue&quot;: { &quot;expr&quot;: &quot;SUM(l.quantity * l.unit_price)&quot;, &quot;description&quot;: &quot;Quantity times unit price, without cancelled orders.&quot;, &quot;unit&quot;: &quot;USD&quot; },
+        &quot;items&quot;: { &quot;expr&quot;: &quot;SUM(l.quantity)&quot;, &quot;description&quot;: &quot;Items sold, without cancelled orders.&quot; }
+      }
+    }
+  }
+}</code></pre></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td>The table you add up, joined to the tables every query needs. Each join matches <strong>exactly one</strong> row, so nothing is counted twice</td>
+</tr>
+<tr>
+<td><code>timeColumn</code></td>
+<td>The date questions filter on</td>
+</tr>
+<tr>
+<td><code>baseFilter</code></td>
+<td>A rule for every query: here, no cancelled orders</td>
+</tr>
+<tr>
+<td><code>tenantColumn</code></td>
+<td><code>&#39;1&#39;</code>: one company. A column only when several companies share the tables</td>
+</tr>
+<tr>
+<td><code>scopeColumn</code>, <code>scopeKey</code></td>
+<td>What decides who sees what: here, the region</td>
+</tr>
+<tr>
+<td><code>joins</code></td>
+<td>Added only when a field needs it</td>
+</tr>
+<tr>
+<td><code>identifier</code></td>
+<td>Unique per row. The <code>joins</code> check needs it</td>
+</tr>
+<tr>
+<td><code>measures</code></td>
+<td>Only sums and counts. The description is the definition people agree to</td>
+</tr>
+</tbody></table>
+</div><p>More: <a href="03-ontology-guide.html">Ontology guide</a>.</p>
+<h2 id="5-describe-the-page-appjson">5. Describe the page: <code>app.json</code></h2>
+<p>Replace <code>app.json</code> with:</p>
+<figure class="code"><figcaption>app.json</figcaption><pre><code class="language-json">{
+  &quot;title&quot;: &quot;Shop sales&quot;,
+  &quot;draftUsers&quot;: [
+    { &quot;id&quot;: &quot;u_all&quot;, &quot;name&quot;: &quot;Sees everything (draft)&quot;, &quot;tenant&quot;: &quot;1&quot;, &quot;scope&quot;: &quot;all&quot; },
+    { &quot;id&quot;: &quot;u_none&quot;, &quot;name&quot;: &quot;Sees nothing (draft)&quot;, &quot;tenant&quot;: &quot;1&quot;, &quot;scope&quot;: [] },
+    { &quot;id&quot;: &quot;u_north&quot;, &quot;name&quot;: &quot;North only (draft)&quot;, &quot;tenant&quot;: &quot;1&quot;, &quot;scope&quot;: [&quot;North&quot;] }
+  ],
+  &quot;businessNotes&quot;: [&quot;Revenue is quantity times unit price. Cancelled orders do not count.&quot;],
+  &quot;samples&quot;: [&quot;How did revenue change against last year?&quot;, &quot;Which category sold most in 2025?&quot;, &quot;Revenue by region in 2025&quot;],
+  &quot;assumptions&quot;: [&quot;Prices are in US dollars.&quot;],
+  &quot;analysis&quot;: {
+    &quot;entity&quot;: &quot;sales&quot;,
+    &quot;measures&quot;: { &quot;revenue&quot;: { &quot;label&quot;: &quot;Revenue&quot; }, &quot;items&quot;: { &quot;label&quot;: &quot;Items sold&quot;, &quot;format&quot;: &quot;number&quot; } },
+    &quot;breakdowns&quot;: { &quot;category&quot;: { &quot;label&quot;: &quot;Category&quot;, &quot;drillTo&quot;: &quot;product&quot; }, &quot;product&quot;: { &quot;label&quot;: &quot;Product&quot; }, &quot;region&quot;: { &quot;label&quot;: &quot;Region&quot; } },
+    &quot;firstMonth&quot;: &quot;2024-01&quot;,
+    &quot;dataThrough&quot;: &quot;2025-12&quot;,
+    &quot;unit&quot;: &quot;USD&quot;
+  },
+  &quot;report&quot;: { &quot;by&quot;: &quot;category&quot;, &quot;measures&quot;: [&quot;revenue&quot;, &quot;items&quot;], &quot;title&quot;: &quot;Revenue by category&quot; },
+  &quot;today&quot;: &quot;2026-01-15&quot;
+}</code></pre></figure>
+<p><code>draftUsers</code> are pretend people, so you can see access working before you connect the real one. <code>today</code> is set
+because the data stops in the past. Every field: <a href="reference-app-json.html">app.json</a>.</p>
+<h2 id="6-write-down-figures-that-prove-it-goldengoldenjson">6. Write down figures that prove it: <code>golden/golden.json</code></h2>
+<p>Each case asks for one figure and compares it with SQL written straight against the tables, not copied from the
+ontology. Replace <code>golden/golden.json</code> with:</p>
+<figure class="code"><figcaption>golden/golden.json</figcaption><pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;defaults&quot;: { &quot;user&quot;: &quot;u_all&quot;, &quot;context&quot;: {} },
+  &quot;referenceQueries&quot;: {
+    &quot;revenue_2025&quot;: &quot;SELECT SUM(l.quantity * l.unit_price) FROM order_lines l JOIN orders o ON o.order_id = l.order_id WHERE o.status &lt;&gt; 'cancelled' AND o.order_date &gt;= '2025-01-01' AND o.order_date &lt; '2026-01-01'&quot;,
+    &quot;items_2025&quot;: &quot;SELECT SUM(l.quantity) FROM order_lines l JOIN orders o ON o.order_id = l.order_id WHERE o.status &lt;&gt; 'cancelled' AND o.order_date &gt;= '2025-01-01' AND o.order_date &lt; '2026-01-01'&quot;,
+    &quot;bikes_2025&quot;: &quot;SELECT SUM(l.quantity * l.unit_price) FROM order_lines l JOIN orders o ON o.order_id = l.order_id JOIN products p ON p.product_id = l.product_id WHERE p.category = 'Bikes' AND o.status &lt;&gt; 'cancelled' AND o.order_date &gt;= '2025-01-01' AND o.order_date &lt; '2026-01-01'&quot;
+  },
+  &quot;cases&quot;: [
+    { &quot;id&quot;: &quot;G1&quot;, &quot;group&quot;: &quot;totals&quot;, &quot;question&quot;: &quot;Revenue in 2025&quot;,
+      &quot;expect&quot;: { &quot;tool&quot;: &quot;query_metrics&quot;, &quot;toolInput&quot;: { &quot;entity&quot;: &quot;sales&quot;, &quot;measures&quot;: [&quot;revenue&quot;], &quot;period&quot;: { &quot;from&quot;: &quot;2025-01-01&quot;, &quot;to&quot;: &quot;2026-01-01&quot; } },
+        &quot;figures&quot;: [{ &quot;label&quot;: &quot;revenue&quot;, &quot;ref&quot;: &quot;revenue_2025&quot;, &quot;path&quot;: &quot;rows[0].revenue&quot; }] } },
+    { &quot;id&quot;: &quot;G2&quot;, &quot;group&quot;: &quot;totals&quot;, &quot;question&quot;: &quot;Items sold in 2025&quot;,
+      &quot;expect&quot;: { &quot;tool&quot;: &quot;query_metrics&quot;, &quot;toolInput&quot;: { &quot;entity&quot;: &quot;sales&quot;, &quot;measures&quot;: [&quot;items&quot;], &quot;period&quot;: { &quot;from&quot;: &quot;2025-01-01&quot;, &quot;to&quot;: &quot;2026-01-01&quot; } },
+        &quot;figures&quot;: [{ &quot;label&quot;: &quot;items&quot;, &quot;ref&quot;: &quot;items_2025&quot;, &quot;path&quot;: &quot;rows[0].items&quot; }] } },
+    { &quot;id&quot;: &quot;G3&quot;, &quot;group&quot;: &quot;groupings&quot;, &quot;question&quot;: &quot;Bike revenue in 2025&quot;,
+      &quot;expect&quot;: { &quot;tool&quot;: &quot;query_metrics&quot;, &quot;toolInput&quot;: { &quot;entity&quot;: &quot;sales&quot;, &quot;measures&quot;: [&quot;revenue&quot;], &quot;period&quot;: { &quot;from&quot;: &quot;2025-01-01&quot;, &quot;to&quot;: &quot;2026-01-01&quot; }, &quot;filters&quot;: [{ &quot;field&quot;: &quot;category&quot;, &quot;op&quot;: &quot;eq&quot;, &quot;value&quot;: &quot;Bikes&quot; }] },
+        &quot;figures&quot;: [{ &quot;label&quot;: &quot;bike revenue&quot;, &quot;ref&quot;: &quot;bikes_2025&quot;, &quot;path&quot;: &quot;rows[0].revenue&quot; }] } }
+  ]
+}</code></pre></figure>
+<h2 id="7-check-it">7. Check it</h2>
+<figure class="code"><pre><code class="language-bash">npm run check
+npm run typecheck</code></pre></figure>
+<p>You see <code>PASS</code> for <code>smoke</code>, <code>joins</code>, <code>isolation</code> and <code>golden</code>. <code>SKIP</code> for <code>parity</code>, <code>trusted</code> and <code>verify</code> is expected
+now: they need real access and figures from a report, in later <a href="13-onboarding.html">stages</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>FAIL smoke</code> and a field</td>
+<td>Its SQL does not run. Fix the <code>expr</code> it names</td>
+</tr>
+<tr>
+<td><code>FAIL joins</code></td>
+<td>A join matches more than one row. Join on the full key, or make a second entity</td>
+</tr>
+<tr>
+<td><code>FAIL golden</code> and two figures</td>
+<td>Your ontology and your reference SQL disagree. Find which one is wrong</td>
+</tr>
+<tr>
+<td><code>No ontology.json yet</code></td>
+<td>Run the command in the project folder</td>
+</tr>
+</tbody></table>
+</div><h2 id="8-open-it">8. Open it</h2>
+<figure class="code"><pre><code class="language-bash">npm run dev</code></pre></figure>
+<p>You see <code>Shop sales on http://127.0.0.1:3000 (model off: …)</code>. Open <a href="http://localhost:3000">http://localhost:3000</a>: the dashboard, with the
+pretend people at the top. Choose &quot;North only&quot; and see the figures change.</p>
+<p>The chat is off until you turn it on: <a href="howto-claude.html">Turn on answers by Claude</a>.</p>
+<h2 id="now-on-your-data">Now on your data</h2>
+<p>The same steps, on your own database:</p>
+<ol>
+<li><strong>Step 2</strong> with your file: <code>npm run new-project -- ../my-assistant --db-file /path/to/your.sqlite</code>. For SQL Server:
+<code>--db mssql</code>, then <a href="howto-database.html">fill in the login</a>.</li>
+<li><strong>Step 3</strong>: find the table you add up, its date, its amount, two or three groupings with under 200 values, and the
+column that decides who sees what. Ask what each <code>code?</code> column means.</li>
+<li><strong>Steps 4 to 8</strong> with your names. Start with one table and two measures; add more once the checks pass.</li>
+</ol>
+<p>The first version is a draft: your guesses and pretend people. <a href="13-onboarding.html">The stages</a> take it to real people:
+confirm the definitions, connect real access and sign-in, pass <code>npx xians check release</code>.</p>
+
+    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+  </main>
+  <nav class="docs-toc" aria-label="On this page"><p class="docs-nav-title">On this page</p><ul><li><a href="#before-you-begin">Before you begin</a></li><li><a href="#1-make-the-example-database">1. Make the example database</a></li><li><a href="#2-create-the-project">2. Create the project</a></li><li><a href="#3-look-at-the-structure">3. Look at the structure</a></li><li><a href="#4-describe-the-data-ontologyjson">4. Describe the data: ontology.json</a></li><li><a href="#5-describe-the-page-appjson">5. Describe the page: app.json</a></li><li><a href="#6-write-down-figures-that-prove-it-goldengoldenjson">6. Write down figures that prove it: golden/golden.json</a></li><li><a href="#7-check-it">7. Check it</a></li><li><a href="#8-open-it">8. Open it</a></li><li><a href="#now-on-your-data">Now on your data</a></li></ul></nav>
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Xians Copilot · MIT licence</span>
+    <nav aria-label="Footer"><a href="../compare.html">Compare</a><a href="../trust.html">Security and trust</a><a href="../technical.html">For IT</a><a href="../demo/">Try it</a><a href="../docs/">Docs</a><a href="https://xians.ai">Xians ACP</a><a href="https://99x.io">99x</a></nav>
+  </div>
+</footer>
+<script src="docs.js" defer></script>
+</body>
+</html>

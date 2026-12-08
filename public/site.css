@@ -132,6 +132,7 @@ section.alt .card:not(.green):not(.mint):not(.pink):not(.purple):not(.orange):no
 
 .dev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
 @media (max-width: 900px) { .dev { grid-template-columns: minmax(0, 1fr); } }
+.dev .btn + .btn { margin: 8px 0 0 8px; }
 pre.term { background: var(--ink-bar); color: #E9EBE4; border-radius: var(--radius-lg); padding: 22px 24px; overflow-x: auto; margin: 0; font: 13px/1.75 var(--font-mono); }
 pre.term .c { color: #8A8C85; } pre.term .ok { color: var(--brand); }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 24px; }

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>app.json and the golden cases · Xians Copilot docs</title>
+<meta name="description" content="The files in your project that the onboarding agent writes, besides ontology.json (Ontology guide).">
+<meta property="og:type" content="article">
+<meta property="og:title" content="app.json and the golden cases">
+<meta property="og:description" content="The files in your project that the onboarding agent writes, besides ontology.json (Ontology guide).">
+<meta property="og:url" content="https://99x-internal.github.io/xians.copilot/docs/reference-app-json.html">
+<meta property="og:image" content="https://99x-internal.github.io/xians.copilot/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand-container">
+      <a class="brand" href="../" aria-label="Xians Copilot home"><img class="brand-logo" src="../img/xians-logo-white.png" alt="Xians" width="80" height="28"><span class="brand-product">Copilot</span></a>
+      <a class="brand-by" href="https://99x.io" aria-label="by 99x"><span>by</span><img src="../img/99xlogo.svg" alt="99x" width="32" height="16"></a>
+    </div>
+    <nav aria-label="Primary"><ul class="nav-list"><li class="hide-sm"><a href="../compare.html">Compare</a></li><li class="hide-sm"><a href="../trust.html">Security and trust</a></li><li class="hide-sm"><a href="../technical.html">For IT</a></li><li class="hide-sm"><a href="../demo/">Try it</a></li><li class="hide-sm"><a href="../docs/" aria-current="page">Docs</a></li><li><a class="btn btn-primary" href="mailto:hello@99x.io?subject=A%20demo%20on%20our%20data&amp;body=A%20question%20we%20struggle%20to%20answer%20today%3A%0A%0AWhere%20the%20data%20is%20(for%20example%20SQL%20Server)%3A%0A%0AWho%20would%20ask%3A%0A%0AMy%20name%20and%20company%3A%0A">Book a demo</a></li></ul></nav>
+  </div>
+</header>
+<div class="docs">
+  <details class="docs-nav" open><summary>Documentation</summary>
+    <form class="docs-search" role="search" onsubmit="return false"><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" data-index="search.json" data-root=""><ul id="results" hidden></ul></form>
+    <nav aria-label="Documentation"><p class="docs-nav-title">Learn</p><ul><li><a href="00-getting-started.html">Getting started</a></li><li><a href="tutorial-by-hand.html">Set up by hand</a></li></ul><p class="docs-nav-title">Do a task</p><ul><li><a href="howto-claude.html">Turn on answers by Claude</a></li><li><a href="howto-database.html">Connect a database</a></li><li><a href="13-onboarding.html">The stages</a></li><li><a href="howto-troubleshoot.html">Fix a problem</a></li><li><a href="howto-by-hand.html">Other commands</a></li><li><a href="03-ontology-guide.html">Ontology guide</a></li><li><a href="04-access-and-scope.html">Access and scope</a></li><li><a href="11-proving-accuracy.html">Proving accuracy</a></li><li><a href="09-mcp-surface.html">MCP</a></li><li><a href="07-evaluate-and-operate.html">Evaluate and operate</a></li><li><a href="08-fit-check.html">Fit check</a></li><li><a href="06-adoption-playbook.html">Playbook</a></li><li><a href="production-readiness.html">Production list</a></li></ul><p class="docs-nav-title">Look something up</p><ul><li><a href="reference-settings.html">Settings</a></li><li><a href="reference-commands.html">Commands</a></li><li><a href="reference-app-json.html" aria-current="page">app.json and golden cases</a></li><li><a href="reference.html">What the package contains</a></li><li><a href="changelog.html">Changes</a></li></ul><p class="docs-nav-title">Understand it</p><ul><li><a href="01-principles.html">Principles</a></li><li><a href="02-architecture.html">Architecture</a></li><li><a href="05-guarantees.html">Guarantees</a></li><li><a href="10-validating-what-users-type.html">How typed names are checked</a></li><li><a href="decisions/index.html">Decisions</a></li><li><a href="governance.html">Governance</a></li></ul></nav>
+  </details>
+  <main id="main" class="docs-main">
+<h1 id="appjson-and-the-golden-cases">app.json and the golden cases</h1>
+<p>The files in your project that the onboarding agent writes, besides <code>ontology.json</code> (<a href="03-ontology-guide.html">Ontology guide</a>).</p>
+<h2 id="appjson">app.json</h2>
+<figure class="code"><pre><code class="language-json">{
+  &quot;title&quot;: &quot;Sales&quot;,
+  &quot;draftUsers&quot;: [
+    { &quot;id&quot;: &quot;u_all&quot;, &quot;name&quot;: &quot;Sees everything (draft)&quot;, &quot;tenant&quot;: &quot;1&quot;, &quot;scope&quot;: &quot;all&quot; },
+    { &quot;id&quot;: &quot;u_none&quot;, &quot;name&quot;: &quot;Sees nothing (draft)&quot;, &quot;tenant&quot;: &quot;1&quot;, &quot;scope&quot;: [] },
+    { &quot;id&quot;: &quot;u_north&quot;, &quot;name&quot;: &quot;North only (draft)&quot;, &quot;tenant&quot;: &quot;1&quot;, &quot;scope&quot;: [&quot;N&quot;] }
+  ],
+  &quot;businessNotes&quot;: [&quot;Revenue is the item price, without freight.&quot;],
+  &quot;samples&quot;: [&quot;How did revenue change against last year?&quot;, &quot;Which categories sold most in 2018?&quot;],
+  &quot;assumptions&quot;: [&quot;Cancelled and unavailable orders do not count.&quot;],
+  &quot;analysis&quot;: {
+    &quot;entity&quot;: &quot;sales&quot;,
+    &quot;measures&quot;: { &quot;revenue&quot;: { &quot;label&quot;: &quot;Revenue&quot; }, &quot;freight&quot;: { &quot;label&quot;: &quot;Freight&quot;, &quot;higherIsBetter&quot;: false }, &quot;items&quot;: { &quot;label&quot;: &quot;Items sold&quot;, &quot;format&quot;: &quot;number&quot; } },
+    &quot;breakdowns&quot;: { &quot;category&quot;: { &quot;label&quot;: &quot;Category&quot;, &quot;drillTo&quot;: &quot;product&quot; }, &quot;product&quot;: { &quot;label&quot;: &quot;Product&quot; }, &quot;state&quot;: { &quot;label&quot;: &quot;State&quot; } },
+    &quot;firstMonth&quot;: &quot;2017-01&quot;,
+    &quot;dataThrough&quot;: &quot;2018-08&quot;,
+    &quot;unit&quot;: &quot;BRL&quot;
+  },
+  &quot;report&quot;: { &quot;by&quot;: &quot;category&quot;, &quot;measures&quot;: [&quot;revenue&quot;, &quot;freight&quot;], &quot;title&quot;: &quot;Revenue by category&quot; },
+  &quot;today&quot;: &quot;2018-09-01&quot;
+}</code></pre></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>title</code></td>
+<td>Shown at the top of the page</td>
+</tr>
+<tr>
+<td><code>draftUsers</code></td>
+<td>Pretend people while access is a draft. <code>tenant</code> is the value of the ontology&#39;s <code>tenantColumn</code> (<code>&quot;1&quot;</code> for <code>&quot;&#39;1&#39;&quot;</code>); <code>scope</code> is <code>&quot;all&quot;</code> or ids of the <code>scopeKey</code> dimension</td>
+</tr>
+<tr>
+<td><code>businessNotes</code></td>
+<td>What the assistant should know, in your people&#39;s words. Told to the model</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>3 to 5 questions shown as buttons</td>
+</tr>
+<tr>
+<td><code>assumptions</code></td>
+<td>What is not confirmed yet. Shown on the page and told to the model</td>
+</tr>
+<tr>
+<td><code>analysis</code></td>
+<td>The dashboard. <code>null</code> gives a chat page</td>
+</tr>
+<tr>
+<td><code>analysis.entity</code></td>
+<td>The fact entity. It needs a <code>timeColumn</code></td>
+</tr>
+<tr>
+<td><code>analysis.measures</code></td>
+<td>Plain sums or counts only (no averages or ratios). <code>label</code> is the name people use; <code>budget</code> names a budget measure; <code>higherIsBetter: false</code> for costs; <code>format: &quot;number&quot;</code> for counts (default money)</td>
+</tr>
+<tr>
+<td><code>analysis.breakdowns</code></td>
+<td>Dimensions a change can be split by, each with few values (under 200). <code>drillTo</code> is the finer one a click opens</td>
+</tr>
+<tr>
+<td><code>analysis.firstMonth</code>, <code>dataThrough</code></td>
+<td>First month with data and last <strong>complete</strong> month, as <code>YYYY-MM</code>. <code>.xians/schema.md</code> lists rows per month: skip thin months at either end. Comparisons need the year before, so you need two calendar years</td>
+</tr>
+<tr>
+<td><code>analysis.unit</code></td>
+<td>Shown on charts, for example <code>USD</code></td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>The table under the chart: <code>by</code> a breakdown, <code>measures</code> from <code>analysis</code></td>
+</tr>
+<tr>
+<td><code>today</code></td>
+<td>A date in the month after <code>dataThrough</code> when the data stops in the past; otherwise <code>null</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="goldengoldenjson">golden/golden.json</h2>
+<p>Each case asks one tool for a fixed period, as <code>defaults.user</code> or the case&#39;s own <code>user</code>, and compares one figure with a reference query written straight against the
+tables, not copied from the ontology.</p>
+<figure class="code"><pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;defaults&quot;: { &quot;user&quot;: &quot;u_all&quot;, &quot;context&quot;: {} },
+  &quot;referenceQueries&quot;: {
+    &quot;revenue_2018&quot;: &quot;SELECT SUM(i.price) FROM order_items i JOIN orders o ON o.order_id = i.order_id WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp &gt;= '2018-01-01' AND o.order_purchase_timestamp &lt; '2018-09-01'&quot;,
+    &quot;revenue_2018_sp&quot;: &quot;SELECT SUM(i.price) FROM order_items i JOIN orders o ON o.order_id = i.order_id JOIN customers c ON c.customer_id = o.customer_id WHERE c.customer_state = 'SP' AND o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp &gt;= '2018-01-01' AND o.order_purchase_timestamp &lt; '2018-09-01'&quot;
+  },
+  &quot;cases&quot;: [
+    {
+      &quot;id&quot;: &quot;G1&quot;, &quot;group&quot;: &quot;totals&quot;, &quot;question&quot;: &quot;Revenue Jan–Aug 2018&quot;,
+      &quot;expect&quot;: {
+        &quot;tool&quot;: &quot;query_metrics&quot;,
+        &quot;toolInput&quot;: { &quot;entity&quot;: &quot;sales&quot;, &quot;measures&quot;: [&quot;revenue&quot;], &quot;period&quot;: { &quot;from&quot;: &quot;2018-01-01&quot;, &quot;to&quot;: &quot;2018-09-01&quot; } },
+        &quot;figures&quot;: [{ &quot;label&quot;: &quot;revenue&quot;, &quot;ref&quot;: &quot;revenue_2018&quot;, &quot;path&quot;: &quot;rows[0].revenue&quot; }]
+      }
+    },
+    {
+      &quot;id&quot;: &quot;G2&quot;, &quot;group&quot;: &quot;totals&quot;, &quot;question&quot;: &quot;Revenue in SP, Jan–Aug 2018&quot;,
+      &quot;expect&quot;: {
+        &quot;tool&quot;: &quot;query_metrics&quot;,
+        &quot;toolInput&quot;: { &quot;entity&quot;: &quot;sales&quot;, &quot;measures&quot;: [&quot;revenue&quot;], &quot;period&quot;: { &quot;from&quot;: &quot;2018-01-01&quot;, &quot;to&quot;: &quot;2018-09-01&quot; }, &quot;filters&quot;: [{ &quot;field&quot;: &quot;state&quot;, &quot;op&quot;: &quot;eq&quot;, &quot;value&quot;: &quot;SP&quot; }] },
+        &quot;figures&quot;: [{ &quot;label&quot;: &quot;revenue SP&quot;, &quot;ref&quot;: &quot;revenue_2018_sp&quot;, &quot;path&quot;: &quot;rows[0].revenue&quot; }]
+      }
+    }
+  ]
+}</code></pre></figure>
+<p>Filters use <code>field</code>, <code>op</code> (<code>eq</code>, <code>in</code>, …) and <code>value</code>, as in <code>schema/metric-query.schema.json</code>. <code>path</code> points into the tool&#39;s result: <code>rows[0].&lt;measure&gt;</code> for <code>query_metrics</code> without dimensions. <code>npm run check</code> runs the
+cases (<code>golden</code>). More: <a href="11-proving-accuracy.html">Proving accuracy</a>.</p>
+
+    <p class="docs-stamp">Docs for version 0.2.0 (d4bbb68).</p>
+  </main>
+  
+</div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Xians Copilot · MIT licence</span>
+    <nav aria-label="Footer"><a href="../compare.html">Compare</a><a href="../trust.html">Security and trust</a><a href="../technical.html">For IT</a><a href="../demo/">Try it</a><a href="../docs/">Docs</a><a href="https://xians.ai">Xians ACP</a><a href="https://99x.io">99x</a></nav>
+  </div>
+</footer>
+<script src="docs.js" defer></script>
+</body>
+</html>
